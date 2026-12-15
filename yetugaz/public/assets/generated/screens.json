@@ -1,0 +1,9 @@
+{
+  "_note": "Screen quads in source-plate pixels (2048x1152), order TL,TR,BR,BL. Occluded/out-of-frame corners extrapolated (see tools/screen_key.py output + docs/03_ASSET_INVENTORY.md).",
+  "G5a_phone": { "plate": "G5a_phone_plate.png", "size": [2048, 1152],
+    "screens": [ { "mask": "G5a_phone_mask1.png", "quad": [[602.6,110.8],[1202.5,423.9],[526.9,1718.3],[-73.0,1405.2]] } ] },
+  "G5b_laptop": { "plate": "G5b_laptop_plate.png", "size": [2048, 1152],
+    "screens": [
+      { "id": "laptop", "mask": "G5b_laptop_mask1.png", "quad": [[1096,307],[1779,247],[1718,860],[1037,799]] },
+      { "id": "phone",  "mask": "G5b_laptop_mask2.png", "quad": [[1666,463],[1877,447],[1806,939],[1592,932]] } ] }
+}

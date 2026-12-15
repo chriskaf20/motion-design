@@ -291,11 +291,13 @@ The production-site 3D model replaces any need to generate products. Before gene
 | 00:08.70 | 522 | Enter click + UI ping (warm, not a beep) | SFX |
 | 00:09.00 | 540 | **Ignition "tick-whoomp" + bass impact. Full beat drops** | SFX + Music |
 | 00:12.00 / 13.2 / 14.4 | 720 / 792 / 864 | Product landing hits ×3 (pitched up) | SFX |
-| 00:16.00 | 960 | Whoosh + metallic kit clicks (regulator, clamp) | SFX |
-| 00:20.00 | 1200 | Map pin drops (soft wooden taps on beat) | SFX |
-| 00:24.00 | 1440 | UI scroll swish, tap on « Commandez » | SFX |
-| 00:26.70 | 1602 | Riser into end card | SFX |
-| 00:27.50 | 1650 | **Sonic logo**: ignition + 3-note kalimba | SFX/Music |
+| 00:16.00 | 960 | Whip whoosh + metallic kit clicks; 4 soft ticks on the checklist | SFX |
+| 00:19.00 | 1140 | Warm transition swell, light doorstep ambience (birds, distant street) | SFX |
+| 00:22.00 | 1320 | Phone tilt whoosh, 1 tap, message-bubble pop | SFX |
+| 00:25.00 | 1500 | Cursor glide, click on « Commander » | SFX |
+| 00:27.00 / 27.4 / 27.8 | 1620 / 1644 / 1668 | Three tile pops (Rapide / Fiable / Sécurisé), pitched up | SFX |
+| 00:28.70 | 1722 | Riser into end card | SFX |
+| 00:29.00 | 1740 | **Sonic logo**: ignition « tick-whoomp » + 3-note kalimba | SFX/Music |
 | 00:29.60 | 1776 | Music button ending, tail to 30.0 s | Music |
 
 Mix: music sits −6 dB under SFX peaks, with a 1–4 kHz dip reserved for the future VO. Delivery at −16 LUFS integrated / −1 dBTP (web/social). A −23 LUFS (EBU R128 broadcast) version is available on request. Stems: music-only, SFX-only, full mix.

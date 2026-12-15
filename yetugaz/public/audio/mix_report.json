@@ -1,0 +1,10 @@
+{
+  "mix_lufs": -16.0,
+  "mix_true_peak_dbtp": -1.3,
+  "music_lufs": -16.5,
+  "sfx_lufs": -21.88,
+  "pre_limit_true_peak": 0.95,
+  "limiter_engaged": true,
+  "duration_s": 30.0,
+  "cues": 42
+}

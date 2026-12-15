@@ -1,24 +1,31 @@
 import React from "react";
-import { AbsoluteFill } from "remotion";
-import { C, FONT } from "../brand/tokens";
-import { Grain, Vignette } from "../components/Grain";
+import { EASE } from "../brand/easing";
+import { ramp } from "../lib/anim";
+export { Frame, Mono, BrushLine } from "../styleframes/common";
 
-export const Frame: React.FC<{ children: React.ReactNode; dark?: boolean; vignette?: number; grain?: number }> = ({ children, dark, vignette, grain }) => (
-  <AbsoluteFill style={{ background: dark ? C.ink : C.paper, overflow: "hidden", fontFamily: FONT.display }}>
-    {children}
-    <Vignette strength={vignette ?? (dark ? 0.6 : 0.16)} color={dark ? "0,0,0" : "60,40,30"} />
-    <Grain opacity={grain ?? (dark ? 0.09 : 0.06)} />
-  </AbsoluteFill>
-);
+// Group reveal (never per-character): a block that rises out of a mask with the house enter-ease.
+export const Rise: React.FC<{ f: number; at: number; dur?: number; dist?: number; out?: number; children: React.ReactNode; style?: React.CSSProperties; inline?: boolean }> = ({ f, at, dur = 20, dist = 26, out = 0, children, style, inline }) => {
+  const p = ramp(f, at, at + dur, EASE.enter);
+  return (
+    <div style={{ overflow: "hidden", display: inline ? "inline-block" : "block", padding: "0.1em 0.1em 0.16em", margin: "-0.1em -0.1em -0.16em", ...style }}>
+      <div style={{ transform: `translateY(${(1 - p) * dist + out * -dist}px)`, opacity: Math.min(1, p * 1.6) * (1 - out) }}>{children}</div>
+    </div>
+  );
+};
 
-// Small mono label — the production site's spec-label voice (JetBrains Mono, tracked caps).
-export const Mono: React.FC<{ children: React.ReactNode; color?: string; size?: number; style?: React.CSSProperties }> = ({ children, color = C.ink, size = 20, style }) => (
-  <div style={{ fontFamily: FONT.mono, fontWeight: 600, fontSize: size, letterSpacing: "0.16em", textTransform: "uppercase", color, ...style }}>{children}</div>
-);
-
-// Hand-drawn style tapered brush underline (red).
-export const BrushLine: React.FC<{ width: number; color?: string; style?: React.CSSProperties }> = ({ width, color = C.red, style }) => (
-  <svg width={width} height={width * 0.08} viewBox="0 0 400 32" preserveAspectRatio="none" style={{ display: "block", overflow: "visible", ...style }}>
-    <path d="M4 22 C 90 12, 220 6, 396 10 C 300 14, 160 20, 8 28 Z" fill={color} />
-  </svg>
-);
+// Splits a sentence into word groups of `n`, revealed one group after another.
+export const Groups: React.FC<{ text: string; n?: number; f: number; at: number; every?: number }> = ({ text, n = 3, f, at, every = 4 }) => {
+  const w = text.split(" ");
+  const g: string[] = [];
+  for (let i = 0; i < w.length; i += n) g.push(w.slice(i, i + n).join(" "));
+  return (
+    <>
+      {g.map((t, i) => {
+        const p = ramp(f, at + i * every, at + i * every + 14, EASE.enter);
+        return (
+          <span key={i} style={{ display: "inline-block", opacity: p, transform: `translateY(${(1 - p) * 10}px)`, filter: `blur(${(1 - p) * 4}px)`, marginRight: "0.28em" }}>{t}</span>
+        );
+      })}
+    </>
+  );
+};

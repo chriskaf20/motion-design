@@ -87,3 +87,178 @@ A single long ribbon of glossy deep-red satin silk (colour #C8181A), flowing in 
 ```text
 A photorealistic, empty, warm interior studio set for a premium product commercial: a smooth warm off-white plaster wall curving softly into a matching seamless off-white floor. Soft natural daylight streams in from a tall window out of frame on the right, casting a gentle diagonal light pattern and soft leaf shadows across the wall. On the far left edge, a lush green potted plant in a pale ceramic pot, partially cropped and softly out of focus. The centre and right of the frame are clean, open and evenly lit, an empty floor area ready for products to be placed later. Camera at waist height, straight-on, 50mm lens at f/4, the wall slightly out of focus. Calm, warm, upscale commercial look. The centre of the frame is empty: no objects, no products, no furniture, no text, no people.
 ```
+
+## Phase 6/7 — motion plates, music and SFX (production, v1.0)
+
+Every prompt below is verbatim. Two takes per audio prompt (`generations_count` 2, suffix _a/_b); the take used is listed in `07_AUDIO_CUE_SHEET.md`.
+
+### V1_charcoal
+
+- Model: `veo-3.1-fast-generate-001`
+- Parameters: `{"duration_secs": 4, "resolution": "1080p", "aspect_ratio": "16:9", "generate_audio": false}` · image-to-video from flow node `AW4DwtelB6fPZJWQJvbC`
+
+```text
+Animate the provided still image as the start frame. Cinematic photorealistic night shot of a traditional charcoal brazier full of glowing coals. Camera: tripod-locked, with a very slow, smooth push-in of only a few percent over the whole clip; no pans, no cuts. Action: thick grey-white smoke rises continuously from the coals and curls slowly upward and to the left, drifting through the beam of warm light; the embers breathe and pulse between deep red and orange; a few tiny sparks float up and fade. Keep the brazier, the coals, the framing, the dark background and the warm low-key lighting exactly as in the image. The scene stays empty of people, hands, text and logos. Mood: heavy, tired, smoky late evening. Shot on 35mm, shallow depth of field, natural motion, real-time speed.
+```
+
+### V2_hotplate (REJECTED)
+
+- Model: `veo-3.1-fast-generate-001`
+- Parameters: `{"duration_secs": 4, "resolution": "1080p", "aspect_ratio": "16:9", "generate_audio": false}` · image-to-video from flow node `i9LnBTONbFKHvGUUL7sY`
+
+```text
+Animate the provided still image as the start frame. Cinematic photorealistic product shot of an unbranded electric hot plate on a dark kitchen counter at night. Camera: tripod-locked with a very slow, smooth dolly-in of a few percent over the whole clip; no pans, no cuts. Action: the spiral heating coil glows and slowly intensifies from deep red to bright red-orange, pulsing gently; a faint heat shimmer rises above the coil, softly distorting the darkness behind it; the red glow spills a little more onto the brushed steel rim. Keep the hot plate design, its position, the framing and the dark blue-black surroundings exactly as in the image. The scene stays empty of people, hands, pots, text and logos. Mood: tense, slow, uncomfortable heat. Shot on 35mm, shallow depth of field, real-time speed.
+```
+
+### V3_gasflame
+
+- Model: `veo-3.1-fast-generate-001`
+- Parameters: `{"duration_secs": 4, "resolution": "1080p", "aspect_ratio": "16:9", "generate_audio": false}` · image-to-video from flow node `EdSpJl94acBz8pVrOu76`
+
+```text
+Animate the provided still image as the start frame. Cinematic photorealistic close shot of a single gas burner on an unbranded stainless-steel stove in a dark kitchen at night. Camera: tripod-locked with a very slow, smooth push-in of a few percent; no pans, no cuts. Action: [00:00-00:01.5] the small blue flame ring flickers weakly and unevenly. [00:01.5-00:03] the flames sputter, shrink and break into a few separate tongues, the blue light on the steel fading. [00:03-00:04] the last flame goes out completely, leaving the burner dark with a thin wisp of smoke rising and the kitchen almost black. Keep the stove, pan supports, framing and cold blue-black lighting exactly as in the image. The scene stays empty of people, hands, text and logos. Mood: disappointment, the gas has run out. Shot on 35mm, shallow depth of field, real-time speed.
+```
+
+### M_main (a/b)
+
+- Model: `eleven_music_v2_5`
+- Parameters: `{"duration_seconds": 22, "instrumental": true, "lyrics_type": "instrumental"}`
+
+```text
+Modern premium Afro-house instrumental at 120 BPM, confident and joyful, starting instantly on the downbeat at full energy with a punchy kick, warm deep sub bass, crisp shakers, claps and congas, and bright clean Congolese-rumba-style electric guitar riffs in sweet interlocking patterns, with soft warm synth pads underneath. Crisp, polished, wide modern commercial production that leaves space in the midrange for a future voice-over. The energy stays high and steady throughout, then ends with a clean, punchy final button hit on the last downbeat at 21 seconds, followed by a short natural tail.
+```
+
+### M_intro (a/b)
+
+- Model: `eleven_music_v2_5`
+- Parameters: `{"duration_seconds": 10, "instrumental": true, "lyrics_type": "instrumental"}`
+
+```text
+Dark, minimal cinematic tension intro at 120 BPM: a low filtered sub drone, a muted heartbeat-like kick on every beat, sparse dry filtered percussion ticks and a faint airy pad, sounding tired and restless. Energy builds very slowly and steadily, with a rising filtered noise sweep and rising pitch tension in the final three seconds, ending on a sharp cut to silence exactly at the end.
+```
+
+### charcoal
+
+- Model: `eleven_text_to_sound_v3`
+- Parameters: `{"duration_seconds": 3, "prompt_influence": 0.5}`
+
+```text
+Close-up charcoal brazier at night: glowing coals crackling and popping softly, small ember snaps, a low airy whoosh of rising smoke, intimate and dry, no music
+```
+
+### hotplate_off
+
+- Model: `eleven_text_to_sound_v3`
+- Parameters: `{"duration_seconds": 2.5, "prompt_influence": 0.5}`
+
+```text
+Electric hot plate buzzing with a steady mains electrical hum, then an abrupt power cut: a heavy relay thunk and a descending electrical whine dying into silence
+```
+
+### gas_out
+
+- Model: `eleven_text_to_sound_v3`
+- Parameters: `{"duration_seconds": 2.5, "prompt_influence": 0.5}`
+
+```text
+Gas stove burner running low: soft gas hiss, the flame sputtering and fluttering weakly, then a small puff as the flame goes out, followed by quiet silence
+```
+
+### typing
+
+- Model: `eleven_text_to_sound_v3`
+- Parameters: `{"duration_seconds": 3, "prompt_influence": 0.6}`
+
+```text
+Soft, premium laptop keyboard typing: individual light keystrokes at a steady natural pace, clean and close, quiet room, no mouse, no voices
+```
+
+### ignition
+
+- Model: `eleven_text_to_sound_v3`
+- Parameters: `{"duration_seconds": 2.2, "prompt_influence": 0.55}`
+
+```text
+Gas stove ignition: a crisp piezo click-tick followed by a warm whoomp as a gas flame bursts alight, layered with a deep cinematic sub bass impact and a short bright shimmer tail
+```
+
+### riser
+
+- Model: `eleven_text_to_sound_v3`
+- Parameters: `{"duration_seconds": 1.5, "prompt_influence": 0.5}`
+
+```text
+Short reverse cymbal riser swelling up quickly into a transition, airy and clean, ending abruptly at its peak
+```
+
+### ping
+
+- Model: `eleven_text_to_sound_v3`
+- Parameters: `{"duration_seconds": 1, "prompt_influence": 0.55}`
+
+```text
+Single soft, warm interface confirmation tone: a gentle rounded marimba-like ping, pleasant and premium, short decay
+```
+
+### land
+
+- Model: `eleven_text_to_sound_v3`
+- Parameters: `{"duration_seconds": 1, "prompt_influence": 0.5}`
+
+```text
+Heavy metal gas cylinder landing softly on a padded plinth: a deep, polished, satisfying thud with a short low boom, clean commercial product-reveal hit
+```
+
+### whoosh
+
+- Model: `eleven_text_to_sound_v3`
+- Parameters: `{"duration_seconds": 0.8, "prompt_influence": 0.5}`
+
+```text
+Fast clean air whoosh for a camera whip pan transition, smooth and modern
+```
+
+### clicks
+
+- Model: `eleven_text_to_sound_v3`
+- Parameters: `{"duration_seconds": 1.5, "prompt_influence": 0.5}`
+
+```text
+Gas regulator snapping onto a cylinder valve and a hose clamp clicking shut: crisp metallic clicks, close and clean
+```
+
+### pop
+
+- Model: `eleven_text_to_sound_v3`
+- Parameters: `{"duration_seconds": 0.5, "prompt_influence": 0.55}`
+
+```text
+Tiny soft UI pop, like a bubble appearing on a phone screen, rounded and friendly
+```
+
+### ambience
+
+- Model: `eleven_text_to_sound_v3`
+- Parameters: `{"duration_seconds": 4, "prompt_influence": 0.45}`
+
+```text
+Warm late-afternoon residential doorstep ambience in an African city: gentle birdsong, a soft breeze in leaves, very distant street life, calm and pleasant, no voices close by
+```
+
+### mouse
+
+- Model: `eleven_text_to_sound_v3`
+- Parameters: `{"duration_seconds": 0.6, "prompt_influence": 0.55}`
+
+```text
+Single crisp computer mouse click, close and clean
+```
+
+### kalimba
+
+- Model: `eleven_text_to_sound_v3`
+- Parameters: `{"duration_seconds": 2, "prompt_influence": 0.6}`
+
+```text
+Three bright ascending kalimba notes, warm and joyful, a short melodic sonic logo signature with a gentle natural decay
+```

@@ -1,0 +1,27 @@
+{
+  "_doc": "Single source of truth for picture and sound timing (frames @60 fps, global). Read by src/scenes/* and tools/mix_audio.py.",
+  "fps": 60,
+  "durationInFrames": 1800,
+  "scenes": {
+    "S01": [0, 120], "S02": [120, 120], "S03": [240, 120], "S04": [360, 180], "S05": [540, 180], "S06": [720, 240],
+    "S07": [960, 180], "S08": [1140, 180], "S09": [1320, 180], "S10": [1500, 120], "S11": [1620, 120], "S12": [1740, 60]
+  },
+  "events": {
+    "s01_text": 18,
+    "s02_power_off": 224,
+    "s03_flame_out": 285,
+    "s04_type_start": 372, "s04_type_frames_per_char": 3, "s04_query_len": 44,
+    "s04_chips": [430, 450, 470],
+    "s04_enter": 522,
+    "s05_ignition": 540,
+    "s06_lands": [750, 786, 822],
+    "s07_kit_clicks": 984,
+    "s07_checks": [1000, 1018, 1036, 1054],
+    "s09_tiles": [1344, 1354, 1364, 1374],
+    "s09_tap": 1390,
+    "s09_bubble": 1416,
+    "s10_click": 1576,
+    "s11_tiles": [1626, 1646, 1666],
+    "s12_logo": 1740
+  }
+}

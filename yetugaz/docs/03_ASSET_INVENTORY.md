@@ -45,8 +45,30 @@ The generated people (G4) are synthetic: no real person is depicted. The cylinde
 ## Fonts (OFL)
 - Plus Jakarta Sans 500/700/800 normal + italic. JetBrains Mono 500/600. Self-hosted woff2 in `public/fonts/` (from @fontsource).
 
-## Audio
-- Not yet produced (Phase 6, after Gate A). Planned: ElevenLabs music + SFX, generated and licensed under the client's ElevenLabs plan. Cue sheet draft in `00_PRODUCTION_PLAN.md`.
+## Motion plates (GEN — Veo 3.1 Fast, image-to-video from the approved stills, 1080p, 4 s, 24 fps, no audio)
+| ID | File | Source still | Use / edit |
+|---|---|---|---|
+| V1 | `public/assets/video/V1_charcoal.mp4` | G1 | S01, full clip, slow code push 1.04→1.09 |
+| V2 | — (rejected, not in project) | G2 | Veo added real flames to an electric coil (factually wrong). S02 uses the G2 still plus a code-driven coil glow and heat shimmer instead |
+| V3 | `public/assets/video/V3_gasflame.mp4` | G3 (cleaned) | S03, edited as 0–0.4 s + 2.3–4.0 s to drop frames ~12–50, where a utensil intrudes |
 
-## Generation spend to date
-About 3,800 ElevenLabs credits: 7 × Seedream 2K, 1 × Nano Banana Pro 2K and 1 × GPT Image, plus price-check calls.
+## Logo layers (derived, lossless)
+`public/assets/brand/logo-red{,-slogan}-{flame,word}.png`: the official lockups split by connected components into flame and wordmark on the original 2560×1268 canvas. Recombination is pixel-identical to the source (max diff 0). Used only to animate the ignition (S05, S12). No pixel is redrawn.
+
+## Audio (GEN — ElevenLabs Music v2.5 + Text-to-Sound v3, made for this film)
+Sources used are in `audio/source/` (21 files, MP3 as delivered by the generator). Takes not chosen stay in the generator's history. Prompts: `05_PROMPTS.md`. Placement: `07_AUDIO_CUE_SHEET.md`. Mix: `tools/mix_audio.py`.
+| Role | Files |
+|---|---|
+| Music | `M_intro_a` (0–4 s tension, built-in cut on S03), `M_main_b` (120 BPM Afro-house, 9–30 s) |
+| SFX | charcoal_b, hotplate_off_a, gas_out_a, typing_a+b (cut into single-key grains), pop_a/b, ping_a, riser_a/b, ignition_a/b, land_b, whoosh_a/b, clicks_b, ambience_b, mouse_a, kalimba_a |
+| Outputs | `public/audio/mix.wav`, `music_only.wav`, `sfx_only.wav` (48 kHz / 24-bit) + `mix_report.json` |
+
+Licence: generated under the client's ElevenLabs plan (commercial use per its terms). No library or third-party music. No VO yet (reserved). A cloned voice needs the speaker's written consent first.
+
+## Unused captures
+`mobile_hero.png` stays unused in the film (live-site header bug, see QC notes). S09 uses `mobile_kits.png` only.
+
+## Generation spend
+- Gate A (stills): about 3,800 credits.
+- Production (3 Veo clips, 4 music takes, 28 SFX takes): 4,202 credits.
+- Account after delivery: 20,393 / 30,099 used, 9,706 remaining.

@@ -140,7 +140,7 @@ def build():
     CUES.append(("sfx", "typing_a/b (grains)", fr(t0), f"{EV['s04_query_len']} keystrokes, 1 per character every {step} frames"))
     for k, f_ in enumerate(EV["s04_chips"]):
         place(sfx, "sfx", "pop_b", fr(f_), anchor=0.02, peak=-20, rate=1.0 + 0.06 * k, note=f"Suggestion chip {k + 1}")
-    place(sfx, "sfx", "ping_a", fr(EV["s04_enter"]), anchor=0.04, peak=-14, note="Send / Enter")
+    place(sfx, "sfx", "ping_a", fr(EV["s04_enter"]), anchor=0.13, peak=-14, note="Send / Enter")
     place(sfx, "sfx", "riser_a", s("S05"), anchor=1.48, peak=-13, fade_in=0.3, note="Riser into the reveal")
     place(sfx, "sfx", "ignition_b", fr(EV["s05_ignition"]), anchor=0.093, peak=-9, fade_out=0.5, note="Burner ignition = logo flame ignites")
 

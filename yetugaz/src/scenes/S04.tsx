@@ -30,6 +30,8 @@ export const S04: React.FC = () => {
   return (
     <Frame seed={f % 8}>
       <PaperStage glow={0.7} />
+      {/* slow push toward the send button keeps the frame alive through the read beat before Enter */}
+      <div style={{ position: "absolute", inset: 0, transform: `scale(${1 + 0.04 * ramp(f, 0, 168, EASE.camera)})`, transformOrigin: "1694px 410px" }}>
       <Ribbon x={-260 - (1 - rib) * 300} y={-210 - (1 - rib) * 120} width={900} rotate={-18 + (1 - rib) * -10} blur={1.5} opacity={0.95} />
       <Ribbon x={1380 + (1 - rib) * 300} y={760 + (1 - rib) * 160} width={820} rotate={164 + (1 - rib) * 10} flip blur={3} opacity={0.9} />
       <div style={{ position: "absolute", left: 180, top: 300, width: 1560 }}>
@@ -59,6 +61,7 @@ export const S04: React.FC = () => {
             );
           })}
         </div>
+      </div>
       </div>
       {/* the send button "ignites" the brand reveal: warm bloom from the button */}
       <AbsoluteFill style={{ background: `radial-gradient(circle at 1694px 410px, rgba(255,255,255,${flash}) ${flash * 140}%, rgba(255,230,220,${flash * 0.9}) ${flash * 160}%)`, opacity: flash }} />

@@ -1,4 +1,4 @@
-# YetuGaz — 30 s Commercial · Production Plan (v0.2, awaiting START)
+# YetuGaz — 30 s Commercial · Production Plan (v0.3, awaiting START)
 
 Atlas Africa Group · Client: YetuGaz (Sky Lu SARL, Lubumbashi & Kolwezi, DRC)
 Spec: 1920 × 1080 native · 60 fps · 30 s (1 800 frames) · 16:9 · French · no voice-over yet
@@ -112,6 +112,41 @@ Needed before product scenes are final:
 
 ---
 
+## Client decisions (2026-12-15)
+
+| Topic | Decision |
+|---|---|
+| Cylinder lockup | **« yetu Gaz » with the flame**, as on the production site and the main logo |
+| On-screen URL | **yetugaz.com** |
+| Prices | **None on screen** |
+| « 150 000 T » storage claim | Not used |
+| ElevenLabs credits | Approved for generated plates, music and SFX |
+| Voice-over | Later. The client may supply a voice to clone (written consent from the voice owner required) |
+| Order hand-off | Neutral message bubble, no recreated WhatsApp UI |
+| Remotion licence | Confirmed by client. Add the company licence key to `remotion.config.ts` if one exists |
+
+## V12 storyboard: reconciliation
+
+The storyboard is saved at `yetugaz/reference/storyboard_V12.png` (12 panels, 1672 × 941). It is the primary visual reference, so **its 12-beat timing replaces the 10-beat brief timing**. Every brief beat is still covered.
+
+Storyboard look: bold heavy *italic* headlines with a red highlight bar behind the key word, glossy white pills/cards, red ribbon sweeps entering from frame corners, warm lens glow, dark problem scenes, light brand scenes.
+
+Execution upgrades. Same composition and intent, at agency finish:
+- Headline type: **Plus Jakarta Sans ExtraBold Italic** (the storyboard's italic style, in the brand's own family). Highlight bars wipe in behind the word on a mask.
+- Red ribbons become a single recurring **3D-shaded silk ribbon** element with motion blur: the transition carrier from 0:09 onward.
+- Lens glow is restrained, physically placed, and never over type.
+
+**Deviations from the storyboard frames, to respect the "no invented assets/claims" rule:**
+
+| Panel | Storyboard shows | What I'll do instead | Why |
+|---|---|---|---|
+| 0:09 / 0:29 logo | Retyped « YetuGaz » in a pill with ® | **Official logo artwork** on the pill or glow. No ® unless you confirm the mark is registered | Logo must not be retyped; ® is a legal claim |
+| 0:06 search | « Où trouver du gaz livré à domicile ? » | Brief's sentence **« Où puis-je trouver du gaz livré à domicile ? »**, typed character by character, then the 3 chips from the storyboard | Brief is explicit; say if you prefer the shorter storyboard version |
+| 0:16 kit | « YetuGaz » printed on the stove, orange hose | Unbranded stove and the kit parts as sold (black hose, regulator, clamps), checklist « Réchaud · Tuyau · Détendeur · Accessoires » | Stove is not a YetuGaz-branded product |
+| 0:19 delivery | Delivery man in a red YetuGaz polo at a customer's door | Generated photoreal doorstep scene, **polo logo composited from the official artwork**, 2.5D parallax. ⚠ Needs your confirmation that staff really wear red branded polos (else plain red polo) | Avoid inventing a uniform |
+| 0:22 phone | A YetuGaz app home screen | Neutral smartphone showing the **real production site in its mobile layout**, with the 4 storyboard tiles mapped to real site sections (Commander · Recharge · Kits · Livraison), then the order message bubble | There is no YetuGaz app; I won't invent one |
+| 0:29 tagline | « Votre gaz, partout, chez vous. » | Used as written (storyboard-approved), with the official logo **without** slogan to avoid two taglines. « La flamme de chez nous » appears with the logo at 0:09 | Avoid two competing taglines on one card |
+
 ## PHASE 1 — Creative research (after START)
 
 Since the reference sites are blocked, research runs on web search results and published case studies. I will not copy any identity. Output is `docs/01_RESEARCH.md`, a written mood board of principles. Focus areas:
@@ -181,22 +216,22 @@ Afro-electronic, 112–118 BPM, log-drum bass, shakers, a muted marimba/kalimba 
 
 ---
 
-## PHASE 3 — Scene breakdown (60 fps frame ranges)
+## PHASE 3 — Scene breakdown (V12 timing, 60 fps)
 
-| # | Time | Frames | Visual | On-screen copy (FR, word/group reveals) | Key motion | Transition out |
+| # | Time | Frames | Visual | On-screen copy (word/group reveals) | Key motion | Transition out |
 |---|---|---|---|---|---|---|
-| S1 | 0–2 s | 0–119 | Photoreal charcoal brazier (*mbaula*) close-up, glowing embers, rising smoke; a hand waving a piece of cardboard | « Le charbon ? » … « Fumée. Attente. » | Slow push-in, smoke parallax layers, embers flicker | Smoke fills frame → wipe |
-| S2 | 2–4 s | 120–239 | Electric hot-plate coil glowing, then a power cut: coil fades from orange to dull grey, room light drops | « L'électricité ? » … « Coupée. » | Handheld micro-shake, 2-frame flicker | Cut to black (power-cut) |
-| S3 | 4–6 s | 240–359 | Gas burner, blue flame sputters and dies; a hand shakes an empty cylinder (unbranded) | « Plus de gaz ? » | Macro on flame, dolly-in, flame-out | **Match cut**: last flame tip → caret / search glow |
-| S4 | 6–9 s | 360–539 | Original premium search interface (not Google, not any real engine), glass panel on dark | Typed: **« Où puis-je trouver du gaz livré à domicile ? »** (character by character, ~2 chars/frame-group with human rhythm) | Caret blink, typing, press Enter, ripple | Enter press → flame-mark burst |
-| S5 | 9–12 s | 540–719 | YetuGaz flame mark ignites, logo lock-up, red light floods the stage | « La flamme de chez nous. » | Flame mask reveal, light sweep, overshoot | Iris wipe through flame mark |
-| S6 | 12–16 s | 720–959 | **Official 3D model** (GLB): 6, 12 and 35 kg land one by one, real 3D camera orbit with clearcoat reflections, mono spec labels (YG-06 / YG-12 / YG-35) | « 6 kg » « 12 kg » « 35 kg » + « Un format pour chaque foyer. » | 3D dolly/orbit, overshoot landings, DOF rack to the brass valve | Camera slides right into kit |
-| S7 | 16–20 s | 960–1199 | Kit "unpacks": régulateur, collier, tuyau, réchaud 2/3 plaques, brûleur, support marmite | « Des kits pour chaque besoin. » | Exploded-view parallax, components fan out | Components collapse into a location pin |
-| S8 | 20–24 s | 1200–1439 | Refill and delivery: stylised network map in the site's style (LSH-01…08 relay points), time badges, refill price chip | « Recharge » « Livraison express » · « 25+ points de vente » · « Lubumbashi · Kolwezi » | Pins drop with stagger, map parallax | Pin zooms into browser |
-| S9 | 24–27 s | 1440–1619 | **Live production site** captured at 1920 px (hero → Kits), cursor taps « Commander ce pack » → pre-filled order message bubble → « Paiement à la livraison · Mobile Money » | « Commandez en un clic. » + public URL (⚠ to confirm) | Device-free floating browser, scroll, click ripple | Browser collapses into logo |
-| S10 | 27–30 s | 1620–1799 | End card on ink, echoing the site footer: official logo, slogan, CTA, WhatsApp number | « Commandez sur [URL] » · « WhatsApp +243 963 274 444 » | Logo settles, flame flicker loop, sonic logo | Hold to black at 29.9 s |
-
----
+| S01 | 0:00–0:02 | 0–119 | Photoreal charcoal brazier, glowing embers, smoke (generated video) | « Fatigué ? » | Slow push-in, smoke parallax, red underline swipe | Smoke wipe |
+| S02 | 0:02–0:04 | 120–239 | Electric coil plate glowing red, then fading (generated) | « Marre des **plaques** ? » | Italic slam-in, highlight bar wipe, micro handheld | Power-cut flicker to dark |
+| S03 | 0:04–0:06 | 240–359 | Blue gas flame sputters and dies (generated). Custom line icon: flame with a strike-through draws on | « Plus de **gaz** ? » | Icon stroke draw, flame-out | **Match cut**: last blue flame → search caret glow |
+| S04 | 0:06–0:09 | 360–539 | Original premium search bar (glass/white pill, red send button) on soft light. Chips drop in after Enter | Typed: **« Où puis-je trouver du gaz livré à domicile ? »** → chips « Gaz près de chez moi · Livraison de gaz à domicile · Recharge bouteille de gaz » | Character typing (only here), send-button press, chips stagger | Send press → light burst |
+| S05 | 0:09–0:12 | 540–719 | Official logo ignites from the flame mark, light rays, red ribbon sweep | « La **solution** est là ! » | Flame mask reveal, glow bloom, overshoot settle | Ribbon wipe |
+| S06 | 0:12–0:16 | 720–959 | **Official 3D model**: 6 / 12 / 35 kg on a warm stage, plant and soft window light as in the storyboard, logo decal from the official art | « Des bouteilles adaptées à tous vos **besoins** » · 6 kg · 12 kg · 35 kg | 3D dolly and orbit, landings with overshoot, DOF rack | Camera pans onto kit |
+| S07 | 0:16–0:19 | 960–1139 | Kit: stove (unbranded), regulator, hose, clamps | « Kits de cuisson **complets** » · ✓ Réchaud ✓ Tuyau ✓ Détendeur ✓ Accessoires | Exploded parallax, checklist ticks draw on beat | Whip pan |
+| S08 | 0:19–0:22 | 1140–1319 | Doorstep delivery: rider in red polo hands a cylinder to a smiling customer (generated still + 2.5D) | « Recharge et livraison à **domicile** » | Parallax push, light wrap, type group reveals | Push into phone |
+| S09 | 0:22–0:25 | 1320–1499 | Neutral phone showing the real mobile site, 4 tiles, then the order bubble | Tiles: Commander du gaz · Recharge · Kits de cuisson · Livraison | Phone tilt-in, tap ripple, bubble pops | Phone slides beside laptop |
+| S10 | 0:25–0:27 | 1500–1619 | Laptop and phone (generic, unbranded) with the real production site on screen | « Commandez maintenant sur » **yetugaz.com** | Cursor glide and click, URL bar types nothing (static, readable) | Ribbon sweep |
+| S11 | 0:27–0:29 | 1620–1739 | Three glossy tiles with custom line icons | « Rapide » « Fiable » « Sécurisé » | Staggered pop with overshoot, icon strokes | Tiles fold into flame |
+| S12 | 0:29–0:30 | 1740–1799 | End card: official logo, tagline, yetugaz.com | « Votre gaz, partout, chez vous. » | Logo settle, flame flicker, sonic logo | Hold |
 
 ## PHASE 4 — Motion system (Remotion components)
 
@@ -228,11 +263,12 @@ Deterministic: everything is driven by `useCurrentFrame()`, with no `Math.random
 
 | ID | Asset | Tool (proposed) | Notes |
 |---|---|---|---|
-| G1 | Charcoal brazier close-up, embers and smoke, 16:9, 8 s | Veo 3.1 (video) or Nano Banana Pro still + parallax | Congolese home courtyard context, no faces needed |
-| G2 | Electric 2-plate hot plate, coil glowing → dying | Veo 3.1 or 2 stills (hot/cold) with a crossfade | Unbranded appliance |
-| G3 | Gas burner blue flame sputtering out | Veo 3.1 | Unbranded burner, dark kitchen |
-| G4 | Hand shaking an empty unbranded cylinder | Optional, depends on V12 storyboard | |
-| G5 | Smoke/ember plates on black for compositing | SFX-style generated video or still layers | |
+| G1 | Charcoal brazier: embers and smoke, 16:9, ~4 s | Veo 3.1 (video) | Dark, close-up, no people |
+| G2 | Electric coil plate: glow → fade, ~4 s | Veo 3.1 | Unbranded appliance |
+| G3 | Gas burner: blue flame sputters out, ~4 s | Veo 3.1 | Unbranded burner |
+| G4 | Doorstep delivery: rider in red polo + customer, warm daylight | Nano Banana Pro still (2.5D separated into layers) | Logo composited from official art. Needs uniform confirmation |
+| G5 | Generic laptop and smartphone at storyboard angles, blank screens | Nano Banana Pro / GPT Image stills | Screens replaced with real site captures (corner-pin) |
+| G6 | Warm studio stage plate (paper wall, plant, window light) for S06–S07 | Image generation | Background only; products are the 3D model |
 | — | Products, logo, kits, website | **Official only**, never generated | |
 
 Example prompt (G1): *"Photorealistic macro, cinematic 16:9: a traditional round metal charcoal brazier (mbaula) in a Lubumbashi home courtyard at dusk, glowing orange embers, thick grey smoke curling upward and drifting toward camera, shallow depth of field, 50 mm, f/2, warm ember key light, cool ambient, slow push-in, no people faces, no text, no logos."*
@@ -281,12 +317,9 @@ Nothing is called production-ready until step 8 passes.
 
 ---
 
-## Decisions needed with START
+## Still open (defaults apply if you just say START)
 
-1. Upload the **V12 storyboard** and **reference videos**. I won't do styleframes without the storyboard.
-2. Confirm **which lockup is printed on the cylinders** (« yetu » + slogan vs « yetu Gaz »).
-3. Confirm the **public URL** for the end card (`yetugaz.com` once switched, or another domain).
-4. Approve **no prices on screen** (recommended; prices vary by city and change). Also confirm « Livraison express » without a minute figure, or with « 30–45 min » if you want the promise.
-5. Approve spending **ElevenLabs credits** on G1–G3 (charcoal, electric plate, gas flame-out) and on music/SFX, or supply licensed music.
-6. Confirm the S9 order hand-off uses a neutral message bubble, not a recreated WhatsApp interface.
-7. Confirm the Remotion licence situation for Atlas Africa Group.
+1. **Delivery uniform (S08)**: do riders really wear a red branded polo? *Default: red polo with the official flame logo, as in the storyboard.*
+2. **®** on the end-card logo? *Default: no ®.*
+3. **Search sentence**: brief version « Où puis-je trouver… » or storyboard « Où trouver… »? *Default: brief version.*
+4. **Remotion company licence key**, if you have one, for `remotion.config.ts`.

@@ -1,4 +1,4 @@
-# YetuGaz — 30 s Commercial · Production Plan (v0.1, awaiting START)
+# YetuGaz — 30 s Commercial · Production Plan (v0.2, awaiting START)
 
 Atlas Africa Group · Client: YetuGaz (Sky Lu SARL, Lubumbashi & Kolwezi, DRC)
 Spec: 1920 × 1080 native · 60 fps · 30 s (1 800 frames) · 16:9 · French · no voice-over yet
@@ -37,14 +37,27 @@ Spec: 1920 × 1080 native · 60 fps · 30 s (1 800 frames) · 16:9 · French · 
 
 | Service | Status |
 |---|---|
-| yetugaz.com | **Allowed during this audit** (environment updated). Site is a single WordPress page; its firewall resets rapid requests |
+| **yetugaz-eight.vercel.app (production site)** | **Allowed** (environment updated). React + Three.js single-page app, fully audited with Chromium |
+| yetugaz.com | Allowed. Still serves the **old WordPress site**, which is not the production one |
 | Behance, Pinterest, Vimeo, Dribbble, Motionographer, Freesound | **Blocked** by the environment's network policy. Research is limited to web search results unless you allow these hosts |
 | ElevenLabs (full connector) | **Available**, Starter plan, about **17 600 credits left** this cycle. It offers image generation (Nano Banana Pro, GPT Image, Seedream, FLUX), video generation (Veo 3.1, Kling, Seedance), SFX v3 and Music v2.5. Every generation spends your credits |
 | Higgsfield | Connected, but **0.41 credits**: effectively no generation. Its Epidemic Sound SFX catalogue search works (charcoal crackle results found). Download and licence terms are unverified |
 | Gemini API key (from the earlier voice-over work) | The key refuses model listing (`API_KEY_SERVICE_BLOCKED`). Not counted on for images |
 | HyperFrames, Canva, FLORA | Connected, not needed for this pipeline |
 
-### 0.4 Asset inventory: verified official assets (downloaded from yetugaz.com)
+### 0.4 Asset inventory
+
+#### A. Production site (yetugaz-eight.vercel.app): primary source
+
+| Asset | Size | Usable for |
+|---|---|---|
+| **3D model `bonbonnes-yetugaz.glb`**: 6 kg (with burner head and pot support), 12 kg, 35 kg as named meshes (body, collar, valve, handwheel, foot ring, logo zone). Blender export, 18 k vertices, materials: red paint with clearcoat, brass, black plastic, black iron. No textures: the logo is applied as a decal by the site | 700 KB | **Real 3D product choreography in Remotion (`@remotion/three`)**: orbit, rack focus, valve close-ups, exploded collar. Logo decal from the official PNG |
+| Logos: red, red + slogan, white, white + slogan (PNG, transparent) | 2560 × 1268 | Reveal, end card |
+| Flame favicon (PNG) | 512 × 512 | Flame-mark transitions (vector still preferred) |
+| Kit visuals: Kit 6 kg, Pack 12 kg 2 plaques, Pack 12 kg 3 plaques, Pack Pro 35 kg (JPG, studio on warm grey) | 1200 × 896 | Kit scene. ⚠ These look like **AI renders**: see 0.5 on lockup consistency |
+| Full-page captures of every section at 1920 px (hero, safety, formats, kits, delivery map, FAQ, footer) | 13 frames | Website/ordering scene, design reference |
+
+#### B. Old WordPress site (yetugaz.com): secondary
 
 | Asset | Size | Usable for |
 |---|---|---|
@@ -58,31 +71,38 @@ Spec: 1920 × 1080 native · 60 fps · 30 s (1 800 frames) · 16:9 · French · 
 
 Measured brand red: **#B5191C** (logo). Cylinder paint in photos: about #BA0201–#D3141B. Site palette: near-black #140609 / #290F12, blush #FFEDE6, slate #1F2937. Site fonts: Inter, Plus Jakarta Sans.
 
-### 0.5 Verified facts vs. brief (product accuracy, Phase 5 rule "do not invent claims")
+### 0.5 Verified facts vs. brief (source: production site, 2026-12-15)
 
-| Brief element | Website evidence | Status |
+| Brief element | Production-site evidence | Status |
 |---|---|---|
-| Slogan « La flamme de chez nous » | Yes (logo and hero) | ✅ Verified |
-| Lubumbashi & Kolwezi | Yes | ✅ Verified |
-| 6 kg cylinder | Yes (kit $46: burner and pot stand included) | ✅ Verified |
-| 12 kg cylinder | Yes (kits $90 / $110 / $115) | ✅ Verified |
-| **35 kg cylinder** | Large cylinder appears in the group photo, but **no "35 kg" text anywhere** | ⚠️ **Needs client confirmation** |
-| Kits and accessories (régulateur, collier, tuyau, réchaud 2/3 plaques, brûleur, support marmite) | Yes | ✅ Verified |
-| Refill (« recharge ») | Only in testimonials and « points de ravitaillement »; no refill offer described | ⚠️ Needs wording confirmation |
-| **Home delivery (« livré à domicile »)** | **Not mentioned anywhere.** The site promotes points of sale and a distributor network | ❌ **Must be confirmed before it can appear.** The search query and scene 20–24 depend on it |
-| Ordering process | « Commandez » buttons open **WhatsApp** (+243 963 274 444). No online shop (store API returns no products) | ✅ Verified. Ordering = website → WhatsApp |
-| Phones | +243 963 274 444 · +243 848 011 116 | ✅ Verified |
+| Slogan « La flamme de chez nous » | Hero, marquee, footer | ✅ |
+| Lubumbashi & Kolwezi | Everywhere, with per-city pricing | ✅ |
+| 6 / 12 / **35 kg** | « YG-06 / YG-12 / YG-35 », « Format Pro 35 kg » | ✅ |
+| Kits and accessories | Kit 6 kg ($46): burner and cast-iron pot support included · Pack 12 kg 2 plaques ($90) · 3 plaques ($110 LSH / $115 KWZ) · Pack Pro 35 kg ($145): high-flow regulator with gauge, braided steel hose | ✅ |
+| **Refill** | « Recharge seule $27 USD » (12 kg), « Recharge disponible dans 25+ points de vente », « RECHARGER ICI » | ✅ |
+| **Home delivery** | « Livrée chez vous, disponible partout », « livraison express à domicile », 30–45 min (Lubumbashi), 35–50 min (Kolwezi) | ✅ |
+| Ordering process | « Commander » → WhatsApp (+243 963 274 444) with a pre-filled message per pack. Payment on delivery: cash USD/CDF, M-Pesa, Airtel Money, Orange Money | ✅ |
+| Network figures | 15 000+ ménages · 25+ points de vente · 65+ distributeurs | ✅ on site, client's own claims |
+| « 150 000 T capacité de stockage » | On site | ⚠ Looks implausible (likely a placeholder). **Will not be used** |
 
-Website quality issues to report to the client (they affect the "verified website" scene): leftover theme footer links (« About Sprintly », « Our Trainers », « Club Rules »…), typo « Devenir Founiseur », impact counters rendered as « 0 », and the second phone's `tel:` link is missing a digit (+24384801116). I will show only the hero and kit sections in the ad, never the broken footer.
+**Product-accuracy flag: two different cylinder lockups.**
+- The real photographs (old site) show white **« yetu »** with the flame-shaped *y* and « LA FLAMME DE CHEZ NOUS » underneath.
+- The production site's 3D model and kit renders show **« yetu Gaz »** with the flame above, as in the main logo.
+- The ad must show the lockup that is physically printed on the cylinders. Client to confirm.
 
-### 0.6 Missing inputs (blocking)
+**Domain flag:** production lives on `yetugaz-eight.vercel.app`, while `yetugaz.com` still shows the old WordPress site. The end card and website scene need the final public URL.
 
-1. **Approved YetuGaz V12 storyboard.** It was not found anywhere on the machine. Styleframes must match it, so I need it before styleframes.
-2. **Reference videos.** None present. Frame extraction and timing analysis cannot run until they are uploaded.
-3. **High-resolution product photography**: each cylinder (6, 12, 35 kg) isolated, ≥ 3000 px tall, front and three-quarter views. Also each kit component isolated, uncomposited. Without these, product scenes are capped at small on-screen sizes.
-4. **Vector logo** (SVG/AI/PDF), plus the cylinder lockup (white "yetu" with flame-y) and brand guidelines if they exist.
-5. **Claim confirmation**: 35 kg availability, home delivery (zone, how ordered, any fee or delay wording), refill service wording, whether to show prices.
-6. **Delivery imagery**: any real photo of YetuGaz delivery (rider, vehicle, uniform). I will not invent a branded delivery vehicle or uniform.
+### 0.6 Missing inputs
+
+Blocking for styleframes:
+1. **Approved YetuGaz V12 storyboard.** Not found anywhere on the machine.
+2. **Reference videos.** None present.
+
+Needed before product scenes are final:
+3. **Which cylinder lockup is real** (« yetu » + slogan vs « yetu Gaz »). Ideally also one real high-res photo per size, to validate the 3D model's proportions and paint.
+4. **Public URL** to show on screen (yetugaz.com once it points to the new site, or another domain).
+5. Vector logo (SVG/AI/PDF). The PNGs are usable meanwhile.
+6. Delivery imagery: a real photo of YetuGaz delivery (rider, vehicle, uniform), if one exists. Otherwise the delivery is told through the map, pins and time badges. No invented branded vehicle or uniform.
 
 ### 0.7 Licensing notes
 
@@ -108,17 +128,21 @@ Since the reference sites are blocked, research runs on web search results and p
 
 ### Concept: « De la galère à la flamme »
 
-Act I (0–9 s) is cold, smoky and desaturated: everyday cooking pain. Act II (9–30 s) is the warm YetuGaz world: deep near-black stage, glossy red cylinders, the flame mark as the recurring transition device. **The flame is the through-line**: the dying blue gas flame at 5 s is reborn as the YetuGaz flame mark at 9 s (match cut).
+Act I (0–9 s) is cold, smoky and desaturated: everyday cooking pain. Act II (9–30 s) is the warm YetuGaz world: deep near-black stage, glossy red cylinders, the flame mark as the recurring transition device. Act II borrows the **production site's language**: warm paper and ink stages, red accents, mono spec labels, giant « yetu Gaz » wordmark. Ad and website then read as one brand. **The flame is the through-line**: the dying blue gas flame at 5 s is reborn as the YetuGaz flame mark at 9 s (match cut).
 
 ### Colour system
 
 | Token | Hex | Use |
 |---|---|---|
-| `brand.red` | #B5191C | Logo, key type, wipes |
-| `brand.redHot` | #D3141B | Product highlights, CTA |
-| `ink` | #140609 | Stage background (from site) |
-| `ink.2` | #290F12 | Gradients, depth |
-| `blush` | #FFEDE6 | Light panels, website frame |
+| `brand.red` | #C8181A | Production-site red: type accents, CTA, wipes |
+| `brand.redDeep` | #A61315 | Pressed/shadow red (site) |
+| `logo.red` | #B5191C | Official logo artwork only (never recoloured) |
+| `ink` | #0F0F0F | Dark stage, type on paper (site) |
+| `ink.2` | #161514 | Dark gradients (site) |
+| `paper` | #F4F1EC | Warm light stage, Act II panels (site) |
+| `paper.2` | #EAE7E1 / #D6D0C6 | Cards, hairlines (site) |
+| `stone` | #847D74 / #57534E | Secondary text, mono labels (site) |
+| `brass` | #B59247 | Valve and technical accents (site) |
 | `white` | #FFFFFF | Type on red and dark |
 | `flame.blue` | #3D7BFF → #9BC4FF | Real LPG flame (Act I and the match cut) |
 | `ember` | #FF7A1A → #FFC247 | Charcoal glow, warm accents (sparingly) |
@@ -126,8 +150,9 @@ Act I (0–9 s) is cold, smoky and desaturated: everyday cooking pain. Act II (9
 
 ### Typography
 
-- Display: **Plus Jakarta Sans ExtraBold/Bold** (already on the YetuGaz site, OFL, closest family to the logo's heavy geometric letterforms).
-- Text/UI: **Inter** 400/600 (site font, used for the search UI and website scene).
+- Display: **Plus Jakarta Sans ExtraBold/Bold**, tight tracking (−3 %), exactly as on the production site (OFL).
+- Technical labels: **JetBrains Mono** 500 caps, +8 % tracking, as the site's spec labels (« YG-12 · 12.0 KG · 30 BAR »). This is the ad's "engineering" voice.
+- Search UI: Plus Jakarta Sans 500.
 - Logo is never retyped: always the official artwork.
 - Minimum on-screen size 44 px for secondary text and ≥ 96 px for headline words. Safe area 96 px horizontal, 64 px vertical (title-safe 90 %).
 
@@ -165,11 +190,11 @@ Afro-electronic, 112–118 BPM, log-drum bass, shakers, a muted marimba/kalimba 
 | S3 | 4–6 s | 240–359 | Gas burner, blue flame sputters and dies; a hand shakes an empty cylinder (unbranded) | « Plus de gaz ? » | Macro on flame, dolly-in, flame-out | **Match cut**: last flame tip → caret / search glow |
 | S4 | 6–9 s | 360–539 | Original premium search interface (not Google, not any real engine), glass panel on dark | Typed: **« Où puis-je trouver du gaz livré à domicile ? »** (character by character, ~2 chars/frame-group with human rhythm) | Caret blink, typing, press Enter, ripple | Enter press → flame-mark burst |
 | S5 | 9–12 s | 540–719 | YetuGaz flame mark ignites, logo lock-up, red light floods the stage | « La flamme de chez nous. » | Flame mask reveal, light sweep, overshoot | Iris wipe through flame mark |
-| S6 | 12–16 s | 720–959 | Official cylinders 6 / 12 / 35 kg land one by one on a dark stage, rim light | « 6 kg » « 12 kg » « 35 kg » (⚠ 35 kg pending) + « Pour chaque foyer. » | 2.5D dolly, overshoot landings, DOF rack | Camera slides right into kit |
+| S6 | 12–16 s | 720–959 | **Official 3D model** (GLB): 6, 12 and 35 kg land one by one, real 3D camera orbit with clearcoat reflections, mono spec labels (YG-06 / YG-12 / YG-35) | « 6 kg » « 12 kg » « 35 kg » + « Un format pour chaque foyer. » | 3D dolly/orbit, overshoot landings, DOF rack to the brass valve | Camera slides right into kit |
 | S7 | 16–20 s | 960–1199 | Kit "unpacks": régulateur, collier, tuyau, réchaud 2/3 plaques, brûleur, support marmite | « Des kits pour chaque besoin. » | Exploded-view parallax, components fan out | Components collapse into a location pin |
-| S8 | 20–24 s | 1200–1439 | Refill and distribution: map of Lubumbashi and Kolwezi with points of sale; delivery shot (⚠ only if confirmed, with a real client photo) | « Recharge » « Points de vente » « Livraison à domicile »(⚠) · « Lubumbashi · Kolwezi » | Pins drop with stagger, map parallax | Pin zooms into browser |
-| S9 | 24–27 s | 1440–1619 | Real yetugaz.com hero and kits section (captured at 1920 px from the live site), cursor taps « Commandez » → WhatsApp hand-off | « Commandez en un clic. » + yetugaz.com | Device-free floating browser, scroll, click ripple | Browser collapses into logo |
-| S10 | 27–30 s | 1620–1799 | End card: official logo, slogan, CTA, phone | « Commandez sur yetugaz.com » · « +243 963 274 444 » | Logo settles, flame flicker loop, sonic logo | Hold to black at 29.9 s |
+| S8 | 20–24 s | 1200–1439 | Refill and delivery: stylised network map in the site's style (LSH-01…08 relay points), time badges, refill price chip | « Recharge » « Livraison express » · « 25+ points de vente » · « Lubumbashi · Kolwezi » | Pins drop with stagger, map parallax | Pin zooms into browser |
+| S9 | 24–27 s | 1440–1619 | **Live production site** captured at 1920 px (hero → Kits), cursor taps « Commander ce pack » → pre-filled order message bubble → « Paiement à la livraison · Mobile Money » | « Commandez en un clic. » + public URL (⚠ to confirm) | Device-free floating browser, scroll, click ripple | Browser collapses into logo |
+| S10 | 27–30 s | 1620–1799 | End card on ink, echoing the site footer: official logo, slogan, CTA, WhatsApp number | « Commandez sur [URL] » · « WhatsApp +243 963 274 444 » | Logo settles, flame flicker loop, sonic logo | Hold to black at 29.9 s |
 
 ---
 
@@ -212,7 +237,7 @@ Deterministic: everything is driven by `useCurrentFrame()`, with no `Math.random
 
 Example prompt (G1): *"Photorealistic macro, cinematic 16:9: a traditional round metal charcoal brazier (mbaula) in a Lubumbashi home courtyard at dusk, glowing orange embers, thick grey smoke curling upward and drifting toward camera, shallow depth of field, 50 mm, f/2, warm ember key light, cool ambient, slow push-in, no people faces, no text, no logos."*
 
-Before generating, I'll give you an estimate of how many ElevenLabs credits it will use and wait for your OK.
+The production-site 3D model replaces any need to generate products. Before generating, I'll give you an estimate of how many ElevenLabs credits it will use and wait for your OK.
 
 ---
 
@@ -259,8 +284,9 @@ Nothing is called production-ready until step 8 passes.
 ## Decisions needed with START
 
 1. Upload the **V12 storyboard** and **reference videos**. I won't do styleframes without the storyboard.
-2. Confirm **35 kg**, **home delivery** and **refill** wording, and whether **prices** appear (recommended: no prices).
-3. Provide **high-res product photos** and a **vector logo**, or approve the plan to proceed with the web-resolution assets at reduced on-screen sizes.
-4. Approve spending **ElevenLabs credits** on G1–G3 and on music/SFX, or supply licensed music.
-5. Confirm the S9 hand-off shows WhatsApp as the ordering channel (as the site does), using a neutral chat bubble rather than a recreated WhatsApp interface.
-6. Confirm the Remotion licence situation for Atlas Africa Group.
+2. Confirm **which lockup is printed on the cylinders** (« yetu » + slogan vs « yetu Gaz »).
+3. Confirm the **public URL** for the end card (`yetugaz.com` once switched, or another domain).
+4. Approve **no prices on screen** (recommended; prices vary by city and change). Also confirm « Livraison express » without a minute figure, or with « 30–45 min » if you want the promise.
+5. Approve spending **ElevenLabs credits** on G1–G3 (charcoal, electric plate, gas flame-out) and on music/SFX, or supply licensed music.
+6. Confirm the S9 order hand-off uses a neutral message bubble, not a recreated WhatsApp interface.
+7. Confirm the Remotion licence situation for Atlas Africa Group.

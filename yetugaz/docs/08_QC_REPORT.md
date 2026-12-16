@@ -1,6 +1,6 @@
-# 08 — QC report · YetuGaz 30 s · v1.0 (no VO)
+# 08 — QC report · YetuGaz 30 s · v1.1 (VO + no-VO masters)
 
-Master: `out/YetuGaz_30s_FR_noVO_v1.0.mp4`. It is not in git: at about 150 MB it exceeds GitHub's 100 MB file limit. It is delivered directly and can be re-rendered from source with the command below.
+Masters: `out/YetuGaz_30s_FR_VO_v1.1.mp4` (with voice-over) and `out/YetuGaz_30s_FR_noVO_v1.1.mp4`. Both carry the v1.0 picture, remuxed (video stream bit-identical); only the audio changed in v1.1. They are not in git: at about 150 MB each, they exceed GitHub's 100 MB file limit. They are delivered directly and can be re-rendered from source with the command below.
 
 ## Technical (measured on the delivered file, `tools/qc_final.sh`)
 | Check | Spec | Result |
@@ -10,11 +10,20 @@ Master: `out/YetuGaz_30s_FR_noVO_v1.0.mp4`. It is not in git: at about 150 MB it
 | Video codec | H.264 High, ~40 Mb/s | H.264 High, 39.7 Mb/s — **pass** |
 | Pixel format / colour | yuv420p, BT.709, limited range | yuv420p, bt709 primaries/transfer/matrix, tv range — **pass** (v1.0 first pass was yuvj420p; re-rendered) |
 | Audio | AAC-LC 48 kHz stereo 320 kb/s | as spec — **pass** |
-| Loudness | −16 LUFS integrated (web/social) | −16.0 LUFS, LRA 7.5 LU — **pass** |
-| True peak | ≤ −1 dBTP | −1.3 dBTP — **pass** (look-ahead TP limiter engaged ~2 dB on the mix only) |
+| Loudness | −16 LUFS integrated (web/social) | VO master −16.0 LUFS · no-VO master −16.0 LUFS — **pass** |
+| True peak | ≤ −1 dBTP | −1.2 dBTP measured on the AAC file (−1.3 dBTP on the WAV) — **pass** (look-ahead TP limiter on the mix only) |
 | Black frames (≥0.1 s) | none | none — **pass** |
 | Frozen picture (≥0.6 s) | none | none — **pass** (a 0.67 s hold in S04 before Enter was fixed with a slow push-in) |
 | A/V sync (SFX transient vs picture event) | ±3 frames | Enter ping +0.7 f, ignition +2.5 f (attack precedes peak), bottle land −1.6 f, end hit −0.8 f — **pass** |
+
+## Voice-over (v1.1)
+| Check | Result |
+|---|---|
+| Intelligibility: VO vs bed (music + SFX) per line | 9–12 dB full-band, 10–22 dB in the speech band. Tightest: « 6 » at 5.6 dB (speech band), which shares the moment with the bottle thud — **pass, watch on small speakers** |
+| Sync | Every line starts inside its scene. The numbers trail their landings by 60 ms. « YetuGaz ! » ends 29.86 s, before the 0.08 s VO tail fade — **pass** |
+| Edits | All cuts are at word gaps from the generator's word timings, with 12 ms fade-in / 40 ms fade-out. No overlap of speech between lines — **pass** |
+| Copy | Only on-screen or site facts. No prices, no new claims — **pass** |
+| Pronunciation | « YetuGaz » as /jetu ɡaz/ — **client to confirm by ear** |
 
 ## Brand & content compliance
 - [x] Official lockup « yetu Gaz » + flame. Shown untouched; the animation layers are a lossless split of the official file (recombination diff = 0). No recolour, no distortion, no ®.
@@ -47,15 +56,15 @@ Master: `out/YetuGaz_30s_FR_noVO_v1.0.mp4`. It is not in git: at about 150 MB it
 ## Known limitations / notes for the client
 1. S06 plinths are CG in a photographic room. Contact shadows are real-time and the perspective is matched by eye. It reads well in motion.
 2. G4 (delivery): the generated cylinder's collar differs slightly from the real product. It is on screen for about 3 s at mid distance.
-3. VO is not recorded. The music leaves midrange space. Re-run `tools/mix_audio.py` with a VO bus (ducking) once a voice is approved. A cloned voice requires the speaker's written consent.
+3. The VO uses a synthetic library voice. To swap in a real or cloned voice later, replace the files in `audio/source/vo/` and re-run `tools/mix_audio.py`; the cuts are word-timed in `vo_plan()`. A cloned voice requires the speaker's written consent.
 4. Remotion licence: the client confirmed company coverage. Add the licence key to the config when it is supplied.
 
 ## Reproduce
 ```bash
 npm i
 python3 -I tools/mix_audio.py            # audio: mix + stems + cue sheet
-npx remotion render YetuGaz-30s out/YetuGaz_30s_FR_noVO_v1.0.mp4 --props='{"audio":"mix"}' \
+npx remotion render YetuGaz-30s out/YetuGaz_30s_FR_VO_v1.1.mp4 --props='{"audio":"mix"}'   # or "noVO" \
   --codec=h264 --video-bitrate=40M --pixel-format=yuv420p --color-space=bt709 \
   --audio-codec=aac --audio-bitrate=320k --jpeg-quality=95 --gl=swangle
-tools/qc_final.sh out/YetuGaz_30s_FR_noVO_v1.0.mp4
+tools/qc_final.sh out/YetuGaz_30s_FR_VO_v1.1.mp4
 ```

@@ -1,5 +1,11 @@
 # Changelog — YetuGaz 30 s (Atlas Africa Group)
 
+## v1.1 — French voice-over (2026-12-16)
+- VO script written to the 12 beats, using only on-screen and site facts (`docs/09_VO_SCRIPT.md`). Voice: ElevenLabs library « Tony – Punchy Ad & Social Voice » (fr, light African accent), `eleven_v4`. « YetuGaz » sent as IPA /jetu ɡaz/.
+- 12 lines × 2 takes + 1 faster re-take. Lines are cut at word boundaries and locked to picture events (« 6 / 12 / 35 » on the bottle landings).
+- Mixer: VO bus, side-chain ducking (music −9.5 dB, SFX −6 dB), bottle thuds −2 dB. Outputs `mix.wav` (VO), `mix_noVO.wav`, `music_only`, `sfx_only`, `vo_only`.
+- Masters remuxed on the v1.0 picture (video stream bit-identical): `YetuGaz_30s_FR_VO_v1.1.mp4` and `YetuGaz_30s_FR_noVO_v1.1.mp4`. `Main` audio prop gains `noVO` and `vo`.
+
 ## v1.0 — Animated film + audio (2026-12-15)
 - Gate A approved → production.
 - `src/timeline.json` is the single source of truth for scene in-points and sync events, shared by picture (`src/lib/anim.ts`) and sound (`tools/mix_audio.py`).

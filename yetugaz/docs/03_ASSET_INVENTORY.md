@@ -61,9 +61,12 @@ Sources used are in `audio/source/` (21 files, MP3 as delivered by the generator
 |---|---|
 | Music | `M_intro_a` (0–4 s tension, built-in cut on S03), `M_main_b` (120 BPM Afro-house, 9–30 s) |
 | SFX | charcoal_b, hotplate_off_a, gas_out_a, typing_a+b (cut into single-key grains), pop_a/b, ping_a, riser_a/b, ignition_a/b, land_b, whoosh_a/b, clicks_b, ambience_b, mouse_a, kalimba_a |
-| Outputs | `public/audio/mix.wav`, `music_only.wav`, `sfx_only.wav` (48 kHz / 24-bit) + `mix_report.json` |
+| Outputs | `public/audio/mix.wav` (with VO), `mix_noVO.wav`, `music_only.wav`, `sfx_only.wav`, `vo_only.wav` (48 kHz / 24-bit) + `mix_report.json` |
 
-Licence: generated under the client's ElevenLabs plan (commercial use per its terms). No library or third-party music. No VO yet (reserved). A cloned voice needs the speaker's written consent first.
+Licence: generated under the client's ElevenLabs plan (commercial use per its terms). No library or third-party music.
+
+### Voice-over (v1.1)
+`audio/source/vo/VO_*.mp3`: 11 selected takes, ElevenLabs `eleven_v4`, library voice « Tony – Punchy Ad & Social Voice » (`fsYODoWLWYJ5ai6CAN3M`). `_takes_meta.json` holds the prompts, durations and word timings of all 24 takes. Script, cuts and sync are in `09_VO_SCRIPT.md`. No cloned voice was used.
 
 ## Unused captures
 `mobile_hero.png` stays unused in the film (live-site header bug, see QC notes). S09 uses `mobile_kits.png` only.
@@ -71,4 +74,5 @@ Licence: generated under the client's ElevenLabs plan (commercial use per its te
 ## Generation spend
 - Gate A (stills): about 3,800 credits.
 - Production (3 Veo clips, 4 music takes, 28 SFX takes): 4,202 credits.
-- Account after delivery: 20,393 / 30,099 used, 9,706 remaining.
+- Voice-over (v1.1, 24 TTS takes): 574 credits.
+- Account after v1.1: 20,967 / 30,099 used, 9,132 remaining.

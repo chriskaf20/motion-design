@@ -32,7 +32,10 @@ SC = TL["scenes"]
 N = int(round(DUR * SR))
 TARGET_LUFS = -16.0
 TP_CEIL = -1.0
-SFX_BUS_DB = 4.5  # SFX bus vs music bed (ad mix: effects forward, music under)
+SFX_BUS_DB = 4.5     # SFX bus vs music bed (ad mix: effects forward, music under)
+VO_BUS_DB = 4.5      # VO bus trim (VO is peak-normalised to -3 dBFS before this)
+MUSIC_DUCK_DB = -9.5 # music under speech
+SFX_DUCK_DB = -6.0   # SFX under speech
 
 
 def fr(frames):
@@ -44,7 +47,7 @@ _cache = {}
 
 def load(name):
     if name not in _cache:
-        y, _ = librosa.load(os.path.join(SRC, name + ".mp3"), sr=SR, mono=False)
+        y, _ = librosa.load(os.path.join(SRC, *name.split("/")) + ".mp3", sr=SR, mono=False)
         if y.ndim == 1:
             y = np.stack([y, y])
         _cache[name] = y.astype(np.float64)
@@ -145,7 +148,7 @@ def build():
     place(sfx, "sfx", "ignition_b", fr(EV["s05_ignition"]), anchor=0.093, peak=-9, fade_out=0.5, note="Burner ignition = logo flame ignites")
 
     for k, f_ in enumerate(EV["s06_lands"]):  # 6 kg, 12 kg, 35 kg: smaller bottle, higher pitch
-        place(sfx, "sfx", "land_b", fr(f_), anchor=0.04, peak=-10 + k, rate=[1.12, 1.06, 1.0][k], pan=[-0.3, 0.0, 0.3][k], note=f"Bottle {['6', '12', '35'][k]} kg lands")
+        place(sfx, "sfx", "land_b", fr(f_), anchor=0.04, peak=-12 + k, rate=[1.12, 1.06, 1.0][k], pan=[-0.3, 0.0, 0.3][k], note=f"Bottle {['6', '12', '35'][k]} kg lands")
     for k, scene in enumerate(["S06", "S07", "S08", "S09", "S10", "S11"]):
         place(sfx, "sfx", "whoosh_a" if k % 2 else "whoosh_b", s(scene) - 0.03, anchor=0.25, peak=-17, pan=0.2 if k % 2 else -0.2, note=f"Transition into {scene}")
     place(sfx, "sfx", "clicks_b", fr(EV["s07_kit_clicks"]), anchor=0.09, peak=-17, length=1.2, fade_out=0.2, note="Kit parts click together")
@@ -168,6 +171,60 @@ def build():
     for bus in (music, sfx):
         bus[:, -tail:] *= np.linspace(1, 0, tail) ** 1.5
     return music, sfx
+
+
+# ── VOICE-OVER ─────────────────────────────────────────────────────────────
+# Voice: ElevenLabs library voice "Tony - Punchy Ad & Social Voice" (fr, light African accent), model eleven_v4.
+# Each line is cut at word boundaries (word timings returned by the generator, audio/source/vo/_takes_meta.json)
+# and the anchored word is placed on its picture event. (file, src_in, src_out, anchor_word_time, comp_time, text)
+VO_VOICE = "Tony - Punchy Ad & Social Voice (fsYODoWLWYJ5ai6CAN3M) · eleven_v4"
+
+
+def vo_plan():
+    ev = lambda k: fr(EV[k])
+    sc = lambda k: fr(SC[k][0])
+    lands = [fr(x) + 0.06 for x in EV["s06_lands"]]  # word just after the thud: impact leads, voice follows
+    return [
+        ("VO_L01_a", 0.20, 1.76, 0.24, ev("s01_text"), "Fatigué du charbon ?"),
+        ("VO_L02_a", 0.22, 1.92, 0.24, sc("S02") + fr(10), "Marre des plaques électriques ?"),
+        ("VO_L03_a", 0.14, 2.80, 0.16, sc("S03") + 0.12, "Plus de gaz… au pire moment ?"),
+        ("VO_L04_b", 0.06, 1.02, 0.08, sc("S05") + 0.20, "La solution est là :"),
+        ("VO_L04_b", 1.30, 3.45, 1.36, sc("S05") + 1.15, "YetuGaz, la flamme de chez nous !"),
+        ("VO_L05_a", 0.12, 0.72, 0.16, lands[0], "6,"),
+        ("VO_L05_a", 0.72, 1.16, 0.80, lands[1], "12"),
+        ("VO_L05_a", 1.16, 2.60, 1.52, lands[2], "ou 35 kilos."),
+        ("VO_L06_a", 0.14, 2.72, 0.16, sc("S07") + 0.15, "Des kits de cuisson complets, prêts à brancher."),
+        ("VO_L07_b", 0.20, 3.04, 0.24, sc("S08") + 0.15, "Recharge et livraison express, à domicile."),
+        ("VO_L08_a", 0.06, 3.04, 0.08, sc("S09") + 0.20, "Un message depuis votre téléphone, et c'est commandé."),
+        ("VO_L09_a", 0.06, 2.14, 0.08, sc("S10") + 0.05, "Tout est sur yetugaz.com."),
+        ("VO_L10b_a", 0.15, 2.20, 0.16, sc("S11") + 0.12, "Rapide, fiable, sécurisé."),
+        ("VO_L11_a", 0.22, 1.30, 0.24, fr(EV["s12_logo"]) + 0.06, "YetuGaz !"),
+    ]
+
+
+def build_vo():
+    vo = np.zeros((2, N))
+    for name, a, b, anchor, at, text in vo_plan():
+        place(vo, "vo", "vo/" + name, at, src_in=a, length=b - a, anchor=anchor - a, fade_in=0.012, fade_out=0.04, note=f"« {text} »")
+    vo *= db(-3.0) / (np.max(np.abs(vo)) + 1e-12)
+    return vo
+
+
+def duck_curve(vo, depth_db, attack=0.04, release=0.35, lookahead=0.06):
+    """Side-chain gain from the VO envelope: depth_db under speech, smooth attack/release, slight look-ahead."""
+    env = np.abs(vo).max(axis=0)
+    w = int(0.02 * SR)
+    env = np.sqrt(np.convolve(env ** 2, np.ones(w) / w, mode="same"))
+    key = np.clip((20 * np.log10(env + 1e-9) + 50) / 20, 0, 1)  # -50 dB → 0, -30 dB → 1
+    la = int(lookahead * SR)
+    key = np.concatenate([key[la:], np.zeros(la)])
+    a_up, a_dn = np.exp(-1 / (attack * SR)), np.exp(-1 / (release * SR))
+    from scipy.signal import lfilter
+    # fast attack / slow release follower (two passes approximated by max of filtered curves)
+    up = lfilter([1 - a_up], [1, -a_up], key)
+    dn = lfilter([1 - a_dn], [1, -a_dn], np.maximum(key, up))
+    k = np.clip(np.maximum(up, dn), 0, 1)
+    return db(depth_db * k)
 
 
 def true_peak_db(x):
@@ -193,32 +250,51 @@ def limiter(x, ceiling_db, look=0.003, release=0.08):
     return x * out
 
 
-def main():
-    music, sfx = build()
-    sfx *= db(SFX_BUS_DB)
-    mix = music + sfx
-    meter = pyln.Meter(SR)
-    lufs = meter.integrated_loudness(mix.T)
-    gain = db(TARGET_LUFS - lufs)
-    mix, music, sfx = mix * gain, music * gain, sfx * gain
-    tp = true_peak_db(mix)
+def master(x, meter):
+    """Normalise to TARGET_LUFS, then true-peak limit if needed. Returns (out, gain, pre_limit_tp, limited)."""
+    gain = db(TARGET_LUFS - meter.integrated_loudness(x.T))
+    y = x * gain
+    tp = true_peak_db(y)
     limited = tp > TP_CEIL - 0.1
     if limited:
-        mix = limiter(mix, TP_CEIL - 0.3)
-        # nudge loudness back to target after limiting (small), re-limit once
-        mix *= db(TARGET_LUFS - meter.integrated_loudness(mix.T))
-        mix = limiter(mix, TP_CEIL - 0.3)
+        y = limiter(y, TP_CEIL - 0.3)
+        y *= db(TARGET_LUFS - meter.integrated_loudness(y.T))
+        y = limiter(y, TP_CEIL - 0.3)
+    return y, gain, tp, limited
+
+
+def main():
+    meter = pyln.Meter(SR)
+    music, sfx = build()
+    sfx *= db(SFX_BUS_DB)
+    vo = build_vo() * db(VO_BUS_DB)
+    tail = int(0.08 * SR)
+    vo[:, -tail:] *= np.linspace(1, 0, tail)
+
+    # Version without VO (v1.0 balance): music + SFX only
+    novo, _, _, _ = master(music + sfx, meter)
+
+    # VO version: music ducked under speech, SFX lightly ducked
+    music_d = music * duck_curve(vo, MUSIC_DUCK_DB)
+    sfx_d = sfx * duck_curve(vo, SFX_DUCK_DB)
+    mix, gain, tp, limited = master(music_d + sfx_d + vo, meter)
+    music_d, sfx_d, vo = music_d * gain, sfx_d * gain, vo * gain
+
     out = os.path.join(ROOT, "public", "audio")
     os.makedirs(out, exist_ok=True)
-    for name, x in (("mix", mix), ("music_only", music), ("sfx_only", sfx)):
+    for name, x in (("mix", mix), ("mix_noVO", novo), ("music_only", music_d), ("sfx_only", sfx_d), ("vo_only", vo)):
         sf.write(os.path.join(out, f"{name}.wav"), x.T.astype(np.float32), SR, subtype="PCM_24")
     report = {
         "mix_lufs": round(meter.integrated_loudness(mix.T), 2),
         "mix_true_peak_dbtp": round(true_peak_db(mix), 2),
-        "music_lufs": round(meter.integrated_loudness(music.T), 2),
-        "sfx_lufs": round(meter.integrated_loudness(sfx.T), 2),
+        "mix_noVO_lufs": round(meter.integrated_loudness(novo.T), 2),
+        "mix_noVO_true_peak_dbtp": round(true_peak_db(novo), 2),
+        "music_lufs": round(meter.integrated_loudness(music_d.T), 2),
+        "sfx_lufs": round(meter.integrated_loudness(sfx_d.T), 2),
+        "vo_lufs": round(meter.integrated_loudness(vo.T), 2),
         "pre_limit_true_peak": round(tp, 2),
         "limiter_engaged": bool(limited),
+        "music_duck_db": MUSIC_DUCK_DB,
         "duration_s": DUR,
         "cues": len(CUES),
     }
@@ -233,9 +309,10 @@ def write_cue_sheet(report):
     lines = [
         "# 07 — Audio cue sheet (generated by tools/mix_audio.py — do not edit by hand)",
         "",
-        f"Film: YetuGaz 30 s · {TL['durationInFrames']} frames @ {FPS} fps · 48 kHz / 24-bit · no VO (reserved).",
+        f"Film: YetuGaz 30 s · {TL['durationInFrames']} frames @ {FPS} fps · 48 kHz / 24-bit · French VO: {VO_VOICE}.",
         f"Master: integrated {report['mix_lufs']} LUFS · true peak {report['mix_true_peak_dbtp']} dBTP (target -16 LUFS / -1 dBTP).",
-        "Stems: music_only.wav + sfx_only.wav carry the same master gain as mix.wav"
+        f"No-VO version (mix_noVO.wav): {report['mix_noVO_lufs']} LUFS · {report['mix_noVO_true_peak_dbtp']} dBTP.",
+        f"Stems: music_only (ducked {report['music_duck_db']} dB under VO), sfx_only and vo_only carry the same master gain as mix.wav"
         + (" (mix.wav additionally passes a true-peak limiter, so stems sum to the mix within limiter gain reduction)." if report["limiter_engaged"] else " and sum exactly to it."),
         "",
         "Timecode = seconds:frames (60 fps). All sources: ElevenLabs generations made for this production (licence per the account's plan terms).",

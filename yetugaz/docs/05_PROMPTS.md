@@ -262,3 +262,7 @@ Single crisp computer mouse click, close and clean
 ```text
 Three bright ascending kalimba notes, warm and joyful, a short melodic sonic logo signature with a gentle natural decay
 ```
+
+## Voice-over (v1.1)
+
+Verbatim TTS prompts, voice and model are listed in `09_VO_SCRIPT.md` (section « Takes generated »).

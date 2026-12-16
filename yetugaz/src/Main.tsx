@@ -4,9 +4,9 @@ import { SC } from "./lib/anim";
 import { SCENES } from "./scenes";
 
 // The full 30 s film: each scene placed at its timeline.json in-point. Mix bed is optional
-// (props.audio = "mix" | "music" | "sfx" | "none") so silent and stem versions render from the same source.
-export type MainProps = { audio: "mix" | "music" | "sfx" | "none" };
-const AUDIO = { mix: "audio/mix.wav", music: "audio/music_only.wav", sfx: "audio/sfx_only.wav" } as const;
+// (props.audio = "mix" (with VO) | "noVO" | "music" | "sfx" | "vo" | "none") so silent and stem versions render from the same source.
+export type MainProps = { audio: "mix" | "noVO" | "music" | "sfx" | "vo" | "none" };
+const AUDIO = { mix: "audio/mix.wav", noVO: "audio/mix_noVO.wav", music: "audio/music_only.wav", sfx: "audio/sfx_only.wav", vo: "audio/vo_only.wav" } as const;
 
 export const Main: React.FC<MainProps> = ({ audio }) => {
   const src = audio === "none" ? null : AUDIO[audio];

@@ -3,12 +3,12 @@
   "mix_true_peak_dbtp": -1.3,
   "mix_noVO_lufs": -16.0,
   "mix_noVO_true_peak_dbtp": -1.3,
-  "music_lufs": -27.11,
-  "sfx_lufs": -30.16,
-  "vo_lufs": -15.79,
-  "pre_limit_true_peak": -0.12,
+  "music_lufs": -27.84,
+  "sfx_lufs": -31.23,
+  "vo_lufs": -16.08,
+  "pre_limit_true_peak": -0.62,
   "limiter_engaged": true,
-  "music_duck_db": -9.5,
+  "music_duck_db": -8.0,
   "duration_s": 30.0,
-  "cues": 56
+  "cues": 59
 }

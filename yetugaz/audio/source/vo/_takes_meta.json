@@ -1,27 +1,47 @@
 {
- "L01_a": {
-  "gen": "iFLm6FAJ3qYmsF1Q8uNI",
-  "prompt": "[tired] Fatigué du charbon ?",
+ "VO_N01_a": {
+  "session": "ehJ5hGcYhwOAiOxHxxrc",
+  "prompt": "[energetic] [quickly] Fatigué de la fumée du charbon ?",
   "dur": 1.76,
   "words": [
    [
-    "[tired]",
+    "[energetic]",
     0,
-    0.192
+    0.036
+   ],
+   [
+    "[quickly]",
+    0.044,
+    0.073
    ],
    [
     "Fatigué",
-    0.24,
-    0.72
+    0.08,
+    0.44
    ],
    [
-    "du",
-    0.8,
+    "de",
+    0.48,
+    0.533
+   ],
+   [
+    "la",
+    0.587,
+    0.64
+   ],
+   [
+    "fumée",
+    0.693,
     0.88
    ],
    [
+    "du",
+    0.92,
+    0.96
+   ],
+   [
     "charbon",
-    1,
+    1.04,
     1.36
    ],
    [
@@ -29,1004 +49,663 @@
     1.44,
     1.76
    ]
-  ]
+  ],
+  "gen": "Wctpa2G0H1RQTm9CZMOL"
  },
- "L01_b": {
-  "gen": "tN879PpB0lPnOBs4Tu51",
-  "prompt": "[tired] Fatigué du charbon ?",
-  "dur": 1.84,
+ "VO_N01_b": {
+  "session": "tjeycWTLKO9KHetZ9QbR",
+  "prompt": "[energetic] [quickly] Fatigué de la fumée du charbon ?",
+  "dur": 1.76,
   "words": [
    [
-    "[tired]",
+    "[energetic]",
     0,
-    0.192
+    0.036
+   ],
+   [
+    "[quickly]",
+    0.044,
+    0.073
    ],
    [
     "Fatigué",
-    0.24,
-    0.72
+    0.08,
+    0.48
+   ],
+   [
+    "de",
+    0.507,
+    0.533
+   ],
+   [
+    "la",
+    0.56,
+    0.64
+   ],
+   [
+    "fumée",
+    0.68,
+    0.88
    ],
    [
     "du",
-    0.8,
-    0.88
-   ],
-   [
-    "charbon",
-    1,
-    1.36
-   ],
-   [
-    "?",
-    1.44,
-    1.84
-   ]
-  ]
- },
- "L02_a": {
-  "gen": "xjs5sm9ypnKu0pnj3dkZ",
-  "prompt": "[annoyed] Marre des plaques électriques ?",
-  "dur": 1.92,
-  "words": [
-   [
-    "[annoyed]",
-    0,
-    0.208
-   ],
-   [
-    "Marre",
-    0.24,
-    0.48
-   ],
-   [
-    "des",
-    0.56,
-    0.72
-   ],
-   [
-    "plaques",
-    0.76,
-    0.96
-   ],
-   [
-    "électriques",
-    1,
-    1.52
-   ],
-   [
-    "?",
-    1.6,
-    1.92
-   ]
-  ]
- },
- "L02_b": {
-  "gen": "BYyA3nQuVuJ7Scqb90Uk",
-  "prompt": "[annoyed] Marre des plaques électriques ?",
-  "dur": 1.92,
-  "words": [
-   [
-    "[annoyed]",
-    0,
-    0.208
-   ],
-   [
-    "Marre",
-    0.24,
-    0.48
-   ],
-   [
-    "des",
-    0.56,
-    0.64
-   ],
-   [
-    "plaques",
-    0.72,
-    0.96
-   ],
-   [
-    "électriques",
-    1.04,
-    1.52
-   ],
-   [
-    "?",
-    1.6,
-    1.92
-   ]
-  ]
- },
- "L03_a": {
-  "gen": "sqtZFYQDmuOtEEkOvkL7",
-  "prompt": "[disappointed] Plus de gaz… au pire moment ?",
-  "dur": 2.8,
-  "words": [
-   [
-    "[disappointed]",
-    0,
-    0.14
-   ],
-   [
-    "Plus",
-    0.16,
-    0.32
-   ],
-   [
-    "de",
-    0.4,
-    0.56
-   ],
-   [
-    "gaz…",
-    0.64,
-    1.32
-   ],
-   [
-    "au",
-    1.52,
-    1.68
-   ],
-   [
-    "pire",
-    1.76,
-    2
-   ],
-   [
-    "moment",
-    2.08,
-    2.4
-   ],
-   [
-    "?",
-    2.48,
-    2.8
-   ]
-  ]
- },
- "L03_b": {
-  "gen": "5QxwzlTUKNb50Fd1F9qi",
-  "prompt": "[disappointed] Plus de gaz… au pire moment ?",
-  "dur": 2.8,
-  "words": [
-   [
-    "[disappointed]",
-    0,
-    0.133
-   ],
-   [
-    "Plus",
-    0.16,
-    0.32
-   ],
-   [
-    "de",
-    0.4,
-    0.56
-   ],
-   [
-    "gaz…",
-    0.72,
-    1.44
-   ],
-   [
-    "au",
-    1.56,
-    1.68
-   ],
-   [
-    "pire",
-    1.76,
-    2
-   ],
-   [
-    "moment",
-    2.08,
-    2.4
-   ],
-   [
-    "?",
-    2.48,
-    2.8
-   ]
-  ]
- },
- "L04_a": {
-  "gen": "SCSfMxRnwvg47dPpco9O",
-  "prompt": "[excited] La solution est là : /jetu ɡaz/, la flamme de chez nous !",
-  "dur": 3.68,
-  "words": [
-   [
-    "[excited]",
-    0,
-    0.067
-   ],
-   [
-    "La",
-    0.08,
-    0.16
-   ],
-   [
-    "solution",
-    0.24,
-    0.64
-   ],
-   [
-    "est",
-    0.68,
-    0.72
-   ],
-   [
-    "là",
-    0.8,
-    0.96
-   ],
-   [
-    ":",
-    1.28,
-    1.32
-   ],
-   [
-    "/jetu",
-    1.36,
-    1.68
-   ],
-   [
-    "ɡaz/,",
-    1.76,
-    2.24
-   ],
-   [
-    "la",
-    2.32,
-    2.4
-   ],
-   [
-    "flamme",
-    2.56,
-    2.8
-   ],
-   [
-    "de",
-    2.84,
-    2.88
-   ],
-   [
-    "chez",
-    2.96,
-    3.12
-   ],
-   [
-    "nous",
-    3.173,
-    3.28
-   ],
-   [
-    "!",
-    3.36,
-    3.68
-   ]
-  ]
- },
- "L04_b": {
-  "gen": "6Tnrm0dgRvCNqlQjiFx5",
-  "prompt": "[excited] La solution est là : /jetu ɡaz/, la flamme de chez nous !",
-  "dur": 3.6,
-  "words": [
-   [
-    "[excited]",
-    0,
-    0.067
-   ],
-   [
-    "La",
-    0.08,
-    0.16
-   ],
-   [
-    "solution",
-    0.24,
-    0.64
-   ],
-   [
-    "est",
-    0.68,
-    0.72
-   ],
-   [
-    "là",
-    0.8,
-    0.96
-   ],
-   [
-    ":",
-    1.28,
-    1.32
-   ],
-   [
-    "/jetu",
-    1.36,
-    1.6
-   ],
-   [
-    "ɡaz/,",
-    1.68,
-    2.16
-   ],
-   [
-    "la",
-    2.24,
-    2.4
-   ],
-   [
-    "flamme",
-    2.48,
-    2.72
-   ],
-   [
-    "de",
-    2.8,
-    2.88
-   ],
-   [
-    "chez",
-    2.96,
-    3.04
-   ],
-   [
-    "nous",
-    3.093,
-    3.2
-   ],
-   [
-    "!",
-    3.28,
-    3.6
-   ]
-  ]
- },
- "L05_a": {
-  "gen": "J4244d7O5toZ0i0gmjqH",
-  "prompt": "[confident] 6, 12 ou 35 kilos : la bouteille adaptée à vos besoins.",
-  "dur": 4.72,
-  "words": [
-   [
-    "[confident]",
-    0,
-    0.133
-   ],
-   [
-    "6,",
-    0.16,
-    0.64
-   ],
-   [
-    "12",
-    0.8,
+    0.96,
     1.04
    ],
    [
-    "ou",
-    1.28,
+    "charbon",
+    1.12,
+    1.36
+   ],
+   [
+    "?",
+    1.52,
+    1.76
+   ]
+  ],
+  "gen": "RRz6dLhJkwzW7h6Pdc0h"
+ },
+ "VO_N02_a": {
+  "session": "yfgNVTZJn9jH2qbULhZz",
+  "prompt": "[energetic] [quickly] Les plaques électriques… et les coupures de courant ?",
+  "dur": 2.56,
+  "words": [
+   [
+    "[energetic]",
+    0,
+    0.036
+   ],
+   [
+    "[quickly]",
+    0.044,
+    0.073
+   ],
+   [
+    "Les",
+    0.08,
+    0.16
+   ],
+   [
+    "plaques",
+    0.24,
+    0.4
+   ],
+   [
+    "électriques…",
+    0.44,
+    1.16
+   ],
+   [
+    "et",
+    1.2,
+    1.28
+   ],
+   [
+    "les",
+    1.36,
     1.44
    ],
    [
-    "35",
-    1.52,
-    1.84
-   ],
-   [
-    "kilos",
-    1.92,
-    2.4
-   ],
-   [
-    ":",
-    2.8,
-    2.827
-   ],
-   [
-    "la",
-    2.853,
-    2.88
-   ],
-   [
-    "bouteille",
-    2.96,
-    3.28
-   ],
-   [
-    "adaptée",
-    3.36,
-    3.76
-   ],
-   [
-    "à",
-    3.8,
-    3.84
-   ],
-   [
-    "vos",
-    3.92,
-    4
-   ],
-   [
-    "besoins.",
-    4.12,
-    4.72
-   ]
-  ]
- },
- "L05_b": {
-  "gen": "f4vjQcATdY9daNouuI9r",
-  "prompt": "[confident] 6, 12 ou 35 kilos : la bouteille adaptée à vos besoins.",
-  "dur": 4.64,
-  "words": [
-   [
-    "[confident]",
-    0,
-    0.133
-   ],
-   [
-    "6,",
-    0.16,
-    0.68
-   ],
-   [
-    "12",
-    0.8,
-    1.2
-   ],
-   [
-    "ou",
-    1.28,
-    1.52
-   ],
-   [
-    "35",
-    1.56,
-    1.92
-   ],
-   [
-    "kilos",
-    2.08,
-    2.56
-   ],
-   [
-    ":",
-    2.88,
-    2.92
-   ],
-   [
-    "la",
-    2.96,
-    3.04
-   ],
-   [
-    "bouteille",
-    3.08,
-    3.36
-   ],
-   [
-    "adaptée",
-    3.52,
-    3.76
-   ],
-   [
-    "à",
-    3.8,
-    3.84
-   ],
-   [
-    "vos",
-    3.92,
-    4
-   ],
-   [
-    "besoins.",
-    4.08,
-    4.64
-   ]
-  ]
- },
- "L06_a": {
-  "gen": "QswNh6UqdseZzVG6WKc7",
-  "prompt": "[confident] Des kits de cuisson complets, prêts à brancher.",
-  "dur": 2.72,
-  "words": [
-   [
-    "[confident]",
-    0,
-    0.133
-   ],
-   [
-    "Des",
-    0.16,
-    0.24
-   ],
-   [
-    "kits",
-    0.36,
-    0.48
+    "coupures",
+    1.493,
+    1.76
    ],
    [
     "de",
-    0.52,
-    0.56
-   ],
-   [
-    "cuisson",
-    0.6,
-    0.96
-   ],
-   [
-    "complets,",
-    1.04,
-    1.56
-   ],
-   [
-    "prêts",
-    1.68,
+    1.8,
     1.84
    ],
    [
-    "à",
-    1.88,
-    1.92
+    "courant",
+    1.92,
+    2.16
    ],
    [
-    "brancher.",
-    2.08,
-    2.72
+    "?",
+    2.24,
+    2.56
    ]
-  ]
+  ],
+  "gen": "xjz4suGLBqR5Rk28yAey"
  },
- "L06_b": {
-  "gen": "7IhoyokBUq9H2nFUZyCi",
-  "prompt": "[confident] Des kits de cuisson complets, prêts à brancher.",
-  "dur": 2.72,
+ "VO_N02_b": {
+  "session": "T0CsHC9jUl32VlXHlzIm",
+  "prompt": "[energetic] [quickly] Les plaques électriques… et les coupures de courant ?",
+  "dur": 2.56,
   "words": [
    [
-    "[confident]",
+    "[energetic]",
+    0,
+    0.036
+   ],
+   [
+    "[quickly]",
+    0.044,
+    0.073
+   ],
+   [
+    "Les",
+    0.08,
+    0.16
+   ],
+   [
+    "plaques",
+    0.24,
+    0.4
+   ],
+   [
+    "électriques…",
+    0.44,
+    1.16
+   ],
+   [
+    "et",
+    1.2,
+    1.28
+   ],
+   [
+    "les",
+    1.36,
+    1.44
+   ],
+   [
+    "coupures",
+    1.48,
+    1.76
+   ],
+   [
+    "de",
+    1.8,
+    1.84
+   ],
+   [
+    "courant",
+    1.92,
+    2.16
+   ],
+   [
+    "?",
+    2.24,
+    2.56
+   ]
+  ],
+  "gen": "INJz40EIyRSJrKZ2jXmA"
+ },
+ "VO_N03_a": {
+  "session": "BijtNxvuHycNgZ0Z3Sr4",
+  "prompt": "[energetic] [quickly] Et plus de gaz en pleine cuisson ?",
+  "dur": 1.92,
+  "words": [
+   [
+    "[energetic]",
     0,
     0.067
    ],
    [
-    "Des",
+    "[quickly]",
     0.08,
-    0.24
+    0.133
    ],
    [
-    "kits",
-    0.36,
-    0.48
+    "Et",
+    0.147,
+    0.16
+   ],
+   [
+    "plus",
+    0.24,
+    0.32
    ],
    [
     "de",
+    0.4,
+    0.48
+   ],
+   [
+    "gaz",
     0.52,
-    0.56
-   ],
-   [
-    "cuisson",
-    0.6,
-    0.96
-   ],
-   [
-    "complets,",
-    1.04,
-    1.64
-   ],
-   [
-    "prêts",
-    1.68,
-    1.84
-   ],
-   [
-    "à",
-    1.88,
-    1.92
-   ],
-   [
-    "brancher.",
-    2,
-    2.72
-   ]
-  ]
- },
- "L07_a": {
-  "gen": "rnKOgJBhvx1BsAeYeH7c",
-  "prompt": "[warmly] Recharge et livraison express, à domicile.",
-  "dur": 3.12,
-  "words": [
-   [
-    "[warmly]",
-    0,
-    0.14
-   ],
-   [
-    "Recharge",
-    0.16,
     0.72
    ],
    [
-    "et",
+    "en",
     0.8,
     0.88
    ],
    [
-    "livraison",
-    0.96,
-    1.36
+    "pleine",
+    0.92,
+    1.04
    ],
    [
-    "express,",
-    1.64,
-    2.04
+    "cuisson",
+    1.12,
+    1.44
    ],
    [
-    "à",
+    "?",
+    1.6,
+    1.92
+   ]
+  ],
+  "gen": "16LOt8QOQv3Y917H0ssQ"
+ },
+ "VO_N03_b": {
+  "session": "EhliE5Cvee1O0TJpDnFB",
+  "prompt": "[energetic] [quickly] Et plus de gaz en pleine cuisson ?",
+  "dur": 1.84,
+  "words": [
+   [
+    "[energetic]",
+    0,
+    0.067
+   ],
+   [
+    "[quickly]",
+    0.08,
+    0.133
+   ],
+   [
+    "Et",
+    0.147,
+    0.16
+   ],
+   [
+    "plus",
+    0.24,
+    0.32
+   ],
+   [
+    "de",
+    0.4,
+    0.48
+   ],
+   [
+    "gaz",
+    0.52,
+    0.72
+   ],
+   [
+    "en",
+    0.8,
+    0.88
+   ],
+   [
+    "pleine",
+    0.92,
+    1.04
+   ],
+   [
+    "cuisson",
+    1.12,
+    1.44
+   ],
+   [
+    "?",
+    1.52,
+    1.84
+   ]
+  ],
+  "gen": "KAyCrw047ryAvVgV4Dis"
+ },
+ "VO_N04_a": {
+  "session": "dsAUf2WKHXrb0r08oEvr",
+  "prompt": "[curious] [quickly] Vous cherchez du gaz, livré directement chez vous ?",
+  "dur": 2.56,
+  "words": [
+   [
+    "[curious]",
+    0,
+    0.098
+   ],
+   [
+    "[quickly]",
+    0.107,
+    0.142
+   ],
+   [
+    "Vous",
+    0.151,
+    0.16
+   ],
+   [
+    "cherchez",
+    0.24,
+    0.48
+   ],
+   [
+    "du",
+    0.56,
+    0.64
+   ],
+   [
+    "gaz,",
+    0.747,
+    1.2
+   ],
+   [
+    "livré",
+    1.28,
+    1.52
+   ],
+   [
+    "directement",
+    1.6,
+    2
+   ],
+   [
+    "chez",
+    2.08,
+    2.16
+   ],
+   [
+    "vous",
+    2.24,
+    2.32
+   ],
+   [
+    "?",
+    2.4,
+    2.64
+   ]
+  ],
+  "gen": "xv61hHhmwVHUXPjUYW42"
+ },
+ "VO_N04_b": {
+  "session": "Lb03TA5kilfuyfa4Dsom",
+  "prompt": "[curious] [quickly] Vous cherchez du gaz, livré directement chez vous ?",
+  "dur": 2.56,
+  "words": [
+   [
+    "[curious]",
+    0,
+    0.098
+   ],
+   [
+    "[quickly]",
+    0.107,
+    0.142
+   ],
+   [
+    "Vous",
+    0.151,
+    0.16
+   ],
+   [
+    "cherchez",
+    0.28,
+    0.48
+   ],
+   [
+    "du",
+    0.52,
+    0.56
+   ],
+   [
+    "gaz,",
+    0.64,
+    1
+   ],
+   [
+    "livré",
+    1.12,
+    1.44
+   ],
+   [
+    "directement",
+    1.6,
+    1.92
+   ],
+   [
+    "chez",
+    2,
+    2.08
+   ],
+   [
+    "vous",
     2.16,
     2.24
    ],
    [
-    "domicile.",
-    2.28,
-    3.12
-   ]
-  ]
- },
- "L07_b": {
-  "gen": "waGIKjOa0wgldHBFBBrB",
-  "prompt": "[warmly] Recharge et livraison express, à domicile.",
-  "dur": 3.04,
-  "words": [
-   [
-    "[warmly]",
-    0,
-    0.2
-   ],
-   [
-    "Recharge",
-    0.24,
-    0.8
-   ],
-   [
-    "et",
-    0.88,
-    0.96
-   ],
-   [
-    "livraison",
-    1.04,
-    1.44
-   ],
-   [
-    "express,",
-    1.72,
-    2.12
-   ],
-   [
-    "à",
-    2.24,
-    2.28
-   ],
-   [
-    "domicile.",
+    "?",
     2.32,
-    3.12
+    2.56
    ]
-  ]
+  ],
+  "gen": "CUWeeYO75THPd6FCFegL"
  },
- "L08_a": {
-  "gen": "wntEhC4VmhGWijxqpNUq",
-  "prompt": "[warmly] Un message depuis votre téléphone, et c'est commandé.",
-  "dur": 3.04,
+ "VO_N05_a": {
+  "session": "tc0i9szdcK1TXnSisS7H",
+  "prompt": "[excited] [quickly] La solution, c'est Yétou Gaz ! La flamme de chez nous.",
+  "dur": 3.36,
   "words": [
    [
-    "[warmly]",
+    "[excited]",
     0,
-    0.067
+    0.036
    ],
    [
-    "Un",
+    "[quickly]",
+    0.044,
+    0.073
+   ],
+   [
+    "La",
     0.08,
     0.16
    ],
    [
-    "message",
-    0.36,
-    0.56
-   ],
-   [
-    "depuis",
-    0.64,
-    0.8
-   ],
-   [
-    "votre",
-    0.84,
-    1.04
-   ],
-   [
-    "téléphone,",
-    1.12,
-    1.76
-   ],
-   [
-    "et",
-    1.92,
-    2
+    "solution,",
+    0.4,
+    0.76
    ],
    [
     "c'est",
-    2.08,
-    2.24
-   ],
-   [
-    "commandé.",
-    2.4,
-    3.04
-   ]
-  ]
- },
- "L08_b": {
-  "gen": "tTOvcfBbWThrzTyrqj76",
-  "prompt": "[warmly] Un message depuis votre téléphone, et c'est commandé.",
-  "dur": 3.04,
-  "words": [
-   [
-    "[warmly]",
-    0,
-    0.067
-   ],
-   [
-    "Un",
-    0.08,
-    0.16
-   ],
-   [
-    "message",
-    0.36,
-    0.56
-   ],
-   [
-    "depuis",
-    0.64,
-    0.8
-   ],
-   [
-    "votre",
-    0.84,
+    0.88,
     1.04
    ],
    [
-    "téléphone,",
-    1.12,
-    1.76
-   ],
-   [
-    "et",
-    1.92,
-    2
-   ],
-   [
-    "c'est",
-    2.08,
-    2.24
-   ],
-   [
-    "commandé.",
-    2.4,
-    3.04
-   ]
-  ]
- },
- "L09_a": {
-  "gen": "GZLnyNHL1e746bhWoVmF",
-  "prompt": "[confident] Tout est sur /jetu ɡaz/ point com.",
-  "dur": 2.24,
-  "words": [
-   [
-    "[confident]",
-    0,
-    0.067
-   ],
-   [
-    "Tout",
-    0.08,
-    0.24
-   ],
-   [
-    "est",
-    0.32,
-    0.4
-   ],
-   [
-    "sur",
-    0.52,
-    0.64
-   ],
-   [
-    "/jetu",
-    0.72,
-    0.96
-   ],
-   [
-    "ɡaz/",
-    1.04,
+    "Yétou",
+    1.08,
     1.36
    ],
    [
-    "point",
+    "Gaz",
     1.4,
-    1.44
-   ],
-   [
-    "com.",
-    1.6,
-    2.08
-   ]
-  ]
- },
- "L09_b": {
-  "gen": "r7dVq5BVpQxaxB0Q4QXQ",
-  "prompt": "[confident] Tout est sur /jetu ɡaz/ point com.",
-  "dur": 2.24,
-  "words": [
-   [
-    "[confident]",
-    0,
-    0.067
-   ],
-   [
-    "Tout",
-    0.08,
-    0.24
-   ],
-   [
-    "est",
-    0.32,
-    0.4
-   ],
-   [
-    "sur",
-    0.52,
-    0.64
-   ],
-   [
-    "/jetu",
-    0.72,
-    0.96
-   ],
-   [
-    "ɡaz/",
-    1.04,
-    1.36
-   ],
-   [
-    "point",
-    1.44,
-    1.52
-   ],
-   [
-    "com.",
-    1.6,
-    2.08
-   ]
-  ]
- },
- "L10_a": {
-  "gen": "dND6UVM5YNzSieXg08dP",
-  "prompt": "[confident] Rapide. Fiable. Sécurisé.",
-  "dur": 2.64,
-  "words": [
-   [
-    "[confident]",
-    0,
-    0.133
-   ],
-   [
-    "Rapide.",
-    0.16,
-    0.84
-   ],
-   [
-    "Fiable.",
-    1.04,
     1.68
    ],
    [
-    "Sécurisé.",
-    1.84,
-    2.72
+    "!",
+    2,
+    2.027
+   ],
+   [
+    "La",
+    2.053,
+    2.08
+   ],
+   [
+    "flamme",
+    2.24,
+    2.48
+   ],
+   [
+    "de",
+    2.56,
+    2.64
+   ],
+   [
+    "chez",
+    2.72,
+    2.8
+   ],
+   [
+    "nous.",
+    2.84,
+    3.36
    ]
-  ]
+  ],
+  "gen": "fAVKwHUsMMXI4mnZntAC"
  },
- "L10_b": {
-  "gen": "RCvIGOL2kf5kJVmPnYPf",
-  "prompt": "[confident] Rapide. Fiable. Sécurisé.",
-  "dur": 2.64,
+ "VO_N05_b": {
+  "session": "0eqxV8Jqf7V7bVDMysqA",
+  "prompt": "[excited] [quickly] La solution, c'est Yétou Gaz ! La flamme de chez nous.",
+  "dur": 3.44,
+  "words": [
+   [
+    "[excited]",
+    0,
+    0.036
+   ],
+   [
+    "[quickly]",
+    0.044,
+    0.073
+   ],
+   [
+    "La",
+    0.08,
+    0.16
+   ],
+   [
+    "solution,",
+    0.24,
+    0.84
+   ],
+   [
+    "c'est",
+    0.96,
+    1.04
+   ],
+   [
+    "Yétou",
+    1.12,
+    1.44
+   ],
+   [
+    "Gaz",
+    1.48,
+    1.76
+   ],
+   [
+    "!",
+    2.08,
+    2.107
+   ],
+   [
+    "La",
+    2.133,
+    2.16
+   ],
+   [
+    "flamme",
+    2.32,
+    2.56
+   ],
+   [
+    "de",
+    2.6,
+    2.64
+   ],
+   [
+    "chez",
+    2.72,
+    2.88
+   ],
+   [
+    "nous.",
+    2.933,
+    3.28
+   ]
+  ],
+  "gen": "Ovj7IRFq72rQhjhyVdmO"
+ },
+ "VO_N06_a": {
+  "session": "tvYXdNd6ctH3fiTcQDFA",
+  "prompt": "[confident] [quickly] 6, 12, et 35 kilos : pour la maison comme pour les pros.",
+  "dur": 4.56,
   "words": [
    [
     "[confident]",
     0,
-    0.133
+    0.067
    ],
    [
-    "Rapide.",
+    "[quickly]",
+    0.08,
+    0.144
+   ],
+   [
+    "6,",
     0.16,
-    0.84
+    0.6
    ],
    [
-    "Fiable.",
-    1.04,
-    1.64
+    "12,",
+    0.72,
+    1.24
    ],
    [
-    "Sécurisé.",
-    1.84,
-    2.72
-   ]
-  ]
- },
- "L11_a": {
-  "gen": "MaS9KmmnA6lBL1z43Yac",
-  "prompt": "[warmly] /jetu ɡaz/ !",
-  "dur": 1.52,
-  "words": [
-   [
-    "[warmly]",
-    0,
-    0.2
-   ],
-   [
-    "/jetu",
-    0.24,
-    0.56
-   ],
-   [
-    "ɡaz/",
-    0.64,
-    1.04
-   ],
-   [
-    "!",
+    "et",
     1.36,
     1.52
+   ],
+   [
+    "35",
+    1.56,
+    1.92
+   ],
+   [
+    "kilos",
+    2,
+    2.48
+   ],
+   [
+    ":",
+    2.8,
+    2.84
+   ],
+   [
+    "pour",
+    2.88,
+    2.96
+   ],
+   [
+    "la",
+    3.04,
+    3.08
+   ],
+   [
+    "maison",
+    3.12,
+    3.6
+   ],
+   [
+    "comme",
+    3.64,
+    3.76
+   ],
+   [
+    "pour",
+    3.84,
+    3.92
+   ],
+   [
+    "les",
+    3.96,
+    4
+   ],
+   [
+    "pros.",
+    4.08,
+    4.56
    ]
-  ]
+  ],
+  "gen": "oxdPDf6dNtmXK4IWhHbg"
  },
- "L11_b": {
-  "gen": "S2YRc1eGLFiJ668M8iwc",
-  "prompt": "[warmly] /jetu ɡaz/ !",
-  "dur": 1.44,
-  "words": [
-   [
-    "[warmly]",
-    0,
-    0.2
-   ],
-   [
-    "/jetu",
-    0.24,
-    0.64
-   ],
-   [
-    "ɡaz/",
-    0.72,
-    1.12
-   ],
-   [
-    "!",
-    1.44,
-    1.52
-   ]
-  ]
- },
- "L10b_a": {
-  "gen": "ORQmd5zljCmnSfFk2uj9",
-  "prompt": "[confident] [quickly] Rapide, fiable, sécurisé.",
-  "dur": 2.24,
+ "VO_N06_b": {
+  "session": "QonSDcRisSij2HOgnc10",
+  "prompt": "[confident] [quickly] 6, 12, et 35 kilos : pour la maison comme pour les pros.",
+  "dur": 4.4,
   "words": [
    [
     "[confident]",
@@ -1039,24 +718,629 @@
     0.145
    ],
    [
-    "Rapide,",
+    "6,",
     0.16,
-    0.68
+    0.6
    ],
    [
-    "fiable,",
-    0.8,
-    1.24
+    "12,",
+    0.72,
+    1.08
    ],
    [
-    "sécurisé.",
-    1.36,
-    2.08
+    "et",
+    1.2,
+    1.36
+   ],
+   [
+    "35",
+    1.4,
+    1.76
+   ],
+   [
+    "kilos",
+    1.84,
+    2.32
+   ],
+   [
+    ":",
+    2.64,
+    2.667
+   ],
+   [
+    "pour",
+    2.693,
+    2.72
+   ],
+   [
+    "la",
+    2.8,
+    2.88
+   ],
+   [
+    "maison",
+    2.92,
+    3.28
+   ],
+   [
+    "comme",
+    3.36,
+    3.52
+   ],
+   [
+    "pour",
+    3.6,
+    3.68
+   ],
+   [
+    "les",
+    3.72,
+    3.76
+   ],
+   [
+    "pros.",
+    3.84,
+    4.4
    ]
-  ]
+  ],
+  "gen": "0gEZ1Cb5DxcmMO7hgHUZ"
  },
- "L10b_b": {
-  "gen": "LBSniwtDuET6X9QGcXwo",
+ "VO_N07_a": {
+  "session": "lzkKvIPQoTTCmhepm7so",
+  "prompt": "[energetic] [quickly] Des kits complets : réchaud, tuyau, détendeur… prêts à brancher !",
+  "dur": 4,
+  "words": [
+   [
+    "[energetic]",
+    0,
+    0.067
+   ],
+   [
+    "[quickly]",
+    0.08,
+    0.187
+   ],
+   [
+    "Des",
+    0.213,
+    0.24
+   ],
+   [
+    "kits",
+    0.32,
+    0.4
+   ],
+   [
+    "complets",
+    0.48,
+    0.8
+   ],
+   [
+    ":",
+    1.04,
+    1.08
+   ],
+   [
+    "réchaud,",
+    1.12,
+    1.64
+   ],
+   [
+    "tuyau,",
+    1.68,
+    2.12
+   ],
+   [
+    "détendeur…",
+    2.16,
+    2.88
+   ],
+   [
+    "prêts",
+    3.04,
+    3.2
+   ],
+   [
+    "à",
+    3.24,
+    3.28
+   ],
+   [
+    "brancher",
+    3.4,
+    3.68
+   ],
+   [
+    "!",
+    3.84,
+    4
+   ]
+  ],
+  "gen": "jIzYkxsJKjhkPpqLnksq"
+ },
+ "VO_N07_b": {
+  "session": "cX9Aq6SkbXdwca0gjBl2",
+  "prompt": "[energetic] [quickly] Des kits complets : réchaud, tuyau, détendeur… prêts à brancher !",
+  "dur": 3.92,
+  "words": [
+   [
+    "[energetic]",
+    0,
+    0.036
+   ],
+   [
+    "[quickly]",
+    0.044,
+    0.073
+   ],
+   [
+    "Des",
+    0.08,
+    0.16
+   ],
+   [
+    "kits",
+    0.28,
+    0.4
+   ],
+   [
+    "complets",
+    0.48,
+    0.8
+   ],
+   [
+    ":",
+    1.04,
+    1.12
+   ],
+   [
+    "réchaud,",
+    1.2,
+    1.6
+   ],
+   [
+    "tuyau,",
+    1.64,
+    2.08
+   ],
+   [
+    "détendeur…",
+    2.12,
+    2.96
+   ],
+   [
+    "prêts",
+    3,
+    3.12
+   ],
+   [
+    "à",
+    3.16,
+    3.2
+   ],
+   [
+    "brancher",
+    3.36,
+    3.6
+   ],
+   [
+    "!",
+    3.76,
+    4
+   ]
+  ],
+  "gen": "WHKKVT7yg95TKEayGN5j"
+ },
+ "VO_N08_a": {
+  "session": "VrjLBsvcvIHLBue1989E",
+  "prompt": "[energetic] [quickly] Votre recharge, livrée en express à domicile, à Lubumbashi et Kolwezi !",
+  "dur": 4.48,
+  "words": [
+   [
+    "[energetic]",
+    0,
+    0.067
+   ],
+   [
+    "[quickly]",
+    0.08,
+    0.293
+   ],
+   [
+    "Votre",
+    0.347,
+    0.4
+   ],
+   [
+    "recharge,",
+    0.48,
+    1.08
+   ],
+   [
+    "livrée",
+    1.2,
+    1.44
+   ],
+   [
+    "en",
+    1.52,
+    1.6
+   ],
+   [
+    "express",
+    1.8,
+    2
+   ],
+   [
+    "à",
+    2.08,
+    2.107
+   ],
+   [
+    "domicile,",
+    2.133,
+    2.68
+   ],
+   [
+    "à",
+    2.8,
+    2.84
+   ],
+   [
+    "Lubumbashi",
+    2.88,
+    3.52
+   ],
+   [
+    "et",
+    3.6,
+    3.68
+   ],
+   [
+    "Kolwezi",
+    3.72,
+    4.16
+   ],
+   [
+    "!",
+    4.32,
+    4.48
+   ]
+  ],
+  "gen": "xQvaJ4weM4oqXiUwICGU"
+ },
+ "VO_N08_b": {
+  "session": "5tWppL0w5t93oyLEqaZL",
+  "prompt": "[energetic] [quickly] Votre recharge, livrée en express à domicile, à Lubumbashi et Kolwezi !",
+  "dur": 4.4,
+  "words": [
+   [
+    "[energetic]",
+    0,
+    0.067
+   ],
+   [
+    "[quickly]",
+    0.08,
+    0.24
+   ],
+   [
+    "Votre",
+    0.28,
+    0.32
+   ],
+   [
+    "recharge,",
+    0.4,
+    1
+   ],
+   [
+    "livrée",
+    1.12,
+    1.36
+   ],
+   [
+    "en",
+    1.44,
+    1.52
+   ],
+   [
+    "express",
+    1.72,
+    1.92
+   ],
+   [
+    "à",
+    2,
+    2.027
+   ],
+   [
+    "domicile,",
+    2.053,
+    2.6
+   ],
+   [
+    "à",
+    2.72,
+    2.76
+   ],
+   [
+    "Lubumbashi",
+    2.8,
+    3.44
+   ],
+   [
+    "et",
+    3.52,
+    3.6
+   ],
+   [
+    "Kolwezi",
+    3.64,
+    4.08
+   ],
+   [
+    "!",
+    4.24,
+    4.4
+   ]
+  ],
+  "gen": "GDgPiz9X9EbmHC4zKQqv"
+ },
+ "VO_N09_a": {
+  "session": "WUZTdu9aw8G24xvP5SGw",
+  "prompt": "[warmly] [quickly] Commandez en un seul message, et payez à la livraison.",
+  "dur": 2.8,
+  "words": [
+   [
+    "[warmly]",
+    0,
+    0.036
+   ],
+   [
+    "[quickly]",
+    0.044,
+    0.073
+   ],
+   [
+    "Commandez",
+    0.08,
+    0.48
+   ],
+   [
+    "en",
+    0.52,
+    0.56
+   ],
+   [
+    "un",
+    0.64,
+    0.72
+   ],
+   [
+    "seul",
+    0.76,
+    0.88
+   ],
+   [
+    "message,",
+    0.96,
+    1.48
+   ],
+   [
+    "et",
+    1.52,
+    1.68
+   ],
+   [
+    "payez",
+    1.76,
+    1.92
+   ],
+   [
+    "à",
+    1.947,
+    1.973
+   ],
+   [
+    "la",
+    2,
+    2.08
+   ],
+   [
+    "livraison.",
+    2.16,
+    2.8
+   ]
+  ],
+  "gen": "dP8U77vasvewDBCTdSS2"
+ },
+ "VO_N09_b": {
+  "session": "QmoNf8QHg7sPOHpxMd24",
+  "prompt": "[warmly] [quickly] Commandez en un seul message, et payez à la livraison.",
+  "dur": 2.88,
+  "words": [
+   [
+    "[warmly]",
+    0,
+    0.036
+   ],
+   [
+    "[quickly]",
+    0.044,
+    0.073
+   ],
+   [
+    "Commandez",
+    0.08,
+    0.48
+   ],
+   [
+    "en",
+    0.56,
+    0.64
+   ],
+   [
+    "un",
+    0.68,
+    0.72
+   ],
+   [
+    "seul",
+    0.8,
+    0.88
+   ],
+   [
+    "message,",
+    0.96,
+    1.48
+   ],
+   [
+    "et",
+    1.52,
+    1.68
+   ],
+   [
+    "payez",
+    1.76,
+    1.92
+   ],
+   [
+    "à",
+    1.96,
+    2
+   ],
+   [
+    "la",
+    2.04,
+    2.08
+   ],
+   [
+    "livraison.",
+    2.16,
+    2.88
+   ]
+  ],
+  "gen": "A76KChR61DlGiA3CvtFd"
+ },
+ "VO_N10_a": {
+  "session": "IwgN8GUpFPyNkbXTrc70",
+  "prompt": "[excited] [quickly] Tout est sur Yétou Gaz point com !",
+  "dur": 1.84,
+  "words": [
+   [
+    "[excited]",
+    0,
+    0.033
+   ],
+   [
+    "[quickly]",
+    0.04,
+    0.067
+   ],
+   [
+    "Tout",
+    0.073,
+    0.16
+   ],
+   [
+    "est",
+    0.24,
+    0.32
+   ],
+   [
+    "sur",
+    0.4,
+    0.48
+   ],
+   [
+    "Yétou",
+    0.52,
+    0.76
+   ],
+   [
+    "Gaz",
+    0.8,
+    1.04
+   ],
+   [
+    "point",
+    1.08,
+    1.12
+   ],
+   [
+    "com",
+    1.2,
+    1.52
+   ],
+   [
+    "!",
+    1.68,
+    1.84
+   ]
+  ],
+  "gen": "6JK1gTU34zydV9RsHFry"
+ },
+ "VO_N10_b": {
+  "session": "BxJM3eL1bCSnmTv4R6he",
+  "prompt": "[excited] [quickly] Tout est sur Yétou Gaz point com !",
+  "dur": 1.84,
+  "words": [
+   [
+    "[excited]",
+    0,
+    0.033
+   ],
+   [
+    "[quickly]",
+    0.04,
+    0.067
+   ],
+   [
+    "Tout",
+    0.073,
+    0.16
+   ],
+   [
+    "est",
+    0.24,
+    0.32
+   ],
+   [
+    "sur",
+    0.4,
+    0.48
+   ],
+   [
+    "Yétou",
+    0.52,
+    0.76
+   ],
+   [
+    "Gaz",
+    0.8,
+    0.96
+   ],
+   [
+    "point",
+    1.04,
+    1.12
+   ],
+   [
+    "com",
+    1.2,
+    1.52
+   ],
+   [
+    "!",
+    1.68,
+    1.84
+   ]
+  ],
+  "gen": "sFk6a61GNQ16ASEgT4D8"
+ },
+ "VO_N11_a": {
+  "session": "uR2S0FYefgV8K6mccFZ6",
   "prompt": "[confident] [quickly] Rapide, fiable, sécurisé.",
   "dur": 2.16,
   "words": [
@@ -1085,6 +1369,96 @@
     1.44,
     2.24
    ]
-  ]
+  ],
+  "gen": "jqsvveBXSJhEJrNm2F4Z"
+ },
+ "VO_N11_b": {
+  "session": "U1UPeD08BnpKFf4gAw7L",
+  "prompt": "[confident] [quickly] Rapide, fiable, sécurisé.",
+  "dur": 2.08,
+  "words": [
+   [
+    "[confident]",
+    0,
+    0.067
+   ],
+   [
+    "[quickly]",
+    0.08,
+    0.133
+   ],
+   [
+    "Rapide,",
+    0.147,
+    0.68
+   ],
+   [
+    "fiable,",
+    0.8,
+    1.24
+   ],
+   [
+    "sécurisé.",
+    1.36,
+    2.08
+   ]
+  ],
+  "gen": "oJxQ8c1iIpjtAbqspz3B"
+ },
+ "VO_N12_a": {
+  "session": "wV6ehzUScqcmvOHuUAQi",
+  "prompt": "[excited] Yétou Gaz !",
+  "dur": 1.6,
+  "words": [
+   [
+    "[excited]",
+    0,
+    0.133
+   ],
+   [
+    "Yétou",
+    0.16,
+    0.56
+   ],
+   [
+    "Gaz",
+    0.64,
+    1.2
+   ],
+   [
+    "!",
+    1.28,
+    1.6
+   ]
+  ],
+  "gen": "0cN16SwQ17ugW0bz8GXD"
+ },
+ "VO_N12_b": {
+  "session": "bCx5NHC3QatCpjOWHRCs",
+  "prompt": "[excited] Yétou Gaz !",
+  "dur": 1.52,
+  "words": [
+   [
+    "[excited]",
+    0,
+    0.176
+   ],
+   [
+    "Yétou",
+    0.208,
+    0.48
+   ],
+   [
+    "Gaz",
+    0.56,
+    1.12
+   ],
+   [
+    "!",
+    1.36,
+    1.52
+   ]
+  ],
+  "gen": "eugoso7ByZECfWOF00QF"
  }
 }

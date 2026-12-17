@@ -30,7 +30,7 @@ Price hiding: leaf text nodes matching price patterns ($NN, USD/TTC, RECHARGE $N
 | G1 | `generated/G1_charcoal.png` 2048×1152 | Seedream 5 Pro | none |
 | G2 | `generated/G2_hotplate.png` 2048×1152 | Seedream 5 Pro | none (unbranded appliance) |
 | G3 | `generated/G3_gasflame.png` 2048×1152 | Seedream 5 Pro | removed a stray circular artefact at ~(172,545) with a feathered patch |
-| G4 | `generated/G4_delivery_raw.png` → `G4_delivery.png` 2752×1536 | Nano Banana Pro + official refs | Generated polo logo inpainted out; **official** logo-white composited (304×146 @ (442,717)) with fabric shading + grain |
+| G4 (v1.2) | `generated/G4_delivery_raw.png` → `G4_delivery.png` 2752×1536 | Nano Banana Pro image edit of the v1.1 plate + official 12 kg ref | Pose corrected: the cylinder is set down by the collar, arm straight, body leaning, so it reads as heavy. Generated polo print replaced by the **official** logo-white with `tools/polo_logo.py` (215×103, angle 6°, cloth shading + grain). v1.1 files kept as `G4_delivery_v1.png` / `G4_delivery_raw_v1.png` |
 | G5a | `generated/G5a_phone_green.png` → `_plate.png` + `_mask1.png` | Seedream 5 Pro | Green screen keyed (`tools/screen_key.py`), despilled, screen filled near-black; quad in `screens.json` |
 | G5b | `generated/G5b_laptop_green.png` → `_plate.png` + `_mask1/2.png` | Seedream 5 Pro | As G5a; laptop + phone mattes separated (MORPH_OPEN) |
 | G6 | `generated/G6_stage.png` 2048×1152 | Seedream 5 Pro | none |
@@ -65,8 +65,8 @@ Sources used are in `audio/source/` (21 files, MP3 as delivered by the generator
 
 Licence: generated under the client's ElevenLabs plan (commercial use per its terms). No library or third-party music.
 
-### Voice-over (v1.1)
-`audio/source/vo/VO_*.mp3`: 11 selected takes, ElevenLabs `eleven_v4`, library voice « Tony – Punchy Ad & Social Voice » (`fsYODoWLWYJ5ai6CAN3M`). `_takes_meta.json` holds the prompts, durations and word timings of all 24 takes. Script, cuts and sync are in `09_VO_SCRIPT.md`. No cloned voice was used.
+### Voice-over (v1.2)
+`audio/source/vo/VO_N*.mp3`: 12 selected takes, ElevenLabs `eleven_v4`, library voice « Tony – Punchy Ad & Social Voice » (`fsYODoWLWYJ5ai6CAN3M`). The brand is spelled « Yétou Gaz » so it is said ye-tou gaz. Takes play at 1.10× with pitch preserved (Rubber Band in `tools/mix_audio.py`). `_takes_meta.json` holds the prompts, durations and word timings of all 24 takes. Script, cuts and sync are in `09_VO_SCRIPT.md`. The v1.1 takes are archived in `audio/source/vo/v1_1/`. No cloned voice was used.
 
 ## Unused captures
 `mobile_hero.png` stays unused in the film (live-site header bug, see QC notes). S09 uses `mobile_kits.png` only.
@@ -76,3 +76,5 @@ Licence: generated under the client's ElevenLabs plan (commercial use per its te
 - Production (3 Veo clips, 4 music takes, 28 SFX takes): 4,202 credits.
 - Voice-over (v1.1, 24 TTS takes): 574 credits.
 - Account after v1.1: 20,967 / 30,099 used, 9,132 remaining.
+- v1.2 (G4 pose edit: 4 × Nano Banana Pro 2K edits; new VO: 24 TTS takes): 6,169 credits. The image edit was most of it.
+- Account after v1.2: 27,136 / 30,099 used, **2,963 remaining** until the monthly reset.

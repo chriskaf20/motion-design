@@ -34,7 +34,7 @@ TARGET_LUFS = -16.0
 TP_CEIL = -1.0
 SFX_BUS_DB = 4.5     # SFX bus vs music bed (ad mix: effects forward, music under)
 VO_BUS_DB = 4.5      # VO bus trim (VO is peak-normalised to -3 dBFS before this)
-MUSIC_DUCK_DB = -9.5 # music under speech
+MUSIC_DUCK_DB = -8.0  # v1.2: denser VO, so a lighter duck keeps the bed driving
 SFX_DUCK_DB = -6.0   # SFX under speech
 
 
@@ -45,13 +45,25 @@ def fr(frames):
 _cache = {}
 
 
-def load(name):
-    if name not in _cache:
-        y, _ = librosa.load(os.path.join(SRC, *name.split("/")) + ".mp3", sr=SR, mono=False)
+def load(name, tempo=1.0):
+    """Load a source MP3. tempo != 1: pitch- and formant-preserving time-stretch (Rubber Band via ffmpeg)."""
+    key = (name, tempo)
+    if key not in _cache:
+        path = os.path.join(SRC, *name.split("/")) + ".mp3"
+        if tempo != 1.0:
+            import subprocess, tempfile
+            with tempfile.TemporaryDirectory() as td:
+                out = os.path.join(td, "t.wav")
+                subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", path, "-af",
+                                f"rubberband=tempo={tempo}:pitchq=quality:formant=preserved:transients=mixed",
+                                "-ar", str(SR), out], check=True)
+                y, _ = librosa.load(out, sr=SR, mono=False)
+        else:
+            y, _ = librosa.load(path, sr=SR, mono=False)
         if y.ndim == 1:
             y = np.stack([y, y])
-        _cache[name] = y.astype(np.float64)
-    return _cache[name]
+        _cache[key] = y.astype(np.float64)
+    return _cache[key]
 
 
 def db(x):
@@ -62,10 +74,14 @@ CUES = []  # (stem, id, file, comp_time, note)
 
 
 def place(bus, stem, name, at, *, src_in=0.0, anchor=0.0, length=None, gain=0.0, peak=None,
-          fade_in=0.004, fade_out=0.02, rate=1.0, pan=0.0, note=""):
+          fade_in=0.004, fade_out=0.02, rate=1.0, tempo=1.0, pan=0.0, note=""):
     """Place `name` so that source time `src_in + anchor` lands on comp time `at`.
-    peak: normalise the used segment to this peak dBFS before `gain`. rate: varispeed (pitch+time)."""
-    y = load(name)
+    peak: normalise the used segment to this peak dBFS before `gain`. rate: varispeed (pitch+time).
+    tempo: time-stretch with pitch kept; src_in/anchor/length stay in ORIGINAL source seconds."""
+    y = load(name, tempo)
+    if tempo != 1.0:
+        src_in, anchor = src_in / tempo, anchor / tempo
+        length = None if length is None else length / tempo
     if rate != 1.0:
         y = np.stack([librosa.resample(c, orig_sr=SR * rate, target_sr=SR) for c in y])
         src_in, anchor = src_in / rate, anchor / rate
@@ -175,37 +191,49 @@ def build():
 
 # ── VOICE-OVER ─────────────────────────────────────────────────────────────
 # Voice: ElevenLabs library voice "Tony - Punchy Ad & Social Voice" (fr, light African accent), model eleven_v4.
-# Each line is cut at word boundaries (word timings returned by the generator, audio/source/vo/_takes_meta.json)
-# and the anchored word is placed on its picture event. (file, src_in, src_out, anchor_word_time, comp_time, text)
-VO_VOICE = "Tony - Punchy Ad & Social Voice (fsYODoWLWYJ5ai6CAN3M) · eleven_v4"
+# Brand spelled « Yétou Gaz » in the prompts so it is said ye-tou gaz (client correction, v1.2).
+# Each take is cut at word boundaries (word timings returned by the generator, audio/source/vo/_takes_meta.json),
+# played 1.10x faster with pitch and formants preserved, and the anchored word is placed on its picture event.
+# Tuple: (file, src_in, src_out, anchor_word_time, comp_time, text) — src times in the ORIGINAL take.
+VO_VOICE = "Tony - Punchy Ad & Social Voice (fsYODoWLWYJ5ai6CAN3M) · eleven_v4 · played at 1.10x"
+VO_TEMPO = 1.10
 
 
 def vo_plan():
     ev = lambda k: fr(EV[k])
     sc = lambda k: fr(SC[k][0])
+    T = VO_TEMPO
     lands = [fr(x) + 0.06 for x in EV["s06_lands"]]  # word just after the thud: impact leads, voice follows
+    s06_tail = lands[2] + (2.40 - 1.40) / T + 0.06
+    s07_b = sc("S07") + 0.40 + (0.86 - 0.06) / T + 0.12
+    s08_a = sc("S08") + 0.62
+    s08_b = s08_a + (1.98 - 0.24) / T + 0.10
     return [
-        ("VO_L01_a", 0.20, 1.76, 0.24, ev("s01_text"), "Fatigué du charbon ?"),
-        ("VO_L02_a", 0.22, 1.92, 0.24, sc("S02") + fr(10), "Marre des plaques électriques ?"),
-        ("VO_L03_a", 0.14, 2.80, 0.16, sc("S03") + 0.12, "Plus de gaz… au pire moment ?"),
-        ("VO_L04_b", 0.06, 1.02, 0.08, sc("S05") + 0.20, "La solution est là :"),
-        ("VO_L04_b", 1.30, 3.45, 1.36, sc("S05") + 1.15, "YetuGaz, la flamme de chez nous !"),
-        ("VO_L05_a", 0.12, 0.72, 0.16, lands[0], "6,"),
-        ("VO_L05_a", 0.72, 1.16, 0.80, lands[1], "12"),
-        ("VO_L05_a", 1.16, 2.60, 1.52, lands[2], "ou 35 kilos."),
-        ("VO_L06_a", 0.14, 2.72, 0.16, sc("S07") + 0.15, "Des kits de cuisson complets, prêts à brancher."),
-        ("VO_L07_b", 0.20, 3.04, 0.24, sc("S08") + 0.15, "Recharge et livraison express, à domicile."),
-        ("VO_L08_a", 0.06, 3.04, 0.08, sc("S09") + 0.20, "Un message depuis votre téléphone, et c'est commandé."),
-        ("VO_L09_a", 0.06, 2.14, 0.08, sc("S10") + 0.05, "Tout est sur yetugaz.com."),
-        ("VO_L10b_a", 0.15, 2.20, 0.16, sc("S11") + 0.12, "Rapide, fiable, sécurisé."),
-        ("VO_L11_a", 0.22, 1.30, 0.24, fr(EV["s12_logo"]) + 0.06, "YetuGaz !"),
+        ("VO_N01_a", 0.06, 1.62, 0.08, ev("s01_text") - 0.05, "Fatigué de la fumée du charbon ?"),
+        ("VO_N02_a", 0.06, 2.42, 1.92, ev("s02_power_off"), "Les plaques électriques… et les coupures de courant ?"),
+        ("VO_N03_b", 0.13, 1.62, 0.52, ev("s03_flame_out") + 0.05, "Et plus de gaz en pleine cuisson ?"),
+        ("VO_N04_b", 0.13, 2.42, 0.15, sc("S04") + 0.10, "Vous cherchez du gaz, livré directement chez vous ?"),
+        ("VO_N05_a", 0.06, 3.40, 0.08, sc("S05") + 0.12, "La solution, c'est Yétou Gaz ! La flamme de chez nous."),
+        ("VO_N06_b", 0.14, 0.64, 0.16, lands[0], "6,"),
+        ("VO_N06_b", 0.70, 1.12, 0.72, lands[1], "12,"),
+        ("VO_N06_b", 1.38, 2.40, 1.40, lands[2], "35 kilos :"),
+        ("VO_N06_b", 2.67, 4.42, 2.69, s06_tail, "pour la maison comme pour les pros."),
+        ("VO_N07_b", 0.06, 0.86, 0.08, sc("S07") + 0.40, "Des kits complets :"),
+        ("VO_N07_b", 1.16, 3.72, 1.20, s07_b, "réchaud, tuyau, détendeur… prêts à brancher !"),
+        ("VO_N08_b", 0.24, 1.98, 0.28, s08_a, "Votre recharge, livrée en express,"),
+        ("VO_N08_b", 2.70, 4.12, 2.72, s08_b, "à Lubumbashi et Kolwezi !"),
+        ("VO_N09_a", 0.06, 2.82, 0.96, ev("s09_bubble") + 0.10, "Commandez en un seul message, et payez à la livraison."),
+        ("VO_N10_a", 0.05, 1.58, 0.07, sc("S10") + 0.50, "Tout est sur Yétou Gaz point com !"),
+        ("VO_N11_b", 0.13, 2.10, 0.15, EV["s11_tiles"][0] / FPS, "Rapide, fiable, sécurisé."),
+        ("VO_N12_b", 0.19, 1.30, 0.21, fr(EV["s12_logo"]) + 0.02, "Yétou Gaz !"),
     ]
 
 
 def build_vo():
     vo = np.zeros((2, N))
     for name, a, b, anchor, at, text in vo_plan():
-        place(vo, "vo", "vo/" + name, at, src_in=a, length=b - a, anchor=anchor - a, fade_in=0.012, fade_out=0.04, note=f"« {text} »")
+        place(vo, "vo", "vo/" + name, at, src_in=a, length=b - a, anchor=anchor - a, tempo=VO_TEMPO,
+              fade_in=0.012, fade_out=0.04, note=f"« {text} »")
     vo *= db(-3.0) / (np.max(np.abs(vo)) + 1e-12)
     return vo
 

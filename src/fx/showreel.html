@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FX showreel — CapCut / After Effects effects in code</title>
+<style>
+@font-face { font-family: "Josefin"; font-weight: 300; src: url(../vendor/fonts/josefin-sans-300-normal.woff2) format("woff2"); }
+@font-face { font-family: "Josefin"; font-weight: 400; src: url(../vendor/fonts/josefin-sans-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Josefin"; font-weight: 600; src: url(../vendor/fonts/josefin-sans-600-normal.woff2) format("woff2"); }
+@font-face { font-family: "Cormorant"; font-weight: 600; font-style: italic; src: url(../vendor/fonts/cormorant-garamond-600-italic.woff2) format("woff2"); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: #000; overflow: hidden; }
+#stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; transform-origin: 0 0;
+  background: #05060a; color: #fff; font-family: "Josefin", sans-serif; -webkit-font-smoothing: antialiased; }
+#cam, .clip { position: absolute; inset: 0; }
+.clip { visibility: hidden; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.clip .bg { position: absolute; inset: -10%; }
+.big { position: relative; font-weight: 600; font-size: 190px; line-height: .95; letter-spacing: -.01em; text-transform: uppercase; }
+.sub { position: relative; font-weight: 300; font-size: 44px; letter-spacing: .16em; text-transform: uppercase; margin-top: 36px; opacity: .9; }
+.serif { font-family: "Cormorant", serif; font-style: italic; font-weight: 600; text-transform: none; letter-spacing: 0; }
+.card { position: absolute; left: 70px; right: 70px; bottom: 420px; padding: 34px 40px; border-radius: 28px; text-align: left;
+  background: rgba(0,0,0,.42); backdrop-filter: blur(6px); border: 2px solid rgba(255,255,255,.18); }
+.card b { display: block; font-weight: 600; font-size: 40px; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 18px; }
+.card p { font-weight: 400; font-size: 31px; line-height: 1.45; opacity: .92; }
+.card p i { font-style: normal; color: #FFD84A; font-weight: 600; }
+.tag { position: absolute; top: 250px; left: 70px; font-weight: 600; font-size: 30px; letter-spacing: .22em; padding: 14px 24px; border-radius: 60px; background: #fff; color: #000; }
+.ring { position: absolute; border-radius: 50%; border: 22px solid rgba(255,255,255,.22); left: 50%; top: 50%; transform: translate(-50%,-50%); }
+#speed-hud { position: relative; font-weight: 600; font-size: 120px; margin-top: 30px; color: #FFD84A; font-variant-numeric: tabular-nums; }
+#speed-src { position: relative; font-weight: 300; font-size: 38px; letter-spacing: .14em; margin-top: 12px; }
+.cap { position: relative; font-weight: 600; font-size: 86px; line-height: 1.2; max-width: 900px; text-transform: uppercase;
+  -webkit-text-stroke: 3px #000; paint-order: stroke fill; text-shadow: 0 8px 0 rgba(0,0,0,.5); }
+.type { position: relative; font-weight: 400; font-size: 58px; letter-spacing: .04em; margin-bottom: 70px; font-family: ui-monospace, Menlo, monospace; }
+.stamp { position: absolute; top: 230px; right: 80px; font-family: ui-monospace, Menlo, monospace; font-size: 44px; color: #fff; text-shadow: 3px 0 #f0f, -3px 0 #0ff; }
+.play { position: absolute; top: 230px; left: 80px; font-family: ui-monospace, Menlo, monospace; font-size: 44px; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="cam">
+    <!-- 1 · title -->
+    <section class="clip" id="c1">
+      <div class="bg" style="background: radial-gradient(60% 40% at 50% 40%, #2a3cff 0%, #10164a 55%, #05060a 100%)"></div>
+      <div class="big" id="t1" style="font-size:150px;white-space:nowrap">FX&nbsp;LIBRARY</div>
+      <div class="sub" id="t1s">CapCut · After Effects · in code</div>
+    </section>
+    <!-- 2 · whip -->
+    <section class="clip" id="c2">
+      <div class="bg" id="b2" style="background: repeating-linear-gradient(100deg, #ff5a1f 0 120px, #ff2d55 120px 240px)"></div>
+      <div class="tag">Transition</div>
+      <div class="big">Whip<br>pan</div>
+      <div class="card"><b>Whip / swipe</b><p><i>CapCut</i> Transitions › Camera › Swipe<br><i>AE</i> Position 6 f + Directional Blur + motion blur</p></div>
+    </section>
+    <!-- 3 · zoom -->
+    <section class="clip" id="c3">
+      <div class="bg" style="background: radial-gradient(circle at 50% 50%, #ffd84a, #ff8a00 45%, #a1001f 100%)"></div>
+      <div class="ring" style="width:520px;height:520px"></div><div class="ring" style="width:900px;height:900px"></div><div class="ring" style="width:1300px;height:1300px"></div>
+      <div class="tag">Transition</div>
+      <div class="big">Zoom<br>in</div>
+      <div class="card"><b>Zoom / pull in</b><p><i>CapCut</i> Transitions › Pull in · Zoom<br><i>AE</i> Transform scale 100→260 % + CC Radial Blur</p></div>
+    </section>
+    <!-- 4 · spin -->
+    <section class="clip" id="c4">
+      <div class="bg" id="b4" style="inset:-60%; background: repeating-conic-gradient(from 0deg at 50% 50%, #00c2a8 0 15deg, #00576e 15deg 30deg)"></div>
+      <div class="tag">Transition</div>
+      <div class="big">Spin</div>
+      <div class="card"><b>Rotate / spin blur</b><p><i>CapCut</i> Transitions › Camera › Rotate<br><i>AE</i> Rotation ±140° ease-in/out + blur</p></div>
+    </section>
+    <!-- 5 · glitch -->
+    <section class="clip" id="c5">
+      <div class="bg" style="background: linear-gradient(#000,#000), #000; background-image: linear-gradient(rgba(0,255,220,.25) 2px, transparent 2px), linear-gradient(90deg, rgba(0,255,220,.25) 2px, transparent 2px); background-size: 90px 90px; background-color:#05060a"></div>
+      <div class="tag">Transition</div>
+      <div class="big" style="color:#00ffd5">Glitch</div>
+      <div class="card"><b>Glitch cut</b><p><i>CapCut</i> Effects › Glitch · RGB split<br><i>AE</i> Displacement Map (block noise) + Shift Channels</p></div>
+    </section>
+    <!-- 6 · beat hits -->
+    <section class="clip" id="c6">
+      <div class="bg" style="background: linear-gradient(160deg, #ff00a8, #6a00ff)"></div>
+      <div class="tag">On the beat</div>
+      <div class="big" id="t6">Shake<br>+ flash</div>
+      <div class="card"><b>Impact hits</b><p><i>CapCut</i> Effects › Shake + Flash · keyframe punch 100→112 %<br><i>AE</i> wiggle(30,38) decaying · Glow · RGB split</p></div>
+    </section>
+    <!-- 7 · speed ramp -->
+    <section class="clip" id="c7">
+      <div class="bg" id="b7" style="background-color:#0b0f1f; background-image: radial-gradient(circle, rgba(255,255,255,.9) 0 7px, transparent 8px); background-size: 120px 120px"></div>
+      <div class="tag">Velocity edit</div>
+      <div class="big">Speed<br>ramp</div>
+      <div id="speed-hud">×1.0</div>
+      <div id="speed-src">source 0.00 s</div>
+      <div class="card"><b>Speed curve</b><p><i>CapCut</i> Speed › Curve › Montage / Custom + Smooth slow-mo<br><i>AE</i> Time Remapping keyframes, graph editor</p></div>
+    </section>
+    <!-- 8 · circle mask + text -->
+    <section class="clip" id="c8">
+      <div class="bg" style="background: linear-gradient(200deg, #ffe5ec, #b8f2e6 55%, #aed9e0)"></div>
+      <div class="tag">Mask + text</div>
+      <div class="type" id="t8a" style="color:#0b2135">&gt; auto captions</div>
+      <div class="cap" id="t8b" style="color:#fff">every word lights up on time</div>
+      <div class="card" style="color:#fff"><b>Circle mask · typewriter · karaoke</b><p><i>CapCut</i> Mask › Circle · Text › Typewriter · Caption templates<br><i>AE</i> Iris Wipe · Range selector · expression selector</p></div>
+    </section>
+    <!-- 9 · VHS -->
+    <section class="clip" id="c9">
+      <div class="bg" style="background: linear-gradient(180deg, #ff6f61 0%, #d64161 40%, #6b5b95 70%, #1d1a3a 100%)"></div>
+      <div class="play">▶ PLAY</div><div class="stamp">DEC 19 1996</div>
+      <div class="big serif" style="font-size:230px">Retro</div>
+      <div class="sub">VHS look</div>
+      <div class="card"><b>VHS</b><p><i>CapCut</i> Effects › Retro › VHS · DV<br><i>AE</i> Scanlines (Venetian Blinds) + chroma offset + wiggle</p></div>
+    </section>
+    <!-- 10 · cinematic -->
+    <section class="clip" id="c10">
+      <div class="bg" id="b10" style="background: radial-gradient(70% 45% at 70% 35%, #ffb36b 0%, #c25b2a 35%, #17414d 70%, #0a1c24 100%)"></div>
+      <div class="big serif" style="font-size:210px" id="t10">Cinematic</div>
+      <div class="sub">teal &amp; orange · 2.35 : 1</div>
+      <div class="card"><b>Film look</b><p><i>CapCut</i> Filters › Movies + Effects › Light leak + Adjust › Grain, Vignette<br><i>AE</i> Lumetri LUT + Add Grain + Fractal Noise (Screen)</p></div>
+    </section>
+    <!-- 11 · end -->
+    <section class="clip" id="c11">
+      <div class="bg" style="background: radial-gradient(60% 40% at 50% 45%, #1d2b64 0%, #05060a 100%)"></div>
+      <div class="big" id="t11" style="font-size:150px">Built in code</div>
+      <div class="sub" id="t11s">src/fx/fx.js</div>
+    </section>
+  </div>
+</div>
+<script src="../vendor/gsap.min.js"></script>
+<script src="fx.js"></script>
+<script src="showreel.js"></script>
+</body>
+</html>

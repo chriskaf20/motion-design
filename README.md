@@ -34,3 +34,14 @@ node scripts/render.mjs --at 3,15,42   # images fixes de contrôle dans frames/s
 - Textes, destinations et services : tableaux `DESTS` et `SERVICES` en tête de `src/main.js`
 - Minutage : fonction `build()` de `src/main.js` (une section par scène)
 - Aperçu en direct : ouvrir `src/index.html` dans un navigateur (espace = pause)
+
+## Bibliothèque d'effets (CapCut / After Effects en code)
+
+- `src/fx/fx.js` : effets et transitions façon CapCut/AE pour timelines GSAP pilotées image par image — shake, punch, flash, flou directionnel, RGB split, glitch, transitions (whip, zoom, spin, glitch, flash, cercle, push, fondu), grain, light leak, bandes cinéma, vignette, VHS, animations de texte (machine à écrire, pop-up, montée, vague, karaoké, compteur), rampe de vitesse (velocity edit), Ken Burns.
+- `src/fx/showreel.html` : démonstration de chaque effet → **`out/fx-showreel.mp4`** (1080 × 1920, 30 i/s, 33 s)
+
+```bash
+node scripts/render.mjs --src src/fx/showreel.html --out out/fx-showreel.mp4
+```
+
+- `.claude/skills/editing-mastery/` : référence experte (CapCut, After Effects + expressions, Photoshop, Premiere, DaVinci Resolve, Alight Motion, Illustrator, Blender, Lottie, recettes ffmpeg) chargée automatiquement par Claude Code dans ce dépôt.

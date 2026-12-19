@@ -1,5 +1,6 @@
 // Rendu image par image (Playwright) puis encodage H.264 (ffmpeg).
-// Usage : node scripts/render.mjs [--at 3.5,12,30]   (--at : images fixes de contrôle)
+// Usage : node scripts/render.mjs [--at 3.5,12,30] [--src src/fx/showreel.html] [--out out/fx-showreel.mp4]
+//   --at  : images fixes de contrôle ; --src : page à rendre (contrat window.seek / DURATION / READY) ; --out : fichier MP4
 import { spawnSync, execSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { mkdirSync, rmSync } from 'node:fs';
@@ -13,9 +14,10 @@ try { ({ chromium } = require('playwright')); }
 catch { ({ chromium } = require(execSync('npm root -g').toString().trim() + '/playwright')); }
 
 const FPS = 30, W = 1080, H = 1920, WORKERS = 4;
-const url = pathToFileURL(resolve('src/index.html')).href + '?render';
-const atIdx = process.argv.indexOf('--at');
-const stills = atIdx > -1 ? process.argv[atIdx + 1].split(',').map(Number) : null;
+const arg = (k, d) => { const i = process.argv.indexOf(k); return i > -1 ? process.argv[i + 1] : d; };
+const url = pathToFileURL(resolve(arg('--src', 'src/index.html'))).href + '?render';
+const OUT = arg('--out', 'out/easyfly-pub-35s.mp4');
+const stills = arg('--at') ? arg('--at').split(',').map(Number) : null;
 const dir = resolve(stills ? 'frames/stills' : 'frames/seq');
 rmSync(dir, { recursive: true, force: true }); mkdirSync(dir, { recursive: true });
 mkdirSync('out', { recursive: true });
@@ -38,7 +40,9 @@ if (stills) {
   await browser.close();
   console.log('stills →', dir);
 } else {
-  const total = Math.round(35 * FPS);
+  const probe = await open();
+  const total = Math.round((await probe.evaluate(() => window.DURATION || 35)) * FPS);
+  await probe.close();
   let next = 0, done = 0;
   await Promise.all(Array.from({ length: WORKERS }, async () => {
     const page = await open();
@@ -52,7 +56,7 @@ if (stills) {
   await browser.close();
   const r = spawnSync('ffmpeg', ['-y', '-v', 'error', '-framerate', String(FPS), '-i', `${dir}/f%05d.jpg`,
     '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-pix_fmt', 'yuv420p', '-movflags', '+faststart',
-    'out/easyfly-pub-35s.mp4'], { stdio: 'inherit' });
+    OUT], { stdio: 'inherit' });
   if (r.status !== 0) process.exit(1);
-  console.log('vidéo → out/easyfly-pub-35s.mp4');
+  console.log('vidéo →', OUT);
 }

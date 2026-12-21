@@ -83,7 +83,6 @@ maplibregl.addProtocol('lshg', async (params) => {
   const d = await bundle(`${DATA}glyphs/${f}-${m[2]}.json`);
   return d.d ? { data: b64(d.d).buffer } : EMPTY();
 });
-maplibregl.setWorkerUrl(new URL('vendor/maplibre-gl-csp-worker.js', location.href).href);
 
 // ============================================================ couleurs de la carte (jour / nuit)
 const PAL = {

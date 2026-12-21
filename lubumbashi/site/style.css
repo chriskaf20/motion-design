@@ -95,7 +95,7 @@ details.com summary span{margin-left:auto;color:var(--mute);font-weight:400;font
 .back{display:inline-flex;align-items:center;gap:4px;font-size:14px;color:var(--mute);background:none;border:0;padding:6px 0;min-height:36px}
 
 /* outils à droite */
-#tools{position:fixed;z-index:10;right:12px;bottom:120px;display:flex;flex-direction:column;gap:8px}
+#tools{position:fixed;z-index:10;right:12px;top:12px;display:flex;flex-direction:column;gap:8px}
 .tool{width:44px;height:44px;border-radius:12px;border:0;background:var(--bg);box-shadow:var(--shadow);font-weight:800;font-size:14px;display:grid;place-items:center}
 .tool[aria-pressed=true]{background:var(--cu);color:#fff}
 .tool svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2}

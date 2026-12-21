@@ -44,7 +44,7 @@ python3 -m http.server 8090 --directory site     # puis ouvrir http://localhost:
 
 Organisation : `scripts/build_site.py` (fiche de chaque bâtiment, communes et quartiers, avenues, lieux, tuiles
 vectorielles, index), `site/index.html`, `site/style.css`, `site/app.js` (carte [MapLibre GL JS](https://maplibre.org)
-5.24, BSD-3, copie locale dans `site/vendor/`), `site/data/` (généré : `index.json`, tuiles `t/`, polices `glyphs/`).
+5.24.1, BSD-3, chargée depuis unpkg.com), `site/data/` (généré : `index.json`, tuiles `t/`, polices `glyphs/`).
 Les tuiles sont des MVT compressées en gzip, rangées en base64 dans des fichiers `.json` (une tuile par fichier jusqu'au
 niveau 14, quatre par fichier au niveau 15) pour que le site marche sur n'importe quel hébergement statique.
 

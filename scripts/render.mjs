@@ -18,6 +18,8 @@ const arg = (k, d) => { const i = process.argv.indexOf(k); return i > -1 ? proce
 const url = pathToFileURL(resolve(arg('--src', 'src/index.html'))).href + '?render';
 const OUT = arg('--out', 'out/easyfly-pub-35s.mp4');
 const stills = arg('--at') ? arg('--at').split(',').map(Number) : null;
+const ALPHA = process.argv.includes('--alpha');     // PNG transparents → ProRes 4444 (calque à superposer)
+const EXT = ALPHA ? 'png' : 'jpg';
 const dir = resolve(stills ? 'frames/stills' : 'frames/seq');
 rmSync(dir, { recursive: true, force: true }); mkdirSync(dir, { recursive: true });
 mkdirSync('out', { recursive: true });
@@ -49,14 +51,16 @@ if (stills) {
     while (next < total) {
       const f = next++;
       await page.evaluate(t => window.seek(t), f / FPS);
-      await page.screenshot({ path: `${dir}/f${String(f).padStart(5, '0')}.jpg`, type: 'jpeg', quality: 97 });
+      await page.screenshot(ALPHA ? { path: `${dir}/f${String(f).padStart(5, '0')}.png`, type: 'png', omitBackground: true }
+                                  : { path: `${dir}/f${String(f).padStart(5, '0')}.jpg`, type: 'jpeg', quality: 97 });
       if (++done % 150 === 0) console.log(`${done}/${total}`);
     }
   }));
   await browser.close();
-  const r = spawnSync('ffmpeg', ['-y', '-v', 'error', '-framerate', String(FPS), '-i', `${dir}/f%05d.jpg`,
-    '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-pix_fmt', 'yuv420p', '-movflags', '+faststart',
-    OUT], { stdio: 'inherit' });
+  const enc = ALPHA ? ['-c:v', 'prores_ks', '-profile:v', '4444', '-pix_fmt', 'yuva444p10le']
+                    : ['-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-pix_fmt', 'yuv420p', '-movflags', '+faststart'];
+  const r = spawnSync('ffmpeg', ['-y', '-v', 'error', '-framerate', String(FPS), '-i', `${dir}/f%05d.${EXT}`, ...enc, OUT],
+    { stdio: 'inherit' });
   if (r.status !== 0) process.exit(1);
   console.log('vidéo →', OUT);
 }

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carte de Lubumbashi</title>
+<meta name="claude:search" content="Carte interactive de Lubumbashi où chaque bâtiment de la ville a sa fiche : avenue, quartier, commune, surface, hauteur et code de localisation. On cherche un lieu, une avenue ou un quartier, on parcourt les églises, écoles, hôpitaux, hôtels et lieux à visiter, et on passe en vue 3D. Ressemble à une application de cartographie comme Google Maps, avec un répertoire des bâtiments.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="map" aria-label="Carte de Lubumbashi"></div>
+
+<div id="splash" role="status">
+  <div class="logo" aria-hidden="true">L</div>
+  <h1>Lubumbashi</h1>
+  <p>Carte et répertoire de tous les bâtiments de la ville</p>
+  <div class="bar"><i id="splashBar"></i></div>
+  <small id="splashTxt">Chargement…</small>
+</div>
+
+<aside id="side">
+  <header id="top">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">L</div>
+      <div><b>Lubumbashi</b><span id="count">Carte des bâtiments</span></div>
+      <button id="aboutBtn" class="ghost" aria-label="À propos et sources">?</button>
+    </div>
+    <form id="searchForm" role="search" autocomplete="off">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+      <input id="q" type="search" placeholder="Lieu, avenue, quartier ou code" aria-label="Rechercher" enterkeyhint="search">
+      <button id="clearQ" type="button" class="ghost" aria-label="Effacer" hidden>×</button>
+    </form>
+    <ul id="results" role="listbox" hidden></ul>
+    <nav id="chips" class="scroll" aria-label="Catégories"></nav>
+  </header>
+  <section id="panel" aria-live="polite">
+    <button id="grab" class="ghost" aria-label="Agrandir ou réduire le panneau"><i></i></button>
+    <div id="panelBody"></div>
+  </section>
+</aside>
+
+<div id="tools">
+  <button id="btn3d" class="tool" aria-pressed="false" title="Vue 3D">3D</button>
+  <button id="btnSat" class="tool" aria-pressed="false" title="Vue satellite" hidden>Sat.</button>
+  <button id="btnLoc" class="tool" title="Ma position" aria-label="Ma position"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button>
+</div>
+<div id="toast" role="status" hidden></div>
+
+<dialog id="about">
+  <form method="dialog"><button class="ghost close" aria-label="Fermer">×</button></form>
+  <h2>À propos de cette carte</h2>
+  <p>Chaque bâtiment de Lubumbashi visible sur les images satellite a sa fiche : avenue la plus proche, quartier, commune,
+    surface au sol, hauteur et un <b>code de localisation</b> (Plus Code). Ce code fonctionne aussi dans Google Maps :
+    tapez par exemple <code>8FMP+F2J Lubumbashi</code>.</p>
+  <h3>D'où viennent les données</h3>
+  <ul>
+    <li>Contours des bâtiments, routes, rivières, quartiers et communes : <a href="https://www.openstreetmap.org/copyright">© contributeurs OpenStreetMap</a> (ODbL), via <a href="https://overturemaps.org">Overture Maps</a>, complétés par Google Open Buildings et Microsoft ML Buildings.</li>
+    <li>Lieux (églises, écoles, commerces…) : Overture Maps (Meta, Microsoft, OpenStreetMap).</li>
+    <li>Polices : Noto Sans (SIL OFL) et Figtree. Moteur de carte : MapLibre GL JS.</li>
+  </ul>
+  <h3>À savoir</h3>
+  <p>La plupart des bâtiments n'ont pas encore de nom ni de type dans les données ouvertes. Les hauteurs sont
+    <b>estimées</b> d'après la surface et le quartier, sauf quand la fiche indique « mesurée ». Pour ajouter un nom ou corriger
+    un bâtiment, on peut contribuer sur <a href="https://www.openstreetmap.org/#map=16/-11.666/27.485">OpenStreetMap</a> : la carte en profitera à sa prochaine mise à jour.</p>
+  <p id="aboutStats"></p>
+</dialog>
+
+<script src="vendor/maplibre-gl-csp.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

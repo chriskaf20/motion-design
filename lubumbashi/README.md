@@ -1,11 +1,61 @@
-# Lubumbashi en 3D — à partir de données ouvertes
+# Lubumbashi — carte des bâtiments et vidéo 3D, à partir de données ouvertes
+
+Deux réalisations à partir des mêmes données gratuites :
+
+1. **La carte web `site/`** : une carte de Lubumbashi où **chaque bâtiment a sa fiche** (507 704 bâtiments),
+   pour aider les habitants et les visiteurs à se repérer.
+2. **La vidéo `out/lubumbashi-3d-voix.mp4`** : la ville reconstruite en 3D et la visite des grands endroits (voir plus bas).
+
+## La carte web (`site/`)
+
+- **Chaque bâtiment** : touchez-le pour voir sa fiche : avenue la plus proche, quartier (et sous-quartier), commune,
+  surface au sol, hauteur (mesurée ou estimée), niveaux, type quand il est connu, lieux qui s'y trouvent, et un
+  **code d'adresse Plus Code** (ex. `8FMP+F2G`) qui marche aussi dans Google Maps. Boutons Itinéraire, Partager, OpenStreetMap.
+- **Recherche** : lieux (1 517), avenues (2 316 noms), quartiers, communes, et codes Plus Code. Accents et abréviations
+  (« av. », « blvd »…) acceptés.
+- **Catégories** : à visiter, églises, écoles, santé, hôtels, restaurants, commerces, banques, administration, sport,
+  transport, services ; filtre par commune.
+- **16 grands endroits** avec une courte description (la Poste, la cathédrale, le gouvernorat, la gare, la grande cheminée,
+  le terril, le stade TP Mazembe, la basilique Sainte-Marie, l'UNILU, l'aéroport de la Luano, le zoo, le musée…).
+- **Répertoire** des 7 communes et 412 quartiers et sous-quartiers, avec le nombre de bâtiments.
+- **Vue 3D** des bâtiments, thème clair ou sombre, **satellite** et **ma position** (sur un site public en https).
+- Liens directs : `#b-8FMPF2G` (un bâtiment, code sans le « + »), `#visite-7`, `#commune-3`, `#quartier-12`, `#avenue-40`, `#categorie-sante`, `#repertoire`.
+- Fonctionne sans serveur particulier : fichiers statiques seulement (≈ 39 Mo, dont 37 Mo de tuiles), chargées au fur et à mesure.
+
+Limites honnêtes : la plupart des bâtiments **n'ont ni nom ni type** dans les données ouvertes ; les hauteurs sont
+**estimées** sauf quand elles sont connues ; les lieux viennent d'Overture Maps et peuvent être incomplets ou anciens.
+Pour corriger ou compléter : [OpenStreetMap](https://www.openstreetmap.org/#map=14/-11.664/27.479), puis reconstruire le site.
+
+### Construire et servir le site
+
+```bash
+# depuis lubumbashi/ : données brutes (data/raw, non versionnées)
+python3 scripts/fetch_overture.py buildings/type=building transportation/type=segment base/type=water \
+    base/type=land_use base/type=infrastructure places/type=place divisions/type=division divisions/type=division_area
+
+# tuiles + index de recherche (≈ 75 s). tippecanoe et tile-join (https://github.com/felt/tippecanoe) dans le PATH
+# ou dans $TIPPECANOE_DIR ; $GLYPHS_DIR = dossier des polices Noto Sans (« Noto Sans Regular/0-255.pbf »…,
+# https://github.com/protomaps/basemaps-assets/tree/main/fonts), à donner une fois pour créer site/data/glyphs
+TIPPECANOE_DIR=… GLYPHS_DIR=… python3 scripts/build_site.py
+
+# essai local
+python3 -m http.server 8090 --directory site     # puis ouvrir http://localhost:8090/
+```
+
+Organisation : `scripts/build_site.py` (fiche de chaque bâtiment, communes et quartiers, avenues, lieux, tuiles
+vectorielles, index), `site/index.html`, `site/style.css`, `site/app.js` (carte [MapLibre GL JS](https://maplibre.org)
+5.24, BSD-3, copie locale dans `site/vendor/`), `site/data/` (généré : `index.json`, tuiles `t/`, polices `glyphs/`).
+Les tuiles sont des MVT compressées en gzip, rangées en base64 dans des fichiers `.json` (une tuile par fichier jusqu'au
+niveau 14, quatre par fichier au niveau 15) pour que le site marche sur n'importe quel hébergement statique.
+
+## La vidéo
 
 Vidéo motion design (16:9, 1920×1080, 30 i/s, 2 min 13 s, voix off et sous-titres en français) :
 Lubumbashi reconstruite en 3D à partir de cartes et de données gratuites, puis visite des grands endroits de la ville.
 
 **Fichier final : `out/lubumbashi-3d-voix.mp4`**
 
-## Déroulé
+### Déroulé
 
 | Temps | Séquence |
 |---|---|
@@ -27,20 +77,22 @@ Lubumbashi reconstruite en 3D à partir de cartes et de données gratuites, puis
   OpenStreetMap (© contributeurs OSM, licence ODbL), Google Open Buildings et Microsoft ML Buildings.
 - **Relief** : tuiles Terrarium (AWS Open Data, issues notamment du SRTM de la NASA).
 - **Photo satellite** : Esri World Imagery (Esri, Maxar, Earthstar Geographics).
+- **Communes et quartiers** : Overture Maps (divisions administratives).
+- **Polices des étiquettes** : Noto Sans (SIL Open Font License).
 - **Voix off** : synthèse locale [Kokoro](https://github.com/thewh1teagle/kokoro-onnx), voix française `ff_siwis`.
 
 Les hauteurs des bâtiments sont **estimées** (surface, quartier, distance au centre-ville) sauf pour les 41 qui en ont une
 dans les données et quelques repères fixés à la main ; les monuments sont des **modèles simplifiés** (blocs extrudés,
 cheminée cylindrique). La vidéo n'est donc pas un relevé exact de la ville.
 
-## Fabrication
+### Fabrication de la vidéo
 
 Tout se lance depuis `lubumbashi/`. Python 3 (numpy, pyarrow, shapely ≥ 2, mapbox_earcut, Pillow), Node 18+,
 Playwright avec Chromium, ffmpeg.
 
 ```bash
 # 1. Données brutes (data/raw, ~180 Mo, non versionnées)
-python3 scripts/fetch_overture.py buildings/building transportation/segment base/water base/land_use base/infrastructure places/place
+python3 scripts/fetch_overture.py buildings/type=building transportation/type=segment base/type=water base/type=land_use base/type=infrastructure places/type=place
 python3 scripts/fetch_dem.py
 python3 scripts/fetch_satellite.py
 
@@ -58,7 +110,7 @@ node scripts/render.mjs --at 20,70,115       # images fixes de contrôle dans fr
 python3 scripts/voiceover.py <dossier contenant kokoro-v1.0.onnx et voices-v1.0.bin>   # → out/lubumbashi-3d-voix.mp4
 ```
 
-## Organisation
+### Organisation de la vidéo
 
 - `scripts/geo.py` — repère local en mètres (origine place de la Poste ; x vers l'est, z vers le sud), emprise des dalles.
 - `scripts/fetch_*.py` — téléchargement des données ; `scripts/build_scene.py` — maillages, couleurs de toits, hauteurs, repères.

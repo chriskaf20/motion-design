@@ -600,6 +600,11 @@ $('#btnLoc').addEventListener('click', () => {
     map.flyTo({ center: c, zoom: 17, padding: pad() });
   }, () => toast('Position indisponible : autorisez la localisation (elle est bloquée dans certains aperçus).'), { enableHighAccuracy: true, timeout: 10000 });
 });
+// pas de bouton « ma position » là où la page n'a pas le droit de la demander (cadre intégré, refus enregistré)
+{ const off = () => ($('#btnLoc').hidden = true);
+  try { const pp = document.permissionsPolicy || document.featurePolicy; if (pp && !pp.allowsFeature('geolocation')) off(); } catch { /* navigateur sans cette API */ }
+  if (!navigator.geolocation) off();
+  navigator.permissions?.query({ name: 'geolocation' }).then((s) => { if (s.state === 'denied') off(); }, () => {}); }
 const about = $('#about');
 $('#aboutBtn').addEventListener('click', () => about.showModal?.());
 

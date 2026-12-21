@@ -9,6 +9,7 @@ html,body{height:100%}
 body{margin:0;font:16px/1.5 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--soft);overflow:hidden}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer}
+[hidden]{display:none!important}
 :focus-visible{outline:3px solid var(--cu);outline-offset:2px}
 a{color:var(--cu2)}
 #map{position:fixed;inset:0}

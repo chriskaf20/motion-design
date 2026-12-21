@@ -1,2 +1,7 @@
 node_modules/
 frames/
+__pycache__/
+# Lubumbashi 3D : données téléchargées et générées (voir lubumbashi/README.md)
+lubumbashi/data/
+lubumbashi/public/data/
+lubumbashi/out/lubumbashi-3d.mp4

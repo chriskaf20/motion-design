@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000;overflow:hidden}</style></head>
+<body><div id="gl"></div><script type="module">
+import { createScene } from './scene.js';
+const T = await createScene({ W: 1920, H: 1080, container: document.getElementById('gl') });
+window.T = T;
+window.state = (u, cam, fog) => { if (fog) { Object.assign(T.fogK, fog); T.scene.background.set('#c4c0bb'); T.scene.fog.color.set('#c4c0bb'); } for (const k in u) { const x = T.U[k]; if (x.value && x.value.set && Array.isArray(u[k])) x.value.set(...u[k]); else if (x.value && x.value.isColor) x.value.set(u[k]); else x.value = u[k]; } Object.assign(T.cam, cam); T.render(); };
+window.READY = true;
+</script></body></html>

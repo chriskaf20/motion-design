@@ -1,0 +1,109 @@
+@font-face { font-family: 'Grotesk'; src: url(vendor/fonts/space-grotesk-latin-400-normal.woff2) format('woff2'); font-weight: 400; }
+@font-face { font-family: 'Grotesk'; src: url(vendor/fonts/space-grotesk-latin-500-normal.woff2) format('woff2'); font-weight: 500; }
+@font-face { font-family: 'Grotesk'; src: url(vendor/fonts/space-grotesk-latin-600-normal.woff2) format('woff2'); font-weight: 600; }
+@font-face { font-family: 'Grotesk'; src: url(vendor/fonts/space-grotesk-latin-700-normal.woff2) format('woff2'); font-weight: 700; }
+@font-face { font-family: 'Mono'; src: url(vendor/fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2'); font-weight: 400; }
+@font-face { font-family: 'Mono'; src: url(vendor/fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2'); font-weight: 500; }
+
+:root {
+  --lav: #c3b5ff;
+  --lav-2: #9d89ff;
+  --pill: #5b46cf;
+  --cap: rgba(38, 27, 92, 0.86);
+  --ink: #ffffff;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: #14101f; }
+body { font-family: 'Grotesk', sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+#stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+#gl, #gl canvas { position: absolute; inset: 0; }
+#ui { position: absolute; inset: 0; pointer-events: none; }
+.abs { position: absolute; }
+.vignette { position: absolute; inset: 0; background: radial-gradient(ellipse 75% 70% at 50% 50%, rgba(0,0,0,0) 55%, rgba(10,6,24,0.55) 100%); }
+.shade { position: absolute; inset: 0; background: #120d22; opacity: 0; }
+
+/* barres haut : étape + compteur */
+.top { position: absolute; top: 46px; font-family: 'Mono'; font-size: 17px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.78); white-space: nowrap; }
+.top.left { left: 56px; }
+.top.right { right: 56px; text-align: right; color: rgba(255,255,255,0.5); }
+.top b { font-weight: 500; color: rgba(255,255,255,0.92); }
+
+/* sous-titres */
+#caption { position: absolute; left: 50%; bottom: 74px; transform: translateX(-50%); max-width: 1500px;
+  padding: 12px 26px 14px; border-radius: 14px; background: var(--cap); font-weight: 600; font-size: 38px; line-height: 1.22;
+  text-align: center; white-space: nowrap; opacity: 0; box-shadow: 0 10px 40px rgba(10,5,30,0.35); }
+#caption .w { color: rgba(205,195,255,0.5); transition: none; }
+#caption .w.on { color: #fff; }
+#caption .w.on.hl { color: var(--lav); }
+
+/* pastilles (tags) */
+.pills { position: absolute; left: 68px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.pill { display: inline-block; padding: 8px 18px 10px; border-radius: 12px; background: var(--pill); font-weight: 600; font-size: 32px;
+  box-shadow: 0 8px 28px rgba(30, 15, 90, 0.35); opacity: 0; white-space: nowrap; }
+.pill.soft { background: rgba(91, 70, 207, 0.78); }
+.pill small { font-family: 'Mono'; font-size: 20px; font-weight: 400; opacity: 0.75; margin-left: 10px; letter-spacing: 0.04em; }
+
+/* grands titres et chiffres */
+.big { position: absolute; font-weight: 700; letter-spacing: -0.03em; line-height: 0.95; opacity: 0; white-space: nowrap; }
+.big .a { color: var(--lav); }
+.big.title { left: 110px; top: 380px; font-size: 190px; text-shadow: 0 6px 40px rgba(0,0,0,0.35); }
+.big.num { left: 100px; top: 120px; font-size: 168px; }
+.big.num small { display: block; font-size: 40px; font-weight: 600; letter-spacing: 0; margin-top: 18px; color: rgba(255,255,255,0.9); }
+.big.dollar { left: 96px; top: 96px; font-size: 200px; }
+.stat { position: absolute; left: 96px; top: 120px; opacity: 0; }
+.stat .n { font-weight: 700; font-size: 170px; letter-spacing: -0.04em; line-height: 0.9; }
+.stat .n .a { color: var(--lav); }
+.stat .l { font-weight: 600; font-size: 38px; margin-top: 16px; }
+.stat .l .a { color: var(--lav); }
+.bars { display: flex; align-items: flex-end; gap: 3px; height: 120px; margin-top: 26px; width: 460px; }
+.bars i { flex: 1; background: rgba(255,255,255,0.92); height: 100%; transform-origin: bottom; }
+.bars i.k { background: var(--lav); }
+
+/* coordonnées */
+#coords { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-family: 'Mono'; font-weight: 500; font-size: 64px; letter-spacing: 0.02em; opacity: 0; white-space: nowrap; text-align: center; text-shadow: 0 4px 30px rgba(0,0,0,0.5); }
+#coords .lbl { display: block; font-size: 18px; letter-spacing: 0.3em; color: rgba(255,255,255,0.65); margin-bottom: 18px; }
+#coords span.gap { display: inline-block; width: 70px; }
+
+/* point + anneaux radar */
+#radar { position: absolute; width: 0; height: 0; opacity: 0; }
+#radar .ring { position: absolute; left: 0; top: 0; border: 1.5px solid rgba(205,195,255,0.55); border-radius: 50%; transform: translate(-50%, -50%); }
+#radar .core { position: absolute; width: 22px; height: 22px; border-radius: 50%; background: #fff; transform: translate(-50%, -50%); box-shadow: 0 0 0 6px rgba(195,181,255,0.35), 0 0 30px 8px rgba(195,181,255,0.55); }
+#radar .tag { position: absolute; left: 22px; top: -36px; font-family: 'Mono'; font-size: 16px; letter-spacing: 0.2em; color: rgba(255,255,255,0.85); white-space: nowrap; }
+
+/* carte « Claude Code » */
+#prompt { position: absolute; left: 50%; top: 50%; width: 1010px; transform: translate(-50%, -50%); background: #fff; color: #17122b; border-radius: 30px; padding: 38px 46px 42px; opacity: 0; box-shadow: 0 30px 90px rgba(5,2,20,0.55); }
+#prompt .lbl { font-family: 'Mono'; font-size: 21px; letter-spacing: 0.16em; color: #4a3d8f; }
+#prompt .txt { font-weight: 500; font-size: 46px; line-height: 1.25; margin-top: 18px; min-height: 116px; }
+#prompt .caret { display: inline-block; width: 3px; height: 44px; background: #5b46cf; vertical-align: -6px; margin-left: 3px; }
+#prompt .bar { height: 7px; border-radius: 4px; background: #e9e6f2; margin-top: 30px; overflow: hidden; }
+#prompt .bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #5b46cf, #9d89ff); border-radius: 4px; }
+
+/* épingles des grands endroits */
+.pin { position: absolute; width: 0; height: 0; opacity: 0; }
+.pin .dot { position: absolute; width: 16px; height: 16px; border-radius: 50%; background: #fff; transform: translate(-50%, -50%); box-shadow: 0 0 0 5px rgba(91,70,207,0.55), 0 0 22px 4px rgba(195,181,255,0.6); }
+.pin .stem { position: absolute; left: -1px; bottom: 8px; width: 2px; background: linear-gradient(to top, rgba(255,255,255,0.95), rgba(255,255,255,0.6)); }
+.pin .card { position: absolute; left: 0; transform: translateX(-50%); background: var(--cap); border-radius: 14px; padding: 12px 22px 14px; white-space: nowrap; text-align: center; box-shadow: 0 10px 40px rgba(10,5,30,0.4); }
+.pin .card .nm { font-weight: 700; font-size: 34px; letter-spacing: -0.01em; }
+.pin .card .sb { font-family: 'Mono'; font-size: 16px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--lav); margin-top: 6px; }
+.pin.small .card { padding: 7px 14px 9px; border-radius: 10px; }
+.pin.small .card .nm { font-size: 22px; font-weight: 600; }
+.pin.small .card .sb { display: none; }
+.pin.small .dot { width: 11px; height: 11px; }
+
+/* échelle d'altitude */
+#elev { position: absolute; left: 96px; top: 330px; opacity: 0; }
+#elev .n { font-weight: 700; font-size: 92px; letter-spacing: -0.03em; line-height: 1; }
+#elev .n .a { color: var(--lav); }
+#elev .arrow { width: 3px; height: 70px; margin: 14px 0 14px 40px; background: linear-gradient(to bottom, rgba(195,181,255,0.9), rgba(255,255,255,0.25)); border-radius: 2px; }
+#elev .l { font-family: 'Mono'; font-size: 18px; letter-spacing: 0.2em; color: rgba(255,255,255,0.65); margin-bottom: 18px; }
+
+/* générique */
+#credits { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 1320px; text-align: center; opacity: 0; }
+#credits .t { font-weight: 700; font-size: 120px; letter-spacing: -0.03em; }
+#credits .t .a { color: var(--lav); }
+#credits .s { font-family: 'Mono'; font-size: 22px; letter-spacing: 0.22em; color: rgba(255,255,255,0.75); margin-top: 18px; }
+#credits .src { font-size: 22px; line-height: 1.7; color: rgba(255,255,255,0.72); margin-top: 64px; }
+#credits .src b { color: #fff; font-weight: 600; }
+#endtitle { position: absolute; left: 110px; bottom: 210px; opacity: 0; }
+#endtitle .t { font-weight: 700; font-size: 150px; letter-spacing: -0.035em; line-height: 0.95; text-shadow: 0 6px 40px rgba(0,0,0,0.35); }
+#endtitle .s { font-family: 'Mono'; font-size: 22px; letter-spacing: 0.24em; color: rgba(255,255,255,0.88); margin-top: 22px; text-shadow: 0 2px 12px rgba(0,0,0,0.5); }

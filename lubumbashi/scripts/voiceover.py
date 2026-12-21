@@ -84,9 +84,13 @@ sf.write(ROOT / "audio/voix-off.wav", mix, SR)
 
 src, dst = ROOT / "out/lubumbashi-3d.mp4", ROOT / "out/lubumbashi-3d-voix.mp4"
 if src.exists():
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(src), "-i", str(ROOT / "audio/voix-off.wav"),
+    # le rendu maître (CRF 18) pèse ~550 Mo : réencodage H.264 en deux passes à ~5,4 Mb/s (~95 Mo) pour l'envoi
+    v = ["-c:v", "libx264", "-preset", "slow", "-b:v", "5400k", "-maxrate", "9000k", "-bufsize", "12000k",
+         "-pix_fmt", "yuv420p", "-passlogfile", "/tmp/lubumbashi-x264"]
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(src), *v, "-pass", "1", "-an", "-f", "null", "-"], check=True)
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(src), "-i", str(ROOT / "audio/voix-off.wav"), *v, "-pass", "2",
         "-af", "highpass=f=70,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=160,loudnorm=I=-16:TP=-1.5:LRA=9,aresample=48000",
-        "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(dst)], check=True)
+        "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(dst)], check=True)
     print("→", dst)
 else:
     print("(rendu muet absent : seule la piste audio/voix-off.wav a été écrite)")

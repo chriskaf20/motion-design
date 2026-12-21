@@ -1,4 +1,8 @@
-{
+if (!self.maplibregl) {
+  // la bibliothèque de carte vient d'unpkg.com : sans connexion vers ce site, dire quoi faire au lieu de rester bloqué
+  document.getElementById('splashTxt').textContent = 'La carte n’a pas pu se charger (connexion trop faible ou coupée). Rechargez la page pour réessayer.';
+  Object.assign(document.getElementById('splashBar').style, { width: '100%', background: '#9c4a1f' });
+} else {
 // ============================================================ outils
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Carte de Lubumbashi</title>
-<meta name="claude:search" content="Carte interactive de Lubumbashi où chaque bâtiment de la ville a sa fiche : avenue, quartier, commune, surface, hauteur et code de localisation. On cherche un lieu, une avenue ou un quartier, on parcourt les églises, écoles, hôpitaux, hôtels et lieux à visiter, et on passe en vue 3D. Ressemble à une application de cartographie comme Google Maps, avec un répertoire des bâtiments.">
+<meta name="claude:search" content="Carte interactive de Lubumbashi où chaque bâtiment de la ville a sa fiche : avenue, quartier, commune, surface, hauteur et code de localisation. On cherche un lieu, une avenue ou un quartier, on calcule un itinéraire à pied ou en voiture avec les étapes, on suit des circuits de visite, on voit les écoles, hôpitaux, églises et banques les plus proches, on garde ses lieux et les habitants invités peuvent nommer un bâtiment. Vue 3D. Ressemble à une application de cartographie comme Google Maps, avec un répertoire des bâtiments.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
@@ -65,11 +65,17 @@
   <h3>À savoir</h3>
   <p>La plupart des bâtiments n'ont pas encore de nom ni de type dans les données ouvertes. Les hauteurs sont
     <b>estimées</b> d'après la surface et le quartier, sauf quand la fiche indique « mesurée ». Pour ajouter un nom ou corriger
-    un bâtiment, on peut contribuer sur <a href="https://www.openstreetmap.org/#map=16/-11.666/27.485">OpenStreetMap</a> : la carte en profitera à sa prochaine mise à jour.</p>
+    un bâtiment pour tout le monde, on peut contribuer sur <a href="https://www.openstreetmap.org/#map=16/-11.666/27.485">OpenStreetMap</a> : la carte en profitera à sa prochaine mise à jour.
+    Les personnes invitées à contribuer à cette carte peuvent aussi ajouter un nom directement depuis la fiche d'un bâtiment.</p>
+  <h3>Itinéraires</h3>
+  <p>Les trajets sont calculés dans la page, sur le réseau des rues des données ouvertes : à pied à 4,5 km/h, en voiture selon le type de route
+    et en respectant les sens uniques connus. Les durées ne comptent pas les embouteillages ni l'état des routes : vérifiez sur place.
+    « Mes lieux » reste sur votre appareil.</p>
   <p id="aboutStats"></p>
 </dialog>
 
 <script src="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.js"></script>
+<script src="router.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

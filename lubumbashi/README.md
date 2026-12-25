@@ -10,7 +10,14 @@ Deux réalisations à partir des mêmes données gratuites :
 
 - **Chaque bâtiment** : touchez-le pour voir sa fiche : avenue la plus proche, quartier (et sous-quartier), commune,
   surface au sol, hauteur (mesurée ou estimée), niveaux, type quand il est connu, lieux qui s'y trouvent, et un
-  **code d'adresse Plus Code** (ex. `8FMP+F2G`) qui marche aussi dans Google Maps. Boutons Itinéraire, Partager, OpenStreetMap.
+  **code d'adresse Plus Code** (ex. `8FMP+F2G`) qui marche aussi dans Google Maps, et **les services les plus proches**
+  (santé, école, église, transport, banque, commerce, restaurant, hôtel).
+- **Itinéraires à pied et en voiture**, calculés dans la page sans service extérieur : départ et arrivée par recherche, en
+  touchant la carte ou « Ma position », étapes rue par rue, distance et durée ; sens uniques connus respectés, voies privées évitées.
+- **3 circuits de visite** : le centre-ville à pied, le sud (cuivre, football, Kenya) et le nord (Golf, musée, université).
+- **« Mes lieux »** : favoris gardés sur l'appareil (localStorage).
+- **Noms ajoutés par les habitants** : dans l'artefact claude.ai seulement, les personnes invitées comme contributeurs peuvent
+  nommer un bâtiment sans nom (base partagée de l'artefact, collection `noms`) ; ailleurs, la fonction reste masquée.
 - **Recherche** : lieux (1 517), avenues (2 316 noms), quartiers, communes, et codes Plus Code. Accents et abréviations
   (« av. », « blvd »…) acceptés.
 - **Catégories** : à visiter, églises, écoles, santé, hôtels, restaurants, commerces, banques, administration, sport,
@@ -19,11 +26,13 @@ Deux réalisations à partir des mêmes données gratuites :
   le terril, le stade TP Mazembe, la basilique Sainte-Marie, l'UNILU, l'aéroport de la Luano, le zoo, le musée…).
 - **Répertoire** des 7 communes et 412 quartiers et sous-quartiers, avec le nombre de bâtiments.
 - **Vue 3D** des bâtiments, thème clair ou sombre, **satellite** et **ma position** (sur un site public en https).
-- Liens directs : `#b-8FMPF2G` (un bâtiment, code sans le « + »), `#visite-7`, `#commune-3`, `#quartier-12`, `#avenue-40`, `#categorie-sante`, `#repertoire`.
+- Liens directs : `#b-8FMPF2G` (un bâtiment, code sans le « + »), `#visite-7`, `#commune-3`, `#quartier-12`, `#avenue-40`,
+  `#categorie-sante`, `#repertoire`, `#circuit-1`, `#trajet-8FMPF2J-8FCQJPR-pied` (ou `-voiture`).
 - Fonctionne sans serveur particulier : fichiers statiques seulement (≈ 39 Mo, dont 37 Mo de tuiles), chargées au fur et à mesure.
 
 Limites honnêtes : la plupart des bâtiments **n'ont ni nom ni type** dans les données ouvertes ; les hauteurs sont
 **estimées** sauf quand elles sont connues ; les lieux viennent d'Overture Maps et peuvent être incomplets ou anciens.
+Les durées de trajet supposent 4,5 km/h à pied et des vitesses moyennes par type de rue en voiture, sans embouteillages.
 Pour corriger ou compléter : [OpenStreetMap](https://www.openstreetmap.org/#map=14/-11.664/27.479), puis reconstruire le site.
 
 ### Construire et servir le site
@@ -38,13 +47,18 @@ python3 scripts/fetch_overture.py buildings/type=building transportation/type=se
 # https://github.com/protomaps/basemaps-assets/tree/main/fonts), à donner une fois pour créer site/data/glyphs
 TIPPECANOE_DIR=… GLYPHS_DIR=… python3 scripts/build_site.py
 
+# plan des rues pour les itinéraires (≈ 5 s) → site/data/route.json
+python3 scripts/build_route.py
+
 # essai local
 python3 -m http.server 8090 --directory site     # puis ouvrir http://localhost:8090/
 ```
 
 Organisation : `scripts/build_site.py` (fiche de chaque bâtiment, communes et quartiers, avenues, lieux, tuiles
-vectorielles, index), `site/index.html`, `site/style.css`, `site/app.js` (carte [MapLibre GL JS](https://maplibre.org)
-5.24.1, BSD-3, chargée depuis unpkg.com), `site/data/` (généré : `index.json`, tuiles `t/`, polices `glyphs/`).
+vectorielles, index), `scripts/build_route.py` (réseau des rues : 50 706 nœuds, 62 101 tronçons, 4 006 km), `site/index.html`,
+`site/style.css`, `site/app.js` (carte [MapLibre GL JS](https://maplibre.org) 5.24.1, BSD-3, chargée depuis unpkg.com),
+`site/router.js` (calcul d'itinéraire A* dans le navigateur), `site/data/` (généré : `index.json`, `route.json`, tuiles `t/`,
+polices `glyphs/`).
 Les tuiles sont des MVT compressées en gzip, rangées en base64 dans des fichiers `.json` (une tuile par fichier jusqu'au
 niveau 14, quatre par fichier au niveau 15) pour que le site marche sur n'importe quel hébergement statique.
 

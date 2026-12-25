@@ -101,7 +101,7 @@ const PAL = {
     bati: '#35312d', b: '#37332f', bl: '#4a443e', ext: '#46413b', zone: '#8c7b6b', label: '#e9e1d7', soft: '#b0a497', halo: '#1e1c1a',
     k: { 1: '#3a3530', 2: '#4a3d2c', 3: '#40382f', 4: '#3d3550', 5: '#2f3d50', 6: '#4c2f30', 7: '#38353d', 8: '#343a43', 9: '#4a3343', 10: '#4d3c26', 11: '#33442c', 12: '#303a4d' } },
 };
-const CU = '#c4622d', CU_DARK = '#8e3f17';
+const CU = '#c4622d', CU_DARK = '#8e3f17', AJC = '#2f8a63';
 const dark = () => { const t = document.documentElement.dataset.theme; return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; };
 let P = dark() ? PAL.dark : PAL.light;
 
@@ -118,7 +118,10 @@ const LU = (p) => ['match', ['get', 'c'], ['park', 'village_green', 'garden', 'n
   'hospital', p.hosp, ['industrial', 'works', 'brownfield', 'landfill', 'quarry', 'railway', 'construction', 'substation', 'storage_tank'], p.ind,
   ['military', 'barracks'], p.mil, ['apron', 'taxiway'], p.air, ['retail', 'commercial', 'parking'], p.ind, 'rgba(0,0,0,0)'];
 
+// couleur éclaircie (part de blanc w), pour que les noms restent lisibles sur le fond sombre
+const mix = (c, w) => '#' + [1, 3, 5].map((i) => Math.round(parseInt(c.slice(i, i + 2), 16) * (1 - w) + 255 * w).toString(16).padStart(2, '0')).join('');
 function layers(p) {
+  const tone = (c) => (p === PAL.dark ? mix(c, 0.42) : c);
   const NONE = ['==', ['id'], -1];
   return [
     { id: 'fond', type: 'background', paint: { 'background-color': p.bg } },
@@ -154,6 +157,13 @@ function layers(p) {
       filter: ['==', ['get', 't'], t], paint: { 'line-color': p.zone, 'line-opacity': t === 'c' ? 0.75 : 0.45, 'line-dasharray': [3, 2],
         'line-width': t === 'c' ? ['interpolate', ['linear'], ['zoom'], 9, 1, 15, 2.4] : 0.9 } })),
     { id: 'zone-sel', type: 'line', source: 'v', 'source-layer': 'zones', filter: ['==', 'n', '§'], paint: { 'line-color': CU, 'line-width': 2.5 } },
+    { id: 'tr-gap', type: 'line', source: 'trajet', filter: ['==', ['get', 'r'], 'gap'], layout: { 'line-cap': 'round' },
+      paint: { 'line-color': p.soft, 'line-width': 3, 'line-dasharray': [0.1, 2] } },
+    { id: 'tr-case', type: 'line', source: 'trajet', filter: ['==', ['get', 'r'], 'ligne'], layout: { 'line-cap': 'round', 'line-join': 'round' },
+      paint: { 'line-color': p.halo, 'line-width': ['interpolate', ['linear'], ['zoom'], 11, 6, 17, 13], 'line-opacity': 0.95 } },
+    ...['voiture', 'pied'].map((m) => ({ id: 'tr-' + m, type: 'line', source: 'trajet', filter: ['all', ['==', ['get', 'r'], 'ligne'], ['==', ['get', 'm'], m]],
+      layout: { 'line-cap': 'round', 'line-join': 'round' },
+      paint: { 'line-color': CU, 'line-width': ['interpolate', ['linear'], ['zoom'], 11, 3.5, 17, 8], ...(m === 'pied' ? { 'line-dasharray': [0.1, 1.6] } : {}) } })),
     ...['line', 'point'].map((pl) => ({ id: 'eau-n-' + pl, type: 'symbol', source: 'v', 'source-layer': 'eau', minzoom: 13,
       filter: ['all', ['has', 'n'], ['==', ['geometry-type'], pl === 'line' ? 'LineString' : 'Polygon']],
       layout: { 'symbol-placement': pl, 'text-field': ['get', 'n'], 'text-font': ['Noto Sans Italic'], 'text-size': 12, 'symbol-spacing': 400 },
@@ -174,9 +184,18 @@ function layers(p) {
         'text-size': ['case', ['has', 'l'], 13.5, 12], 'text-max-width': 9, 'text-variable-anchor': ['left', 'right', 'top', 'bottom'],
         'text-radial-offset': 1.05, 'text-justify': 'auto', 'text-optional': true, 'icon-allow-overlap': false,
         'symbol-sort-key': ['case', ['has', 'l'], 0, ['-', 100, ['get', 'r']]] },
-      paint: { 'text-color': ['match', ['get', 'g'], ...Object.entries(GROUPS).flatMap(([g, v]) => [g, v.color]), p.label],
+      paint: { 'text-color': ['match', ['get', 'g'], ...Object.entries(GROUPS).flatMap(([g, v]) => [g, tone(v.color)]), p.label],
         'text-halo-color': p.halo, 'text-halo-width': 1.6 } },
+    { id: 'aj-pt', type: 'circle', source: 'ajouts', minzoom: 14, paint: { 'circle-radius': 4.5, 'circle-color': AJC, 'circle-stroke-color': p.halo, 'circle-stroke-width': 1.5 } },
+    { id: 'aj-n', type: 'symbol', source: 'ajouts', minzoom: 15.5,
+      layout: { 'text-field': ['get', 'n'], 'text-font': ['Noto Sans Medium'], 'text-size': 12, 'text-anchor': 'top', 'text-offset': [0, 0.6], 'text-max-width': 9, 'text-optional': true },
+      paint: { 'text-color': tone(AJC), 'text-halo-color': p.halo, 'text-halo-width': 1.6 } },
     { id: 'moi', type: 'circle', source: 'moi', paint: { 'circle-radius': 8, 'circle-color': '#2f78b5', 'circle-stroke-color': '#fff', 'circle-stroke-width': 3 } },
+    { id: 'tr-pt', type: 'circle', source: 'trajet', filter: ['==', ['geometry-type'], 'Point'],
+      paint: { 'circle-radius': 11, 'circle-color': ['match', ['get', 'r'], 'a', '#1f1a16', CU], 'circle-stroke-color': '#fff', 'circle-stroke-width': 2.5 } },
+    { id: 'tr-t', type: 'symbol', source: 'trajet', filter: ['==', ['geometry-type'], 'Point'],
+      layout: { 'text-field': ['get', 't'], 'text-font': ['Noto Sans Medium'], 'text-size': 13, 'text-allow-overlap': true, 'text-ignore-placement': true },
+      paint: { 'text-color': '#ffffff' } },
   ];
 }
 
@@ -216,6 +235,8 @@ const map = new maplibregl.Map({
       sat: { type: 'raster', tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'], tileSize: 256, maxzoom: 19,
         attribution: 'Imagerie © Esri, Maxar, Earthstar Geographics' },
       moi: { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
+      trajet: { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
+      ajouts: { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
     },
     layers: layers(P) },
 });
@@ -244,14 +265,14 @@ function highlightZone(z) {
   map.setFilter('zone-sel', f); map.setFilter('zone-f', f);
 }
 function highlightStreet(name) { map.setFilter('route-sel', name ? ['==', ['get', 'n'], name] : ['==', 'n', '§']); }
-function clearMarks() { highlight(null); highlightZone(null); highlightStreet(null); sel = null; nav++; }
+function clearMarks() { highlight(null); highlightZone(null); highlightStreet(null); sel = null; nav++; VIEW = ''; CUR = null; CURB = null; drawTrip(); }
 let hashSelf = '', nav = 0;
 function setHash(h) { hashSelf = h; if (location.hash.slice(1) !== h) location.hash = h; }
 
 const panel = $('#panel'), body = $('#panelBody');
 let rows = [];
 function show(html, opts = {}) {
-  body.innerHTML = html; panel.classList.remove('off'); panel.scrollTop = 0;
+  body.innerHTML = html; panel.classList.remove('off'); body.scrollTop = 0;
   if (opts.full) panel.classList.add('full'); else panel.classList.remove('full');
   rows = opts.rows || [];
 }
@@ -265,9 +286,352 @@ async function copy(text, msg) {
 const ic = (g, txt = '') => `<span class="ic" style="background:${GROUPS[g]?.color || '#85796c'}">${txt}</span>`;
 const kick = (g, label) => `<span class="kicker"><i style="background:${GROUPS[g]?.color || '#85796c'}"></i>${esc(label)}</span>`;
 const isMobile = () => matchMedia('(max-width:720px)').matches;
-const pad = () => isMobile() ? { top: 140, bottom: innerHeight * 0.48, left: 30, right: 30 } : { top: 60, bottom: 60, left: 440, right: 80 };
+const pad = () => {   // place laissée libre par la recherche et le panneau
+  if (!isMobile()) return { top: 60, bottom: 60, left: 440, right: 80 };
+  const top = Math.min(230, $('#top').getBoundingClientRect().bottom + 26), bottom = innerHeight * 0.46 + 30;
+  const k = Math.min(1, innerHeight * 0.84 / (top + bottom));
+  return { top: top * k, bottom: bottom * k, left: 34, right: 78 };   // à droite : les boutons 3D et position
+};
+// flyTo et easeTo laissent leurs marges sur la carte, et fitBounds ajoute les siennes : ne demander que la différence
+const fitPad = () => { const p = pad(), c = map.getPadding(); return Object.fromEntries(Object.keys(p).map((k) => [k, p[k] - (c[k] || 0)])); };
 function flyTo(lon, lat, zoom = 17.5) { map.flyTo({ center: [lon, lat], zoom: Math.max(zoom, map.getZoom() > zoom ? map.getZoom() : zoom), padding: pad(), speed: 1.6, pitch: is3d ? 55 : 0 }); }
-function fit(b) { map.fitBounds([[b[0], b[1]], [b[2], b[3]]], { padding: pad(), maxZoom: 17, duration: 900 }); }
+function fit(b) { map.fitBounds([[b[0], b[1]], [b[2], b[3]]], { padding: fitPad(), maxZoom: 17, duration: 900 }); }
+
+// ============================================================ lieux (départ, arrivée, favoris) et codes
+function encodePlus(lat, lon) {
+  // arrondi avant de tronquer, comme dans scripts/build_site.py : un point posé pile sur une limite garde la même case
+  const cell = (v, k) => Math.floor(Math.round(v * k * 1e6) / 1e6);
+  let la = cell(Math.min(89.9999999, Math.max(-90, lat)) + 90, 40000), lo = cell(lon + 180, 32000);
+  const grid = ALPH[(la % 5) * 4 + (lo % 4)]; la = Math.floor(la / 5); lo = Math.floor(lo / 4);
+  let s = '';
+  for (let i = 0; i < 5; i++) { s = ALPH[la % 20] + ALPH[lo % 20] + s; la = Math.floor(la / 20); lo = Math.floor(lo / 20); }
+  return s.slice(0, 8) + '+' + s.slice(8) + grid;
+}
+const shortPlus = (lat, lon) => { const c = encodePlus(lat, lon); return c.startsWith(PREFIX) ? c.slice(4) : c; };
+const c7 = (pl) => shortPlus(pl.lat, pl.lon).replace('+', '');
+const placeB = (p) => { const ll = decodePlus(PREFIX + p.pc), a = AJ.get(p.pc);
+  return { k: 'b:' + p.pc, lon: ll.lon, lat: ll.lat, n: p.n || a?.n || `${p.k && p.k !== 1 ? KINDS[p.k] : 'Bâtiment'} ${p.pc}`, sub: [p.s, p.q, p.c].filter(Boolean).join(' · ') }; };
+const placeP = (i) => { const p = IX.pois[i]; return { k: `p:${shortPlus(p[4], p[3])} ${p[0]}`, lon: p[3], lat: p[4], n: p[0], sub: [p[2], p[6] || p[7]].filter(Boolean).join(' · ') }; };
+const placeL = (l) => ({ k: 'l:' + l.id, lon: l.p[0], lat: l.p[1], n: l.n, sub: 'Lieu à visiter' });
+const placeS = (s) => ({ k: `s:${s[0]}|${s[1] || ''}`, lon: s[2], lat: s[3], n: s[0], sub: s[1] ? 'Commune ' + s[1] : 'Avenue' });
+const placeZ = (z, com) => ({ k: `z:${z.n}|${com ? '' : z.c}`, lon: z.p[0], lat: z.p[1], n: z.n, sub: com ? 'Commune' : 'Quartier' });
+const placeA = (pc) => { const a = AJ.get(pc); return a ? { k: 'b:' + pc, lon: a.lon, lat: a.lat, n: a.n, sub: 'Nom ajouté par un habitant' } : null; };
+const placePt = (lon, lat) => { const c = shortPlus(lat, lon); return { k: 'x:' + c, lon, lat, n: 'Point ' + c, sub: 'Choisi sur la carte' }; };
+function placeAt(code) {   // bout d'un trajet ouvert par un lien : le lieu connu qui porte exactement ce code
+  const l = IX.landmarks.find((x) => shortPlus(x.p[1], x.p[0]) === code);
+  const i = l ? -1 : IX.pois.findIndex((p) => shortPlus(p[4], p[3]) === code);
+  const ll = decodePlus(PREFIX + code);
+  return l ? placeL(l) : i >= 0 ? placeP(i) : placeA(code) || { k: 'x:' + code, lon: ll.lon, lat: ll.lat, n: 'Code ' + code, sub: 'Plus Code' };
+}
+let CUR = null, CURB = null, VIEW = '';
+const goBtns = () => '<button class="btn main" data-go="to">Y aller</button><button class="btn" data-go="from">Partir d\'ici</button>';
+const favBtn = () => `<button class="btn" data-fav aria-pressed="${isFav(CUR)}">${isFav(CUR) ? '★ Enregistré' : '☆ Enregistrer'}</button>`;
+
+// ============================================================ lieux à proximité (à vol d'oiseau)
+const NEAR_G = ['sante', 'ecole', 'culte', 'transport', 'banque', 'commerce', 'resto', 'hotel'];
+function nearbyHtml(lon, lat, b, skip = -1) {
+  const best = {};
+  IX.pois.forEach((p, i) => {
+    if (i === skip || !NEAR_G.includes(p[1]) || (b >= 0 && p[5] === b)) return;
+    const d = Math.hypot((p[3] - lon) * 109000, (p[4] - lat) * 110590);
+    if (d < 2500 && (!best[p[1]] || d < best[p[1]][0])) best[p[1]] = [d, i];
+  });
+  const rows = Object.values(best).sort((x, y) => x[0] - y[0]);
+  if (!rows.length) return '';
+  return `<h3>À proximité</h3><div class="list">${rows.map(([d, i]) => { const p = IX.pois[i];
+    return `<button class="row" data-poi="${i}">${ic(p[1])}<span class="t"><b>${esc(p[0])}</b><small>${esc(GROUPS[p[1]].short)} · à ${fmtDist(d)}</small></span></button>`; }).join('')}</div>
+    <p class="note">Distances à vol d'oiseau, d'après les lieux connus dans les données ouvertes.</p>`;
+}
+
+// ============================================================ itinéraires (calculés dans la page, voir router.js)
+const TRIP = { from: null, to: null, mode: 'pied', pick: null, res: null, busy: false, err: '' };
+let graphP = null, PICK = [];
+function graph() {
+  if (!graphP) {
+    graphP = fetch(DATA + 'route.json').then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then((j) => LshRouter.load(j, gunzip));
+    graphP.catch(() => { graphP = null; });
+  }
+  return graphP;
+}
+const fmtDist = (m) => (m < 950 ? `${Math.max(10, Math.round(m / 10) * 10)} m` : `${(m / 1000).toFixed(m < 9500 ? 1 : 0).replace('.', ',')} km`);
+const fmtTime = (s) => { const m = Math.max(1, Math.round(s / 60)); return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')}`; };
+const MODE_TXT = { pied: 'à pied', voiture: 'en voiture' };
+const arrow = (a) => `<svg viewBox="0 0 24 24" aria-hidden="true" style="transform:rotate(${Math.round(Math.max(-150, Math.min(150, a)))}deg)"><path d="M12 3l6.5 7.5H14V21h-4V10.5H5.5z"/></svg>`;
+const onStreet = (nm) => {
+  if (!nm) return 'une rue sans nom';
+  if (/^R?N\s?\d+$/i.test(nm)) return 'la ' + nm;
+  const m = nm.match(/^(avenue|av|rue|route|boulevard|chaussée|place|chemin|sentier|pont|square)\.?\s+(.+)$/i);
+  if (!m) return `la rue « ${nm} »`;
+  const w = m[1].toLowerCase().replace(/^av$/, 'avenue');
+  return ({ avenue: "l'", boulevard: 'le ', chemin: 'le ', sentier: 'le ', pont: 'le ', square: 'le ' }[w] || 'la ') + w + ' '
+    + m[2].replace(/^(de la |de l['’]|des |du |de |d['’])/i, (x) => x.toLowerCase());
+};
+function stepText(st, i) {
+  const on = onStreet(st.name);
+  if (i === 0) return `Partez par ${on}`;
+  const A = Math.abs(st.turn), dir = st.turn > 0 ? 'droite' : 'gauche';
+  if (A < 25) return `Continuez sur ${on}`;
+  if (A < 60) return `Légèrement à ${dir} sur ${on}`;
+  if (A < 145) return `Tournez à ${dir} sur ${on}`;
+  return `Faites demi-tour sur ${on}`;
+}
+function fitCoords(cs) {
+  if (!cs.length) return;
+  let b = [180, 90, -180, -90];
+  for (const [x, y] of cs) b = [Math.min(b[0], x), Math.min(b[1], y), Math.max(b[2], x), Math.max(b[3], y)];
+  fit(b);
+}
+// tracé sur la carte : lignes des trajets, raccords à pied jusqu'à la rue, points numérotés
+function drawTrip(legs = [], gaps = [], pts = []) {
+  const F = [];
+  for (const r of legs) F.push({ type: 'Feature', properties: { r: 'ligne', m: r.mode }, geometry: { type: 'LineString', coordinates: r.coords } });
+  for (const g of gaps) F.push({ type: 'Feature', properties: { r: 'gap' }, geometry: { type: 'LineString', coordinates: g } });
+  for (const p of pts) F.push({ type: 'Feature', properties: { r: p.r, t: p.t }, geometry: { type: 'Point', coordinates: [p.lon, p.lat] } });
+  map.getSource('trajet')?.setData({ type: 'FeatureCollection', features: F });
+}
+function drawCurrentTrip() {
+  const { from, to, res } = TRIP, gaps = [];
+  if (res && res.gapFrom > 5) gaps.push([[from.lon, from.lat], res.from]);
+  if (res && res.gapTo > 5) gaps.push([res.to, [to.lon, to.lat]]);
+  drawTrip(res ? [res] : [], gaps, [from && { r: 'a', t: 'A', ...from }, to && { r: 'b', t: 'B', ...to }].filter(Boolean));
+}
+// la position de l'appareil n'est jamais écrite dans l'adresse de la page
+const tripHash = () => (TRIP.from && TRIP.to && TRIP.from.k !== 'moi' && TRIP.to.k !== 'moi' ? `trajet-${c7(TRIP.from)}-${c7(TRIP.to)}-${TRIP.mode}` : 'itineraire');
+function showTrip() {
+  clearMarks(); setChip(null); VIEW = 'trip';
+  if (!TRIP.from || !TRIP.to) TRIP.pick = TRIP.pick && !TRIP[TRIP.pick] ? TRIP.pick : !TRIP.from ? 'from' : 'to';
+  renderTrip(); drawCurrentTrip();
+  if (TRIP.from && TRIP.to && !TRIP.res) computeTrip();
+  else if (TRIP.res) fitCoords(TRIP.res.coords);
+  setHash(tripHash());
+}
+function setEnd(k, pl) {
+  const other = k === 'to' ? 'from' : 'to';
+  if (TRIP[other]?.k === pl.k) TRIP[other] = null;   // départ et arrivée au même endroit : il faut choisir l'autre bout
+  TRIP[k] = pl; TRIP.res = null;
+  TRIP.pick = !TRIP.from ? 'from' : !TRIP.to ? 'to' : null;
+  drawCurrentTrip(); computeTrip(); setHash(tripHash());
+  if (!TRIP.from || !TRIP.to) map.easeTo({ center: [pl.lon, pl.lat], padding: pad(), duration: 600 });
+}
+async function computeTrip() {
+  TRIP.res = null; TRIP.err = '';
+  if (!TRIP.from || !TRIP.to) return renderTrip();
+  TRIP.busy = true; renderTrip();
+  const tk = nav;
+  try {
+    await graph();
+    TRIP.res = LshRouter.route([TRIP.from.lon, TRIP.from.lat], [TRIP.to.lon, TRIP.to.lat], TRIP.mode);
+    if (!TRIP.res) TRIP.err = 'Aucun itinéraire trouvé entre ces deux points.';
+  } catch { TRIP.err = 'Le plan des rues n’a pas pu se charger. Vérifiez la connexion et réessayez.'; }
+  TRIP.busy = false;
+  if (tk !== nav || VIEW !== 'trip') return;
+  drawCurrentTrip();
+  if (TRIP.pick) return;   // on est en train de changer un des deux bouts : ne pas effacer la saisie
+  renderTrip();
+  if (TRIP.res) fitCoords(TRIP.res.coords.concat([[TRIP.from.lon, TRIP.from.lat], [TRIP.to.lon, TRIP.to.lat]]));
+}
+const geoOK = () => !!navigator.geolocation && !$('#btnLoc').hidden;
+function renderTrip() {
+  if (VIEW !== 'trip') return;
+  const { from, to, mode, pick, res } = TRIP;
+  const end = (k, label) => { const pl = TRIP[k];
+    return `<button class="end${pick === k ? ' on' : ''}" data-pick="${k}"><span class="dot ${k}">${k === 'from' ? 'A' : 'B'}</span><span class="t"><small>${label}</small><b>${esc(pl ? pl.n : 'Choisir…')}</b>${pl?.sub ? `<small>${esc(pl.sub)}</small>` : ''}</span></button>`; };
+  let out = '';
+  if (pick) {
+    out = `<div class="picker"><label class="note" for="tripQ">${pick === 'from' ? 'D’où partez-vous ?' : 'Où allez-vous ?'} Cherchez un lieu, une avenue, un quartier ou un code, ou touchez la carte.</label>
+      <input id="tripQ" type="search" autocomplete="off" enterkeyhint="search" placeholder="Lieu, avenue, quartier ou code">
+      <div class="list" id="tripRes"></div>
+      <div class="actions">${geoOK() ? '<button class="btn" data-here>Ma position</button>' : ''}${(pick === 'from' ? from : to) ? '<button class="btn" data-pickcancel>Garder ce lieu</button>' : ''}</div></div>`;
+  } else if (TRIP.busy) out = '<p class="note">Calcul de l’itinéraire…</p>';
+  else if (TRIP.err) out = `<p class="note">${esc(TRIP.err)}</p>`;
+  else if (res) {
+    const gm = `https://www.google.com/maps/dir/?api=1${from.k === 'moi' ? '' : `&origin=${from.lat.toFixed(6)},${from.lon.toFixed(6)}`}&destination=${to.lat.toFixed(6)},${to.lon.toFixed(6)}&travelmode=${mode === 'pied' ? 'walking' : 'driving'}`;
+    const share = `Itinéraire ${MODE_TXT[mode]} ${from.k === 'moi' ? 'vers' : `de « ${from.n} » à`} « ${to.n} » : ${fmtDist(res.dist)}, environ ${fmtTime(res.time)}. Arrivée : code ${shortPlus(to.lat, to.lon)} Lubumbashi. Google Maps : ${gm}`;
+    out = `<div class="big"><div><b>${fmtDist(res.dist)}</b><small>distance</small></div><div><b>${fmtTime(res.time)}</b><small>${mode === 'pied' ? 'à pied' : 'en voiture, sans embouteillages'}</small></div></div>
+      <ol class="steps">
+        ${res.gapFrom > 30 ? `<li><span class="arrow">${arrow(0)}</span><span class="t"><b>Rejoignez la rue la plus proche</b><small>${fmtDist(res.gapFrom)} à pied</small></span></li>` : ''}
+        ${res.steps.map((st, i) => `<li><span class="arrow">${arrow(i ? st.turn : 0)}</span><span class="t"><b>${esc(stepText(st, i))}</b><small>${fmtDist(st.d)}</small></span></li>`).join('')}
+        <li><span class="arrow dest"><span class="dot to">B</span></span><span class="t"><b>Arrivée : ${esc(to.n)}</b><small>${res.gapTo > 30 ? `à ${fmtDist(res.gapTo)} de la rue` : esc(to.sub || '')}</small></span></li>
+      </ol>
+      <div class="actions"><button class="btn" data-copy="${esc(share)}">Partager</button><a class="btn" href="${gm}" target="_blank" rel="noopener">Ouvrir dans Google Maps</a></div>
+      <p class="note">Calculé sur les ${fmt(LshRouter.graph.km)} km de rues des données ouvertes${mode === 'voiture' ? ', en respectant les sens uniques connus ; la durée ne compte pas les embouteillages' : ''}. Vérifiez sur place.</p>`;
+  } else out = '<p class="note">Choisissez un départ et une arrivée : un lieu, une avenue, un bâtiment touché sur la carte ou un code.</p>';
+  show(`${kick('transport', 'Itinéraire')}<h2>Comment y aller</h2>
+    <div class="seg" role="group" aria-label="Moyen de déplacement">${['pied', 'voiture'].map((m) => `<button data-mode="${m}" aria-pressed="${mode === m}">${m === 'pied' ? 'À pied' : 'En voiture'}</button>`).join('')}</div>
+    <div class="ends">${end('from', 'Départ')}<button class="ghost swap" data-swap aria-label="Inverser le départ et l'arrivée" title="Inverser">⇅</button>${end('to', 'Arrivée')}</div>
+    ${out}`, { rows: res ? res.steps.map((st, i) => ({ Étape: stepText(st, i), Distance: fmtDist(st.d) })) : [] });
+  if (pick) { const q = $('#tripQ'); q.addEventListener('input', renderPick); if (!isMobile()) q.focus(); }
+}
+const resIc = (r) => ic(r.g, r.type === 's' ? 'Av' : r.type === 'q' ? 'Q' : r.type === 'c' ? 'C' : r.type === 'code' ? '+' : '');
+function renderPick() {
+  const v = $('#tripQ')?.value.trim() || '';
+  PICK = v ? search(v).slice(0, 8) : [];
+  $('#tripRes').innerHTML = !v ? '' : PICK.length ? PICK.map((r, i) => `<button class="row" data-tr="${i}">${resIc(r)}<span class="t"><b>${esc(r.name)}</b><small>${esc(r.sub)}</small></span></button>`).join('')
+    : '<p class="note">Aucun résultat.</p>';
+}
+function placeOf(r) {
+  if (r.type === 'lm') return placeL(r.ref);
+  if (r.type === 'p') return placeP(r.ref);
+  if (r.type === 's') return placeS(r.ref);
+  if (r.type === 'c' || r.type === 'q') return placeZ(r.ref, r.type === 'c');
+  if (r.type === 'a') return placeA(r.ref);
+  if (r.type === 'code') { const ll = decodePlus(r.ref); return { k: 'x:' + r.name, lon: ll.lon, lat: ll.lat, n: 'Code ' + r.name, sub: 'Plus Code' }; }
+  return null;
+}
+function goTrip(k) {   // depuis une fiche : « Y aller » ou « Partir d'ici »
+  if (!CUR) return;
+  TRIP[k] = CUR; TRIP.res = null;
+  const other = k === 'to' ? 'from' : 'to';
+  if (TRIP[other] && TRIP[other].k === CUR.k) TRIP[other] = null;
+  TRIP.pick = TRIP[other] ? null : other;
+  showTrip();
+}
+
+// ============================================================ circuits de visite
+const TOURS = [
+  { id: 1, n: 'Le centre-ville à pied', mode: 'pied', stops: [4, 1, 2, 3, 14],
+    d: 'De la gare au zoo, en passant par la place de la Poste, la cathédrale Saints-Pierre-et-Paul et le gouvernorat.' },
+  { id: 2, n: 'Le sud : cuivre, football et la Kenya', mode: 'voiture', stops: [4, 5, 6, 7, 8, 9],
+    d: 'La gare, la grande cheminée et le terril, puis le stade TP Mazembe, la basilique Sainte-Marie et le stade Kibassa Maliba. La cheminée et le terril sont sur un site industriel : à regarder depuis la rue.' },
+  { id: 3, n: 'Le nord : Golf, musée et université', mode: 'voiture', stops: [11, 10, 15, 16, 12],
+    d: 'Le Pullman Grand Karavia et le Golf, le Musée national et l’Assemblée provinciale, puis le campus de l’université.' },
+];
+async function showTour(t) {
+  clearMarks(); setChip(null); VIEW = 'tour';
+  const stops = t.stops.map((id) => IX.landmarks.find((l) => l.id === id)).filter(Boolean);
+  const head = `${kick('visite', 'Circuit de visite')}<h2>${esc(t.n)}</h2><p class="addr">${esc(t.d)}</p>`;
+  show(head + '<p class="note">Calcul du parcours…</p>');
+  setHash('circuit-' + t.id);
+  drawTrip([], [], stops.map((l, i) => ({ r: 's', t: String(i + 1), lon: l.p[0], lat: l.p[1] })));
+  fitCoords(stops.map((l) => l.p));
+  const tk = nav;
+  let legs;
+  try { await graph(); legs = stops.slice(1).map((l, i) => LshRouter.route(stops[i].p, l.p, t.mode)); }
+  catch { if (tk === nav) show(head + '<p class="note">Le plan des rues n’a pas pu se charger. Vérifiez la connexion et réessayez.</p>'); return; }
+  if (tk !== nav) return;
+  const ok = legs.filter(Boolean);
+  const dist = ok.reduce((s, r) => s + r.dist, 0), time = ok.reduce((s, r) => s + r.time, 0);
+  drawTrip(ok, [], stops.map((l, i) => ({ r: 's', t: String(i + 1), lon: l.p[0], lat: l.p[1] })));
+  fitCoords(ok.flatMap((r) => r.coords));
+  show(`${head}
+    <div class="big"><div><b>${fmtDist(dist)}</b><small>en tout</small></div><div><b>${fmtTime(time)}</b><small>${t.mode === 'pied' ? 'de marche' : 'de route'}</small></div><div><b>${stops.length}</b><small>étapes</small></div></div>
+    <ol class="tour">${stops.map((l, i) => `<li><button class="row" data-lm="${l.id}"><span class="ic" style="background:${CU}">${i + 1}</span><span class="t"><b>${esc(l.n)}</b><small>${esc([l.q && 'Quartier ' + l.q, l.c && 'Commune ' + l.c].filter(Boolean).join(' · '))}</small></span></button>
+      ${legs[i] ? `<p class="leg">${fmtDist(legs[i].dist)} · ${fmtTime(legs[i].time)} ${MODE_TXT[t.mode]} jusqu'à l'étape ${i + 2}</p>` : ''}</li>`).join('')}</ol>
+    <div class="actions"><button class="btn main" data-tourgo="${t.id}">Itinéraire vers l'étape 1</button></div>
+    <p class="note">Durées de déplacement seulement, sans le temps passé sur place${t.mode === 'voiture' ? ' ni les embouteillages' : ''}.</p>`,
+  { rows: stops.map((l, i) => ({ Étape: i + 1, Lieu: l.n, 'Jusqu’à la suivante': legs[i] ? `${fmtDist(legs[i].dist)}, ${fmtTime(legs[i].time)}` : '' })) });
+}
+
+// ============================================================ « Mes lieux » (gardés sur cet appareil seulement)
+const FAV_KEY = 'lubumbashi-mes-lieux';
+let FAV = [];
+try {
+  const v = JSON.parse(localStorage.getItem(FAV_KEY) || '[]');
+  if (Array.isArray(v)) FAV = v.filter((f) => f && typeof f.k === 'string' && typeof f.n === 'string' && Number.isFinite(f.lon) && Number.isFinite(f.lat)).slice(0, 200);
+} catch { /* stockage indisponible : la liste reste vide */ }
+const isFav = (pl) => !!pl && FAV.some((f) => f.k === pl.k);
+function toggleFav() {
+  if (!CUR) return;
+  const i = FAV.findIndex((f) => f.k === CUR.k);
+  if (i >= 0) FAV.splice(i, 1); else FAV.unshift({ k: CUR.k, n: CUR.n, sub: CUR.sub || '', lon: CUR.lon, lat: CUR.lat, t: Date.now() });
+  try { localStorage.setItem(FAV_KEY, JSON.stringify(FAV)); } catch { return toast('Impossible d’enregistrer sur cet appareil.'); }
+  for (const b of body.querySelectorAll('[data-fav]')) { b.setAttribute('aria-pressed', i < 0); b.textContent = i < 0 ? '★ Enregistré' : '☆ Enregistrer'; }
+  toast(i < 0 ? 'Ajouté à « Mes lieux », sur cet appareil.' : 'Retiré de « Mes lieux ».');
+}
+const favRow = (f, i) => `<button class="row" data-favopen="${i}">${ic('visite', '★')}<span class="t"><b>${esc(f.n)}</b><small>${esc(f.sub || '')}</small></span></button>`;
+function openFav(f) {
+  const type = f.k[0], id = f.k.slice(2);
+  if (type === 'b') return goCode(PREFIX + id);
+  if (type === 'l') { const l = IX.landmarks.find((x) => x.id === +id); if (l) return showLandmark(l); }
+  if (type === 'p') { const i = IX.pois.findIndex((p) => p[0] === f.n && Math.abs(p[3] - f.lon) < 3e-4 && Math.abs(p[4] - f.lat) < 3e-4); if (i >= 0) return showPoi(i); }
+  if (type === 's') { const s = IX.streets.find((x) => placeS(x).k === f.k); if (s) return showStreet(s); }
+  if (type === 'z') {
+    const c = IX.communes.find((x) => placeZ(x, true).k === f.k); if (c) return showZone(Object.assign(c, { isCommune: true }));
+    const q = IX.quartiers.find((x) => placeZ(x).k === f.k); if (q) return showZone(q);
+  }
+  clearMarks(); flyTo(f.lon, f.lat, 17.5);
+}
+
+// ============================================================ noms ajoutés par les habitants (données partagées de la carte)
+let DB = null, AJ = new Map(), ajRO = false, DRAFT = null;
+const PC_RE = /^[23456789CFGHJMPQRVWX]{4}\+[23456789CFGHJMPQRVWX]{3}$/;
+function cleanAj(v) {   // données écrites par d'autres : vérifiées et coupées, jamais du HTML
+  if (!v || typeof v.pc !== 'string' || !PC_RE.test(v.pc)) return null;
+  const n = String(v.n ?? '').trim().slice(0, 80);
+  if (!n) return null;
+  const ll = decodePlus(PREFIX + v.pc);
+  return { pc: v.pc, n, k: Number.isInteger(v.k) && v.k > 1 && v.k < KINDS.length ? v.k : 0, d: String(v.d ?? '').trim().slice(0, 240), t: +v.t || 0, lon: ll.lon, lat: ll.lat };
+}
+async function initDb() {
+  const use = window.claude?.use;
+  if (typeof use !== 'function') return;
+  let db = null;
+  try { db = await window.claude.use('db'); } catch { return; }
+  if (!db) return;
+  DB = db;
+  try { const u = await window.claude.use('user'); if ((await u?.can('data.write')) === false) ajRO = true; } catch { /* sans réponse : un refus d'écriture décidera */ }
+  let sig = '';
+  const timer = setTimeout(() => { if (!AJ.size) toast('Les noms ajoutés par les habitants ne sont pas encore joignables.'); }, 10000);
+  try {
+    db.collection('noms').onSnapshot((snap) => {
+      if (!snap.metadata.fromCache) clearTimeout(timer);
+      const m = new Map();
+      for (const d of snap.docs) { const a = d.exists ? cleanAj(d.data()) : null; if (a) m.set(a.pc, a); }
+      const s2 = JSON.stringify([...m.values()]);
+      if (s2 === sig) return;
+      sig = s2; AJ = m; refreshAjouts();
+    }, () => { clearTimeout(timer); });
+  } catch { clearTimeout(timer); }
+  if (VIEW === 'building' && CURB && !$('#ajForm')) showBuilding(CURB.id, CURB.p);   // fait apparaître le bouton « Ajouter un nom »
+}
+function refreshAjouts() {
+  map.getSource('ajouts')?.setData({ type: 'FeatureCollection', features: [...AJ.values()].map((a) => ({ type: 'Feature', properties: { n: a.n, pc: a.pc }, geometry: { type: 'Point', coordinates: [a.lon, a.lat] } })) });
+  if (IX) buildEntries();
+  if ($('#ajForm')) return;   // ne jamais reconstruire un formulaire en cours de saisie
+  if (VIEW === 'home') showHome();
+  else if (VIEW === 'building' && CURB) showBuilding(CURB.id, CURB.p);
+}
+function ajHtml(p) {
+  const a = AJ.get(p.pc);
+  if (!DB || (ajRO && !a)) return '';
+  return `<div class="aj" id="ajBox">${a ? `<p class="note">Nom ajouté par un habitant${a.t ? ' le ' + new Date(a.t).toLocaleDateString('fr-FR') : ''}.</p>` : '<p class="note">Vous connaissez ce bâtiment ? Ajoutez son nom pour aider les autres habitants.</p>'}
+    ${ajRO ? '' : `<button class="btn" data-aj>${a ? 'Corriger ou retirer ce nom' : 'Ajouter un nom'}</button>`}</div>`;
+}
+function openAjForm(pc, draft) {
+  const box = $('#ajBox'); if (!box) return;
+  const a = AJ.get(pc) || {}, v = draft || a;
+  box.innerHTML = `<form id="ajForm" class="ajf" data-pc="${esc(pc)}">
+    <b>Nom de ce bâtiment</b>
+    <label>Nom<input id="ajN" maxlength="80" required value="${esc(v.n || '')}" placeholder="Ex. : Marché Mzee Laurent-Désiré Kabila"></label>
+    <label>Type<select id="ajK">${KINDS.map((k, i) => (i === 1 ? '' : `<option value="${i}"${+v.k === i ? ' selected' : ''}>${i ? esc(k) : 'Je ne sais pas'}</option>`)).join('')}</select></label>
+    <label>Précisions (facultatif)<textarea id="ajD" maxlength="240" rows="2" placeholder="Entrée, repère, horaires…">${esc(v.d || '')}</textarea></label>
+    <p class="note">Visible par toutes les personnes qui ont accès à cette carte. N'indiquez ni le nom ni le téléphone d'un particulier.</p>
+    <div class="actions"><button class="btn main" type="submit">Enregistrer</button><button class="btn" type="button" data-ajcancel>Annuler</button>${a.n ? '<button class="btn" type="button" data-ajdel>Retirer ce nom</button>' : ''}</div>
+  </form>`;
+  $('#ajN').focus();
+}
+async function saveAj(form) {
+  const pc = form.dataset.pc, n = $('#ajN').value.trim().slice(0, 80), k = +$('#ajK').value || 0, d = $('#ajD').value.trim().slice(0, 240);
+  if (!n || !PC_RE.test(pc)) return;
+  const btn = form.querySelector('[type=submit]'); btn.disabled = true; btn.textContent = 'Enregistrement…';
+  const ll = decodePlus(PREFIX + pc);
+  try {
+    await DB.doc('noms/' + pc.replace('+', '')).set({ pc, n, k, d, lon: +ll.lon.toFixed(6), lat: +ll.lat.toFixed(6), t: Date.now() });
+    toast('Merci ! Ce nom s’affiche maintenant sur la carte partagée.');
+  } catch (e) { ajFail(e); }
+  if (CURB) showBuilding(CURB.id, CURB.p);
+}
+async function delAj(pc) {
+  try { await DB.doc('noms/' + pc.replace('+', '')).delete(); toast('Nom retiré.'); } catch (e) { ajFail(e); }
+  if (CURB) showBuilding(CURB.id, CURB.p);
+}
+function ajFail(e) {
+  if (e?.code === 'invalid_argument') { ajRO = true; toast('Vous pouvez voir les noms ajoutés, mais seuls les contributeurs invités peuvent en ajouter.'); }
+  else if (e?.code === 'quota_exceeded') toast('La carte ne peut plus enregistrer de nouveaux noms pour le moment.');
+  else toast('Enregistrement impossible pour le moment. Réessayez plus tard.');
+}
+const ajRow = (a) => `<button class="row" data-ajgo="${esc(a.pc)}">${ic('commerce', '✎')}<span class="t"><b>${esc(a.n)}</b><small>${esc([a.k ? KINDS[a.k] : null, a.pc].filter(Boolean).join(' · '))}</small></span></button>`;
 
 // ============================================================ fiche d'un bâtiment
 function buildingFacts(p, id) {
@@ -284,7 +648,7 @@ function buildingFacts(p, id) {
       <button class="btn" data-copy="${esc(p.pc)} Lubumbashi">Copier</button></div>
     <div class="facts">
       <div><small>Surface au sol</small><b>${fmt(p.a)} m²</b></div>
-      <div><small>Hauteur</small><b>${p.hk ? `${p.h} m (mesurée)` : `≈ ${p.h} m (estimée)`}</b></div>
+      <div><small>Hauteur</small><b>${p.hk ? `${String(p.h).replace('.', ',')} m (mesurée)` : `≈ ${String(p.h).replace('.', ',')} m (estimée)`}</b></div>
       <div><small>Niveaux</small><b>${p.hk ? floors : '≈ ' + floors}</b></div>
       <div><small>Type</small><b>${esc(p.k ? kind : 'Non renseigné')}</b></div>
       <div><small>Coordonnées</small><b>${lat}, ${lon}</b></div>
@@ -293,21 +657,26 @@ function buildingFacts(p, id) {
     ${p.st ? `<p class="note">Fait partie de : <b>${esc(p.st)}</b></p>` : ''}
     ${inside.length ? `<h3>Dans ce bâtiment</h3><div class="list">${inside.map(poiRow).join('')}</div>` : ''}
     <div class="actions">
-      <a class="btn main" href="https://www.google.com/maps/dir/?api=1&destination=${lat},${lon}" target="_blank" rel="noopener">Itinéraire</a>
+      ${goBtns()}${favBtn()}
       <button class="btn" data-copy="${esc(p.n ? p.n + ' — ' : '')}${esc(p.pc)} Lubumbashi${addr.length ? ' — ' + esc(addr.join(', ')) : ''} — https://www.google.com/maps/search/?api=1&query=${lat},${lon}">Partager</button>
       <a class="btn" href="https://www.openstreetmap.org/#map=19/${lat}/${lon}" target="_blank" rel="noopener">OpenStreetMap</a>
     </div>` };
 }
 function showBuilding(id, p) {
   clearMarks(); sel = { id }; highlight(id);
-  const f = buildingFacts(p, id);
-  const g = { 4: 'culte', 5: 'ecole', 6: 'sante', 9: 'hotel', 10: 'resto', 2: 'commerce', 8: 'admin', 11: 'sport', 12: 'transport' }[p.k] || 'services';
-  show(`${kick(p.k ? g : 'services', p.k ? f.kind : 'Bâtiment')}
-    <h2>${esc(p.n || (p.k && p.k !== 1 ? f.kind : 'Bâtiment sans nom'))}</h2>
-    <p class="addr">${esc(f.addr.join(' · '))}</p>${f.html}
-    ${p.n ? '' : '<p class="note">Ce bâtiment n\'a pas encore de nom dans les données ouvertes.</p>'}`,
-  { rows: [{ Code: p.pc, Nom: p.n || '', Adresse: f.addr.join(', '), 'Surface (m²)': p.a, 'Hauteur (m)': p.h }] });
+  VIEW = 'building'; CURB = { id, p }; CUR = placeB(p);
+  const f = buildingFacts(p, id), a = p.n ? null : AJ.get(p.pc);
+  const k = p.k > 1 ? p.k : a?.k || 0;
+  const g = { 4: 'culte', 5: 'ecole', 6: 'sante', 9: 'hotel', 10: 'resto', 2: 'commerce', 8: 'admin', 11: 'sport', 12: 'transport' }[k] || 'services';
+  show(`${kick(k ? g : 'services', k ? KINDS[k] : 'Bâtiment')}
+    <h2>${esc(p.n || a?.n || (p.k && p.k !== 1 ? f.kind : 'Bâtiment sans nom'))}</h2>
+    <p class="addr">${esc(f.addr.join(' · '))}</p>
+    ${a?.d ? `<p class="note">${esc(a.d)}</p>` : ''}${f.html}
+    ${p.n ? '' : ajHtml(p) || '<p class="note">Ce bâtiment n\'a pas encore de nom dans les données ouvertes.</p>'}
+    ${nearbyHtml(CUR.lon, CUR.lat, id)}`,
+  { rows: [{ Code: p.pc, Nom: p.n || a?.n || '', Adresse: f.addr.join(', '), 'Surface (m²)': p.a, 'Hauteur (m)': p.h }] });
   setHash('b-' + p.pc.replace('+', ''));
+  if (DRAFT && DRAFT.pc === p.pc && DB && !ajRO) { openAjForm(p.pc, DRAFT); DRAFT = null; }
 }
 // trouve le bâtiment sous un point une fois les tuiles détaillées chargées
 function pickAt(lngLat, tries = 0, tk = nav) {
@@ -334,6 +703,7 @@ function showPoi(i) {
   const p = IX.pois[i];
   const [name, g, lab, lon, lat, b, q, c, tel, web, adr] = p;
   clearMarks(); if (b >= 0) { sel = { id: b }; highlight(b); }
+  VIEW = 'poi'; CUR = placeP(i);
   flyTo(lon, lat, 17.6);
   const tk = nav;
   const html = () => {
@@ -344,7 +714,8 @@ function showPoi(i) {
       <p class="addr">${esc([q ? 'Quartier ' + q : null, c ? 'Commune ' + c : null].filter(Boolean).join(' · ') || 'Lubumbashi')}</p>
       ${adr ? `<p class="note">Adresse indiquée : ${esc(adr)}</p>` : ''}
       ${tel || web ? `<div class="facts">${tel ? `<div><small>Téléphone</small><b><a href="tel:${esc(tel)}">${esc(tel)}</a></b></div>` : ''}${web ? `<div><small>Site ou page</small><b><a href="${esc(web)}" target="_blank" rel="noopener">Ouvrir</a></b></div>` : ''}</div>` : ''}
-      ${f ? `<h3>Le bâtiment</h3><p class="addr">${esc(f.addr.join(' · '))}</p>${f.html}` : `<div class="actions"><a class="btn main" href="https://www.google.com/maps/dir/?api=1&destination=${lat},${lon}" target="_blank" rel="noopener">Itinéraire</a></div>`}
+      ${f ? `<h3>Le bâtiment</h3><p class="addr">${esc(f.addr.join(' · '))}</p>${f.html}` : `<div class="actions">${goBtns()}${favBtn()}</div>`}
+      ${nearbyHtml(lon, lat, b, i)}
       <p class="note">Informations issues d'Overture Maps ; elles peuvent être incomplètes ou anciennes.</p>`,
     { rows: [{ Nom: name, Catégorie: lab, Quartier: q || '', Commune: c || '', Téléphone: tel || '', Adresse: adr || '' }] });
   };
@@ -354,6 +725,7 @@ function showPoi(i) {
 }
 function showLandmark(l) {
   clearMarks(); if (l.b >= 0) { sel = { id: l.b }; highlight(l.b); }
+  VIEW = 'landmark'; CUR = placeL(l);
   flyTo(l.p[0], l.p[1], l.id === 12 || l.id === 13 ? 15.6 : 16.8);
   const tk = nav;
   const html = () => {
@@ -363,7 +735,9 @@ function showLandmark(l) {
     show(`${kick('visite', 'Lieu à visiter')}<h2>${esc(l.n)}</h2>
       <p class="addr">${esc([l.q ? 'Quartier ' + l.q : null, l.c ? 'Commune ' + l.c : null].filter(Boolean).join(' · '))}</p>
       <p>${esc(l.d)}</p>
-      ${f ? `<h3>Le bâtiment</h3>${f.html}` : `<div class="actions"><a class="btn main" href="https://www.google.com/maps/dir/?api=1&destination=${l.p[1]},${l.p[0]}" target="_blank" rel="noopener">Itinéraire</a></div>`}`,
+      ${f ? `<h3>Le bâtiment</h3>${f.html}` : `<div class="actions">${goBtns()}${favBtn()}</div>`}
+      ${TOURS.filter((t) => t.stops.includes(l.id)).map((t) => `<h3>Sur le circuit</h3><div class="list">${tourRow(t)}</div>`).join('')}
+      ${nearbyHtml(l.p[0], l.p[1], l.b)}`,
     { rows: [{ Nom: l.n, Description: l.d, Quartier: l.q || '', Commune: l.c || '' }] });
   };
   html();
@@ -376,6 +750,7 @@ function showZone(z) {
   clearMarks();
   const t = z.isCommune ? 'c' : z.pq ? 's' : 'q';
   highlightZone({ t, n: z.n, c: t === 'c' ? null : z.c });
+  VIEW = 'zone'; CUR = placeZ(z, t === 'c');
   fit(z.b);
   const inB = (p) => p[3] >= z.b[0] && p[3] <= z.b[2] && p[4] >= z.b[1] && p[4] <= z.b[3];
   const inZone = IX.pois.map((p, i) => [p, i]).filter(([p]) => t === 'c' ? p[7] === z.n : t === 'q' ? p[6] === z.n && p[7] === z.c : p[6] === z.pq && inB(p));
@@ -383,6 +758,7 @@ function showZone(z) {
   show(`${kick('services', t === 'c' ? 'Commune' : 'Quartier')}<h2>${esc(z.n)}</h2>
     <p class="addr">${esc(t === 'c' ? 'Ville de Lubumbashi' : `${z.pq ? z.pq + ' · ' : ''}Commune ${z.c}`)}</p>
     <div class="big"><div><b>${fmt(z.nb)}</b><small>bâtiments répertoriés</small></div><div><b>${fmt(inZone.length)}</b><small>lieux connus</small></div></div>
+    <div class="actions">${goBtns()}${favBtn()}</div>
     ${subs.length ? `<h3>${t === 'c' ? 'Quartiers' : 'Sous-quartiers'}</h3><div class="list">${subs.map((q) => zoneRow(q)).join('')}</div>` : ''}
     ${inZone.length ? `<h3>Lieux</h3><div class="list">${inZone.slice(0, 150).map(([, i]) => poiRow(i)).join('')}</div>` : ''}`,
   { rows: inZone.map(([p]) => ({ Nom: p[0], Catégorie: p[2], Quartier: p[6] || '', Commune: p[7] || '' })) });
@@ -394,11 +770,12 @@ function zoneRow(q) {
 }
 function showStreet(s) {
   clearMarks(); highlightStreet(s[0]); fit(s[4]);
+  VIEW = 'street'; CUR = placeS(s);
   const near = IX.pois.map((p, i) => [p, i]).filter(([p]) => p[10] && norm(p[10]).includes(norm(s[0]).replace(/^(avenue|av|rue|route|boulevard) /, '')));
   show(`${kick('services', 'Avenue')}<h2>${esc(s[0])}</h2><p class="addr">${esc(s[1] ? 'Commune ' + s[1] : 'Lubumbashi')}</p>
     <div class="big"><div><b>${fmt(s[5])}</b><small>bâtiments dont c'est l'avenue la plus proche</small></div></div>
     ${near.length ? `<h3>Lieux qui indiquent cette adresse</h3><div class="list">${near.slice(0, 80).map(([, i]) => poiRow(i)).join('')}</div>` : ''}
-    <div class="actions"><a class="btn main" href="https://www.google.com/maps/dir/?api=1&destination=${s[3]},${s[2]}" target="_blank" rel="noopener">Itinéraire</a></div>`,
+    <div class="actions">${goBtns()}${favBtn()}</div>`,
   { rows: [{ Avenue: s[0], Commune: s[1] || '', Bâtiments: s[5] }] });
   setHash('avenue-' + IX.streets.indexOf(s));
 }
@@ -410,12 +787,19 @@ function setChip(g) {
   for (const b of document.querySelectorAll('.chip')) b.setAttribute('aria-pressed', b.dataset.g === g);
   map.setFilter('lieux', g && g !== 'zones' ? ['==', ['get', 'g'], g] : null);
 }
+const tourRow = (t) => `<button class="row" data-tour="${t.id}">${ic('visite', t.id)}<span class="t"><b>${esc(t.n)}</b><small>${t.mode === 'pied' ? 'À pied' : 'En voiture'} · ${t.stops.length} étapes</small></span></button>`;
 function showHome() {
-  clearMarks(); setChip(null);
+  clearMarks(); setChip(null); VIEW = 'home';
   const s = IX.stats;
+  const aj = [...AJ.values()].sort((x, y) => y.t - x.t);
   show(`<h2>Toute la ville, bâtiment par bâtiment</h2>
     <p class="addr">Touchez un bâtiment pour voir sa fiche : avenue, quartier, commune, surface, hauteur et code.</p>
     <div class="big"><div><b>${fmt(s.batiments)}</b><small>bâtiments</small></div><div><b>${fmt(s.avenues)}</b><small>avenues</small></div><div><b>${fmt(s.lieux)}</b><small>lieux</small></div></div>
+    <div class="actions"><button class="btn main" data-trip>Calculer un itinéraire</button></div>
+    ${FAV.length ? `<h3>Mes lieux</h3><div class="list">${FAV.map(favRow).join('')}</div><p class="note">Gardés sur cet appareil seulement.</p>` : ''}
+    <h3>Circuits de visite</h3>
+    <div class="list">${TOURS.map(tourRow).join('')}</div>
+    ${aj.length ? `<h3>Noms ajoutés par les habitants</h3><div class="list">${aj.slice(0, 8).map(ajRow).join('')}</div>` : ''}
     <h3>Lieux à visiter</h3>
     <div class="lm">${IX.landmarks.map((l) => `<button data-lm="${l.id}"><b>${esc(l.n)}</b><small>${esc(l.c ? 'Commune ' + l.c : 'Lubumbashi')}</small></button>`).join('')}</div>
     <h3>Répertoire par commune</h3>
@@ -467,6 +851,7 @@ function buildEntries() {
   IX.quartiers.forEach((q) => add('q', q.n, `Quartier · ${q.pq ? q.pq + ', ' : ''}${q.c}`, q, 4, 'services'));
   IX.pois.forEach((p, i) => add('p', p[0], [p[2], p[6] || p[7]].filter(Boolean).join(' · '), i, 2 + p[11], p[1]));
   IX.streets.forEach((s) => add('s', s[0], `Avenue · ${s[1] || 'Lubumbashi'} · ${fmt(s[5])} bâtiments`, s, 1.5, 'services'));
+  for (const a of AJ.values()) add('a', a.n, `Nom ajouté par un habitant${a.k ? ' · ' + KINDS[a.k] : ''} · ${a.pc}`, a.pc, 2.5, 'commerce');
   ENTRIES = E;
 }
 function search(qs) {
@@ -510,7 +895,7 @@ function renderResults() {
   if (!v) { resEl.hidden = true; return; }
   results = search(v); cursor = -1;
   resEl.hidden = false;
-  resEl.innerHTML = results.length ? results.map((r, i) => `<li role="option" data-i="${i}" aria-selected="false">${ic(r.g, r.type === 's' ? 'Av' : r.type === 'q' ? 'Q' : r.type === 'c' ? 'C' : r.type === 'code' ? '+' : '')}<span class="t"><b>${esc(r.name)}</b><small>${esc(r.sub)}</small></span></li>`).join('')
+  resEl.innerHTML = results.length ? results.map((r, i) => `<li role="option" data-i="${i}" aria-selected="false">${resIc(r)}<span class="t"><b>${esc(r.name)}</b><small>${esc(r.sub)}</small></span></li>`).join('')
     : '<li class="empty">Aucun résultat. Essayez un nom d\'avenue, de quartier, de lieu ou un code comme 8FMP+F2J.</li>';
 }
 function choose(r) {
@@ -522,6 +907,7 @@ function choose(r) {
   else if (r.type === 'p') showPoi(r.ref);
   else if (r.type === 's') showStreet(r.ref);
   else if (r.type === 'code') goCode(r.ref);
+  else if (r.type === 'a') goCode(PREFIX + r.ref);
 }
 function goCode(full) {
   const ll = decodePlus(full);
@@ -547,19 +933,64 @@ document.addEventListener('click', (e) => { if (!e.target.closest('#top')) resEl
 
 // délégation des clics du panneau
 body.addEventListener('click', (e) => {
-  const t = e.target.closest('[data-poi],[data-lm],[data-q],[data-c],[data-copy]');
+  const t = e.target.closest('[data-poi],[data-lm],[data-q],[data-c],[data-copy],[data-go],[data-fav],[data-favopen],[data-trip],[data-tour],[data-tourgo],[data-pick],[data-pickcancel],[data-swap],[data-mode],[data-tr],[data-here],[data-aj],[data-ajcancel],[data-ajdel],[data-ajgo]');
   if (!t) return;
-  if (t.dataset.copy) return copy(t.dataset.copy, 'Copié');
-  if (t.dataset.poi) showPoi(+t.dataset.poi);
+  const d = t.dataset;
+  if (d.copy) return copy(d.copy, 'Copié');
+  if (d.go) return goTrip(d.go);
+  if ('fav' in d) return toggleFav();
+  if (d.favopen) return FAV[+d.favopen] && openFav(FAV[+d.favopen]);
+  if ('trip' in d) return showTrip();
+  if (d.tour) return showTour(TOURS.find((x) => x.id === +d.tour));
+  if (d.tourgo) {
+    const tour = TOURS.find((x) => x.id === +d.tourgo), l = IX.landmarks.find((x) => x.id === tour.stops[0]);
+    Object.assign(TRIP, { from: null, to: placeL(l), mode: tour.mode, pick: 'from', res: null });
+    return showTrip();
+  }
+  if (d.pick) { TRIP.pick = d.pick; return renderTrip(); }
+  if ('pickcancel' in d) { TRIP.pick = null; return renderTrip(); }
+  if ('swap' in d) {
+    [TRIP.from, TRIP.to] = [TRIP.to, TRIP.from]; TRIP.res = null;
+    TRIP.pick = !TRIP.from ? 'from' : !TRIP.to ? 'to' : null;
+    drawCurrentTrip(); computeTrip(); return setHash(tripHash());
+  }
+  if (d.mode) { if (TRIP.mode === d.mode) return; TRIP.mode = d.mode; TRIP.res = null; drawCurrentTrip(); computeTrip(); return setHash(tripHash()); }
+  if (d.tr) { const pl = PICK[+d.tr] && placeOf(PICK[+d.tr]); return pl && setEnd(TRIP.pick || 'to', pl); }
+  if ('here' in d) return hereFor(TRIP.pick || 'from');
+  if ('aj' in d) return CURB && openAjForm(CURB.p.pc);
+  if ('ajcancel' in d) { DRAFT = null; const box = $('#ajBox'); if (box && CURB) box.outerHTML = ajHtml(CURB.p); return; }
+  if ('ajdel' in d) return CURB && delAj(CURB.p.pc);
+  if (d.ajgo) return goCode(PREFIX + d.ajgo);
+  if (d.poi) showPoi(+d.poi);
   else if (t.dataset.lm) showLandmark(IX.landmarks.find((l) => l.id === +t.dataset.lm));
   else if (t.dataset.q) showZone(IX.quartiers[+t.dataset.q]);
   else if (t.dataset.c) showZone(Object.assign(IX.communes[+t.dataset.c], { isCommune: true }));
 });
+body.addEventListener('submit', (e) => { if (e.target.id === 'ajForm') { e.preventDefault(); saveAj(e.target); } });
+body.addEventListener('keydown', (e) => {
+  if (e.target.id === 'tripQ' && e.key === 'Enter') { e.preventDefault(); const pl = PICK[0] && placeOf(PICK[0]); if (pl) setEnd(TRIP.pick || 'to', pl); }
+});
+function hereFor(k) {
+  if (!navigator.geolocation) return toast('Localisation non disponible sur cet appareil.');
+  toast('Recherche de votre position…');
+  navigator.geolocation.getCurrentPosition((pos) => {
+    const lon = pos.coords.longitude, lat = pos.coords.latitude;
+    if (lon < 27.25 || lon > 27.72 || lat < -11.86 || lat > -11.46) return toast('Votre position semble hors de Lubumbashi.');
+    map.getSource('moi').setData({ type: 'Feature', geometry: { type: 'Point', coordinates: [lon, lat] } });
+    setEnd(k, { k: 'moi', n: 'Ma position', sub: 'Position de cet appareil', lon, lat });
+  }, () => toast('Position indisponible : autorisez la localisation ou choisissez un lieu.'), { enableHighAccuracy: true, timeout: 10000 });
+}
 
 // ============================================================ clics sur la carte
 const CLICKABLE = ['lieux', 'bat', 'bat-3d', 'bati', 'bati-3d'];
 map.on('click', (e) => {
   const f = map.queryRenderedFeatures(e.point, { layers: CLICKABLE.filter((l) => map.getLayer(l)) })[0];
+  if (VIEW === 'trip' && TRIP.pick) {   // choisir le départ ou l'arrivée en touchant la carte
+    const l = f?.layer.id === 'lieux' && f.properties.l ? IX.landmarks.find((x) => x.id === f.properties.l) : null;
+    const pl = l ? placeL(l) : f?.layer.id === 'lieux' ? placeP(f.properties.i)
+      : (f?.layer.id === 'bat' || f?.layer.id === 'bat-3d') && f.properties.pc ? placeB(f.properties) : placePt(e.lngLat.lng, e.lngLat.lat);
+    return setEnd(TRIP.pick, pl);
+  }
   if (!f) return;
   if (f.layer.id === 'lieux') {
     if (f.properties.l) return showLandmark(IX.landmarks.find((l) => l.id === f.properties.l));
@@ -625,6 +1056,13 @@ function route() {
   else if ((m = h.match(/^avenue-(\d+)$/)) && IX.streets[+m[1]]) showStreet(IX.streets[+m[1]]);
   else if ((m = h.match(/^categorie-(\w+)$/)) && GROUPS[m[1]]) showGroup(m[1]);
   else if (h === 'repertoire') showRepertoire();
+  else if ((m = h.match(/^trajet-([23456789CFGHJMPQRVWX]{7})-([23456789CFGHJMPQRVWX]{7})-(pied|voiture)$/i))) {
+    const code = (c) => c.slice(0, 4).toUpperCase() + '+' + c.slice(4).toUpperCase();
+    Object.assign(TRIP, { from: placeAt(code(m[1])), to: placeAt(code(m[2])), mode: m[3].toLowerCase(), pick: null, res: null });
+    showTrip();
+  }
+  else if (h === 'itineraire') showTrip();
+  else if ((m = h.match(/^circuit-(\d+)$/)) && TOURS.find((t) => t.id === +m[1])) showTour(TOURS.find((t) => t.id === +m[1]));
   else showHome();
 }
 addEventListener('hashchange', route);
@@ -635,6 +1073,7 @@ indexP.then((ix) => {
   ix.pois.forEach((p, i) => { if (p[5] >= 0) { const a = POIS_BY_B.get(p[5]) || []; a.push(i); POIS_BY_B.set(p[5], a); } });
   for (const l of ix.landmarks) if (l.b >= 0 && !POIS_BY_B.has(l.b)) POIS_BY_B.set(l.b, []);
   buildEntries();
+  initDb();
   $('#count').textContent = `${fmt(ix.stats.batiments)} bâtiments répertoriés`;
   $('#aboutStats').textContent = `Ce répertoire compte ${fmt(ix.stats.batiments)} bâtiments, ${fmt(ix.stats.avenues)} noms d'avenues, ${fmt(ix.quartiers.length)} quartiers et ${fmt(ix.stats.lieux)} lieux. ${fmt(ix.stats.hauteur_connue)} bâtiments ont une hauteur mesurée.`;
   $('#chips').innerHTML = [...Object.entries(GROUPS).filter(([g]) => g !== 'services'), ['zones', { short: 'Quartiers', color: '#1f1a16' }]]
@@ -647,6 +1086,14 @@ indexP.then((ix) => {
 
 // garde la vue et la fiche ouvertes quand la page est mise à jour
 const hot = window.claude?.hot;
-hot?.snapshot?.(() => ({ c: map.getCenter().toArray(), z: map.getZoom(), p: map.getPitch(), b: map.getBearing(), h: location.hash }));
-hot?.ready?.((d) => { if (d?.c) map.jumpTo({ center: d.c, zoom: d.z, pitch: d.p, bearing: d.b }); });
+hot?.snapshot?.(() => {
+  const f = $('#ajForm');
+  return { c: map.getCenter().toArray(), z: map.getZoom(), p: map.getPitch(), b: map.getBearing(), h: location.hash, q: qEl.value,
+    aj: f ? { pc: f.dataset.pc, n: $('#ajN').value, k: +$('#ajK').value, d: $('#ajD').value } : null };
+});
+hot?.ready?.((d) => {
+  if (d?.c) map.jumpTo({ center: d.c, zoom: d.z, pitch: d.p, bearing: d.b });
+  if (d?.q && !qEl.value) { qEl.value = d.q; $('#clearQ').hidden = false; }
+  if (d?.aj && typeof d.aj.pc === 'string') { DRAFT = d.aj; if (CURB && CURB.p.pc === DRAFT.pc && DB && !ajRO) { openAjForm(DRAFT.pc, DRAFT); DRAFT = null; } }
+});
 }

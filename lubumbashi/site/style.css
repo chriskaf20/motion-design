@@ -155,6 +155,9 @@ code{background:var(--soft);padding:1px 5px;border-radius:5px;font-size:.92em}
 .maplibregl-ctrl-attrib.maplibregl-compact{color:var(--mute)}
 .maplibregl-ctrl-attrib a{color:var(--mute)!important}
 .maplibregl-ctrl-scale{background:light-dark(rgb(255 255 255/.75),rgb(28 26 24/.75));color:var(--ink);border-color:var(--mute)}
+/* l'échelle : à droite du panneau, jamais dessous ; au-dessus des sources quand la fenêtre est étroite */
+.maplibregl-ctrl-bottom-left{left:412px}
+@media (max-width:1040px){.maplibregl-ctrl-bottom-left{bottom:44px}.maplibregl-ctrl-bottom-right{max-width:calc(100% - 420px)}}
 
 @media (max-width:720px){
   #side{top:8px;left:8px;right:8px;width:auto;max-height:none;bottom:auto}
@@ -171,7 +174,7 @@ code{background:var(--soft);padding:1px 5px;border-radius:5px;font-size:.92em}
   .end{min-height:48px;padding-top:5px;padding-bottom:5px}
   .end .t b+small{display:none}
   #tools{bottom:auto;top:200px;right:8px}
-  .maplibregl-ctrl-bottom-right{display:none}
+  .maplibregl-ctrl-bottom-right,.maplibregl-ctrl-bottom-left{display:none}
   body:has(#panel.full) #tools{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
